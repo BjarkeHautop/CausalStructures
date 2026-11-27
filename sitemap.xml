@@ -2,350 +2,350 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/vignettes/articles/pag-causal-effects.html</loc>
-    <lastmod>2026-11-27T10:40:56.310Z</lastmod>
+    <lastmod>2026-11-27T12:03:10.317Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/vignettes/articles/benchmarks.html</loc>
-    <lastmod>2026-11-27T10:40:56.308Z</lastmod>
+    <lastmod>2026-11-27T12:03:10.316Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/vignettes/articles/causal-identification.html</loc>
-    <lastmod>2026-11-27T10:40:56.308Z</lastmod>
+    <lastmod>2026-11-27T12:03:10.316Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/vignettes/CausalStructures.html</loc>
-    <lastmod>2026-11-27T10:40:56.307Z</lastmod>
+    <lastmod>2026-11-27T12:03:10.315Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/LICENSE.html</loc>
-    <lastmod>2026-11-27T10:40:57.898Z</lastmod>
+    <lastmod>2026-11-27T12:03:11.723Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/has_edge.html</loc>
-    <lastmod>2026-11-27T10:41:01.681Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.234Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/d_separated.html</loc>
-    <lastmod>2026-11-27T10:41:01.322Z</lastmod>
+    <lastmod>2026-11-27T12:03:13.944Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/mag_to_pag.html</loc>
-    <lastmod>2026-11-27T10:41:01.949Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.446Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/backdoor_set.html</loc>
-    <lastmod>2026-11-27T10:40:59.860Z</lastmod>
+    <lastmod>2026-11-27T12:03:12.742Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/all_backdoor_sets.html</loc>
-    <lastmod>2026-11-27T10:40:59.748Z</lastmod>
+    <lastmod>2026-11-27T12:03:12.654Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/sc-metrics.html</loc>
-    <lastmod>2026-11-27T10:41:02.707Z</lastmod>
+    <lastmod>2026-11-27T12:03:15.095Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/edge-mutation.html</loc>
-    <lastmod>2026-11-27T10:41:01.430Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.028Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/possible_d_sep.html</loc>
-    <lastmod>2026-11-27T10:41:02.527Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.942Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/plot_options.html</loc>
-    <lastmod>2026-11-27T10:41:02.270Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.726Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/pagcauses.html</loc>
-    <lastmod>2026-11-27T10:41:02.222Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.682Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/dag_from_pdag.html</loc>
-    <lastmod>2026-11-27T10:41:01.343Z</lastmod>
+    <lastmod>2026-11-27T12:03:13.961Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/id.html</loc>
-    <lastmod>2026-11-27T10:41:01.710Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.257Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/neighbors.html</loc>
-    <lastmod>2026-11-27T10:41:02.108Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.572Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/markov_equivalent.html</loc>
-    <lastmod>2026-11-27T10:41:01.994Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.481Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/possible_local_structures.html</loc>
-    <lastmod>2026-11-27T10:41:02.570Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.977Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/possible_optimal_adjustment_sets.html</loc>
-    <lastmod>2026-11-27T10:41:02.595Z</lastmod>
+    <lastmod>2026-11-27T12:03:15.000Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/is_valid_frontdoor.html</loc>
-    <lastmod>2026-11-27T10:41:01.798Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.326Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/cgraph_grob.html</loc>
-    <lastmod>2026-11-27T10:41:00.034Z</lastmod>
+    <lastmod>2026-11-27T12:03:12.882Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/reclass.html</loc>
-    <lastmod>2026-11-27T10:41:02.683Z</lastmod>
+    <lastmod>2026-11-27T12:03:15.074Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/index.html</loc>
-    <lastmod>2026-11-27T10:40:58.912Z</lastmod>
+    <lastmod>2026-11-27T12:03:11.975Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/adjustment_set.html</loc>
-    <lastmod>2026-11-27T10:40:59.523Z</lastmod>
+    <lastmod>2026-11-27T12:03:12.472Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/iv_set.html</loc>
-    <lastmod>2026-11-27T10:41:01.860Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.377Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/cgraph-equality.html</loc>
-    <lastmod>2026-11-27T10:41:01.254Z</lastmod>
+    <lastmod>2026-11-27T12:03:13.891Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/separation_distance.html</loc>
-    <lastmod>2026-11-27T10:41:02.734Z</lastmod>
+    <lastmod>2026-11-27T12:03:15.119Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/maximal_local_mag.html</loc>
-    <lastmod>2026-11-27T10:41:02.015Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.498Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/districts.html</loc>
-    <lastmod>2026-11-27T10:41:01.409Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.011Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/markov_blanket.html</loc>
-    <lastmod>2026-11-27T10:41:01.971Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.463Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/moralize.html</loc>
-    <lastmod>2026-11-27T10:41:02.085Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.554Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/graph-queries.html</loc>
-    <lastmod>2026-11-27T10:41:01.614Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.178Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/plot_default_options.html</loc>
-    <lastmod>2026-11-27T10:41:02.244Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.704Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/is_valid_iv.html</loc>
-    <lastmod>2026-11-27T10:41:01.837Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.359Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/plot-styling.html</loc>
-    <lastmod>2026-11-27T10:41:02.504Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.921Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/possible_joint_parent_sets.html</loc>
-    <lastmod>2026-11-27T10:41:02.548Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.959Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/possible-queries.html</loc>
-    <lastmod>2026-11-27T10:41:02.638Z</lastmod>
+    <lastmod>2026-11-27T12:03:15.038Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/CausalStructures_options.html</loc>
-    <lastmod>2026-11-27T10:40:56.356Z</lastmod>
+    <lastmod>2026-11-27T12:03:10.356Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/julia_ready.html</loc>
-    <lastmod>2026-11-27T10:40:57.317Z</lastmod>
+    <lastmod>2026-11-27T12:03:11.211Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/all_adjustment_sets.html</loc>
-    <lastmod>2026-11-27T10:40:59.726Z</lastmod>
+    <lastmod>2026-11-27T12:03:12.635Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/aid.html</loc>
-    <lastmod>2026-11-27T10:40:59.703Z</lastmod>
+    <lastmod>2026-11-27T12:03:12.617Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/LICENSE-text.html</loc>
-    <lastmod>2026-11-27T10:40:57.898Z</lastmod>
+    <lastmod>2026-11-27T12:03:11.723Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/dag_to_cpdag.html</loc>
-    <lastmod>2026-11-27T10:41:01.366Z</lastmod>
+    <lastmod>2026-11-27T12:03:13.979Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/simulate_data.html</loc>
-    <lastmod>2026-11-27T10:41:02.759Z</lastmod>
+    <lastmod>2026-11-27T12:03:15.142Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/equivalence.html</loc>
-    <lastmod>2026-11-27T10:41:01.522Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.100Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/condition_marginalize.html</loc>
-    <lastmod>2026-11-27T10:41:01.298Z</lastmod>
+    <lastmod>2026-11-27T12:03:13.925Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/all_iv_sets.html</loc>
-    <lastmod>2026-11-27T10:40:59.793Z</lastmod>
+    <lastmod>2026-11-27T12:03:12.691Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/skeleton.html</loc>
-    <lastmod>2026-11-27T10:41:02.780Z</lastmod>
+    <lastmod>2026-11-27T12:03:15.160Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/edge-operators.html</loc>
-    <lastmod>2026-11-27T10:41:01.452Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.044Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/mag_from_pag.html</loc>
-    <lastmod>2026-11-27T10:41:01.925Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.427Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/is_valid_backdoor.html</loc>
-    <lastmod>2026-11-27T10:41:01.777Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.309Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/meek_closure.html</loc>
-    <lastmod>2026-11-27T10:41:02.036Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.515Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/node-queries.html</loc>
-    <lastmod>2026-11-27T10:41:02.154Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.610Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/latent_project.html</loc>
-    <lastmod>2026-11-27T10:41:01.880Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.393Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/minimal_separator.html</loc>
-    <lastmod>2026-11-27T10:41:02.061Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.534Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/generate_graph.html</loc>
-    <lastmod>2026-11-27T10:41:01.590Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.156Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/anteriors.html</loc>
-    <lastmod>2026-11-27T10:40:59.818Z</lastmod>
+    <lastmod>2026-11-27T12:03:12.710Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/ag_to_mag.html</loc>
-    <lastmod>2026-11-27T10:40:59.670Z</lastmod>
+    <lastmod>2026-11-27T12:03:12.589Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/apply_background_knowledge.html</loc>
-    <lastmod>2026-11-27T10:40:59.839Z</lastmod>
+    <lastmod>2026-11-27T12:03:12.727Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/uniform_dag.html</loc>
-    <lastmod>2026-11-27T10:41:02.824Z</lastmod>
+    <lastmod>2026-11-27T12:03:15.200Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/normalize_latent_structure.html</loc>
-    <lastmod>2026-11-27T10:41:02.175Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.627Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/cgraph_layout.html</loc>
-    <lastmod>2026-11-27T10:41:00.063Z</lastmod>
+    <lastmod>2026-11-27T12:03:12.908Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/dag_to_mpdag.html</loc>
-    <lastmod>2026-11-27T10:41:01.388Z</lastmod>
+    <lastmod>2026-11-27T12:03:13.996Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/has_consistent_extension.html</loc>
-    <lastmod>2026-11-27T10:41:01.659Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.216Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/frontdoor_set.html</loc>
-    <lastmod>2026-11-27T10:41:01.564Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.134Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/edges.html</loc>
-    <lastmod>2026-11-27T10:41:01.477Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.064Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/subgraph.html</loc>
-    <lastmod>2026-11-27T10:41:02.800Z</lastmod>
+    <lastmod>2026-11-27T12:03:15.178Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/predicates.html</loc>
-    <lastmod>2026-11-27T10:41:02.659Z</lastmod>
+    <lastmod>2026-11-27T12:03:15.057Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/idp.html</loc>
-    <lastmod>2026-11-27T10:41:01.733Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.276Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/exogenize.html</loc>
-    <lastmod>2026-11-27T10:41:01.542Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.116Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/cgraph_plot_grid.html</loc>
-    <lastmod>2026-11-27T10:41:00.778Z</lastmod>
+    <lastmod>2026-11-27T12:03:13.504Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/cgraph.html</loc>
-    <lastmod>2026-11-27T10:41:01.277Z</lastmod>
+    <lastmod>2026-11-27T12:03:13.908Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/hamming.html</loc>
-    <lastmod>2026-11-27T10:41:01.638Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.199Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/is_valid_adjustment.html</loc>
-    <lastmod>2026-11-27T10:41:01.755Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.293Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/possible_parent_sets.html</loc>
-    <lastmod>2026-11-27T10:41:02.615Z</lastmod>
+    <lastmod>2026-11-27T12:03:15.017Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/m_separated.html</loc>
-    <lastmod>2026-11-27T10:41:01.904Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.411Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/cgraph_plot.html</loc>
-    <lastmod>2026-11-27T10:41:01.228Z</lastmod>
+    <lastmod>2026-11-27T12:03:13.871Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/all_frontdoor_sets.html</loc>
-    <lastmod>2026-11-27T10:40:59.771Z</lastmod>
+    <lastmod>2026-11-27T12:03:12.672Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/node-mutation.html</loc>
-    <lastmod>2026-11-27T10:41:02.129Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.590Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/reference/enumerate_mags.html</loc>
-    <lastmod>2026-11-27T10:41:01.499Z</lastmod>
+    <lastmod>2026-11-27T12:03:14.081Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/index.html</loc>
-    <lastmod>2026-11-27T10:40:58.891Z</lastmod>
+    <lastmod>2026-11-27T12:03:11.956Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/authors.html</loc>
-    <lastmod>2026-11-27T10:40:58.933Z</lastmod>
+    <lastmod>2026-11-27T12:03:11.993Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/vignettes/articles/plot.html</loc>
-    <lastmod>2026-11-27T10:40:56.311Z</lastmod>
+    <lastmod>2026-11-27T12:03:10.318Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/vignettes/articles/graph-classes.html</loc>
-    <lastmod>2026-11-27T10:40:56.309Z</lastmod>
+    <lastmod>2026-11-27T12:03:10.317Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/CausalStructures/vignettes/articles/equivalence-classes.html</loc>
-    <lastmod>2026-11-27T10:40:56.309Z</lastmod>
+    <lastmod>2026-11-27T12:03:10.316Z</lastmod>
   </url>
 </urlset>
