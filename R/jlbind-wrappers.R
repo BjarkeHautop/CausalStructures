@@ -75,6 +75,7 @@
   "moralize",
   "dag_to_cpdag",
   "dag_from_pdag",
+  "has_consistent_extension",
   "ag_to_mag",
   "mag_to_pag",
   "mag_from_pag",
@@ -372,6 +373,12 @@ dag_to_cpdag <- function(cg) .External(.jlbind$.call, .jlbind$dag_to_cpdag, cg)
 #' @export
 dag_from_pdag <- function(cg) {
   .External(.jlbind$.call, .jlbind$dag_from_pdag, cg)
+}
+
+#' @rdname has_consistent_extension
+#' @export
+has_consistent_extension <- function(cg) {
+  .External(.jlbind$.call, .jlbind$has_consistent_extension, cg)
 }
 
 #' @rdname ag_to_mag

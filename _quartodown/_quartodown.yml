@@ -53,6 +53,7 @@ reference:
       - moralize
       - dag_to_cpdag
       - dag_from_pdag
+      - has_consistent_extension
       - meek_closure
       - apply_background_knowledge
       - dag_to_mpdag

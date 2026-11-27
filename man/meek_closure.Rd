@@ -38,6 +38,15 @@ orientation is implied, returning the resulting MPDAG.
 \item \strong{R4}: \code{a --- b}, \code{a --- c}, and \verb{c --> d --> b}, with \code{c} not adjacent to
 \code{b} and \code{a} adjacent to \code{d}, implies \verb{a --> b}.
 }
+
+The rules are sound: an orientation a rule implies is in every consistent
+DAG extension of \code{cg}. When \code{cg} has a consistent extension (see
+\code{\link[=has_consistent_extension]{has_consistent_extension()}}), the closure is therefore unique and does not
+depend on the order the rules are applied in. Without one, two rules can
+orient the same edge in opposite directions, so the closure is not well
+defined; if a rule's orientation would close a directed cycle,
+\code{meek_closure()} errors (see \code{check_cycles}), much like the FAIL of
+Algorithm 1 in Perković et al. (2017).
 }
 \examples{
 \dontshow{if (julia_ready()) withAutoprint(\{ # examplesIf}
@@ -47,4 +56,6 @@ meek_closure(pdag)
 }
 \references{
 \insertRef{meek1995causal}{CausalStructures}
+
+\insertRef{perkovic2017mpdag}{CausalStructures}
 }

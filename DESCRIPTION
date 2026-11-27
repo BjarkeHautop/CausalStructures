@@ -35,6 +35,7 @@ Collate:
     'plot-compose.R'
     'plot-arrange.R'
     'jlbind-wrappers.R'
+    'zzz.R'
 Depends:
     R (>= 4.0.0)
 Imports:

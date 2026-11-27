@@ -95,7 +95,10 @@ whose orientation is not specified.
   constraint-based causal discovery algorithms such as PC estimate from
   observational data, and `dag_to_cpdag()` computes it from a DAG.
 - An **MPDAG** is a CPDAG with background knowledge added, which may orient
-  edges the equivalence class alone leaves undetermined.
+  edges the equivalence class alone leaves undetermined. The definition is
+  purely structural (closed under Meek's rules) and does not require a
+  consistent DAG extension: the chordless cycle `A --- B --- C --- D --- A` is a
+  valid MPDAG but represents no DAG. Use `has_consistent_extension()` to check.
 
 ```{r}
 #| fig-height: 3

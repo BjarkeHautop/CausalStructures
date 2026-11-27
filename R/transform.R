@@ -51,7 +51,8 @@ NULL
 #' Orients every undirected edge of the PDAG-family graph `cg`, using the
 #' Dor-Tarsi algorithm. It repeatedly finds a sink node (no directed children,
 #' whose undirected neighbors form a clique), orients all its undirected
-#' edges toward it, and removes it. Errors if no valid DAG extension exists.
+#' edges toward it, and removes it. Errors if no valid DAG extension exists;
+#' [has_consistent_extension()] checks for one.
 #'
 #' @param cg A PDAG-family (PDAG, CPDAG, MPDAG) graph created with
 #'   [cgraph()].
@@ -62,6 +63,29 @@ NULL
 #' pdag <- cgraph(A %---% B, B %---% C, class = "PDAG")
 #' dag_from_pdag(pdag)
 #' @name dag_from_pdag
+NULL
+
+#' Check whether a PDAG has a consistent DAG extension
+#'
+#' Checks whether the PDAG-family graph `cg` has a consistent DAG extension:
+#' a DAG with the same skeleton and v-structures as `cg` that contains every
+#' directed edge of `cg`. Equivalently, `cg` represents at least one DAG, and
+#' [dag_from_pdag()] succeeds on it.
+#'
+#' Every CPDAG has one, but a PDAG or MPDAG need not: being acyclic and closed
+#' under Meek's rules does not ensure it.
+#'
+#' @param cg A PDAG-family (PDAG, CPDAG, MPDAG) graph created with
+#'   [cgraph()].
+#' @return `TRUE` if a consistent DAG extension exists, `FALSE` otherwise.
+#' @references
+#' \insertRef{dortarsi1992simple}{CausalStructures}
+#' @examplesIf julia_ready()
+#' has_consistent_extension(cgraph(A %---% B %---% C, class = "MPDAG"))
+#' has_consistent_extension(
+#'   cgraph(A %---% B %---% C %---% D %---% A, class = "MPDAG")
+#' )
+#' @name has_consistent_extension
 NULL
 
 #' Apply Meek's orientation rules
@@ -77,6 +101,15 @@ NULL
 #' * **R4**: `a --- b`, `a --- c`, and `c --> d --> b`, with `c` not adjacent to
 #'   `b` and `a` adjacent to `d`, implies `a --> b`.
 #'
+#' The rules are sound: an orientation a rule implies is in every consistent
+#' DAG extension of `cg`. When `cg` has a consistent extension (see
+#' [has_consistent_extension()]), the closure is therefore unique and does not
+#' depend on the order the rules are applied in. Without one, two rules can
+#' orient the same edge in opposite directions, so the closure is not well
+#' defined; if a rule's orientation would close a directed cycle,
+#' `meek_closure()` errors (see `check_cycles`), much like the FAIL of
+#' Algorithm 1 in Perković et al. (2017).
+#'
 #' @param cg A PDAG-family (PDAG, CPDAG, MPDAG) graph created with
 #'   [cgraph()].
 #' @param check_cycles If `TRUE` (default), check every orientation for a
@@ -91,6 +124,8 @@ NULL
 #' @return A `cgraph` of class `MPDAG`.
 #' @references
 #' \insertRef{meek1995causal}{CausalStructures}
+#'
+#' \insertRef{perkovic2017mpdag}{CausalStructures}
 #' @examplesIf julia_ready()
 #' pdag <- cgraph(A %-->% B, B %---% C, class = "PDAG")
 #' meek_closure(pdag)

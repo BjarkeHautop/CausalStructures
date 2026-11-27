@@ -17,7 +17,8 @@ A \code{cgraph} of class \code{DAG}.
 Orients every undirected edge of the PDAG-family graph \code{cg}, using the
 Dor-Tarsi algorithm. It repeatedly finds a sink node (no directed children,
 whose undirected neighbors form a clique), orients all its undirected
-edges toward it, and removes it. Errors if no valid DAG extension exists.
+edges toward it, and removes it. Errors if no valid DAG extension exists;
+\code{\link[=has_consistent_extension]{has_consistent_extension()}} checks for one.
 }
 \examples{
 \dontshow{if (julia_ready()) withAutoprint(\{ # examplesIf}

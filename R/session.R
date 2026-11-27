@@ -85,18 +85,5 @@ make_rng <- function(seed) {
   if (is.null(seed)) NULL else as.numeric(seed)
 }
 
-.onLoad <- function(libname, pkgname) {
-  jlbind::bind_client(pkgname)
-}
-
-.onAttach <- function(libname, pkgname) {
-  if (!julia_ready()) {
-    packageStartupMessage(
-      "The compiled CausalStructures.jl library is not available. Run ",
-      "jlbind::install_library() to build it."
-    )
-  }
-}
-
 #' @importFrom Rdpack reprompt
 NULL

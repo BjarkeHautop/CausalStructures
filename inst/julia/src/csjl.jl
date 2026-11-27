@@ -575,6 +575,10 @@ function meek_closure(@nospecialize(g::CausalGraph), check_cycles::Bool, r4::Boo
     )
 end
 
+function has_consistent_extension(@nospecialize(g::CausalGraph))
+    @on "has_consistent_extension" g (PDAG, CPDAG, MPDAG) CS.has_consistent_extension(g)
+end
+
 function jl_subgraph(@nospecialize(g::CausalGraph), nodes::SymSet)
     @on "subgraph" g ALL CS.subgraph(g, nodes)
 end
@@ -1029,6 +1033,9 @@ end
 #' @rdname dag_from_pdag
 #' @export
 @rcall dag_from_pdag(cg::GraphRef)::GraphRef
+#' @rdname has_consistent_extension
+#' @export
+@rcall has_consistent_extension(cg::GraphRef)::Bool
 #' @rdname ag_to_mag
 #' @export
 @rcall ag_to_mag(cg::GraphRef)::GraphRef
