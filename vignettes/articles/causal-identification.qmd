@@ -23,6 +23,8 @@ sets. Let's build a DAG with multiple confounders and mediators, Figure 6.5 of
 @peters2017elements:
 
 ```{r}
+#| label: example-dag
+
 dag <- cgraph(
   C %-->% X,
   A %-->% X + K,
@@ -38,6 +40,8 @@ plot(dag)
 unnecessary variables:
 
 ```{r}
+#| label: adjustment-parents
+
 adjustment_set(dag, "X", "Y", type = "parents")
 ```
 
@@ -45,6 +49,8 @@ adjustment_set(dag, "X", "Y", type = "parents")
 adjustment sets that block all confounding paths:
 
 ```{r}
+#| label: adjustment-backdoor
+
 adjustment_set(dag, "X", "Y", type = "backdoor")
 ```
 
@@ -52,6 +58,8 @@ adjustment_set(dag, "X", "Y", type = "backdoor")
 asymptotic variance of the causal effect estimator:
 
 ```{r}
+#| label: adjustment-optimal
+
 adjustment_set(dag, "X", "Y", type = "optimal")
 ```
 
@@ -61,18 +69,24 @@ Sometimes we need the smallest set of variables that d-separates two nodes.
 `minimal_separator()` finds one:
 
 ```{r}
+#| label: minimal-separator
+
 minimal_separator(dag, "X", "Y")
 ```
 
 The `restrict` argument limits the search to a specific pool of variables:
 
 ```{r}
+#| label: minimal-separator-restrict
+
 minimal_separator(dag, "X", "Y", restrict = c("D", "K"))
 ```
 
 The `include` argument forces certain variables to always be in the result:
 
 ```{r}
+#| label: minimal-separator-include
+
 minimal_separator(dag, "X", "Y", include = "K")
 ```
 
@@ -83,6 +97,7 @@ a graph where an unobserved confounder `U` affects both the treatment `X` and
 outcome `Y`:
 
 ```{r}
+#| label: frontdoor-dag
 #| fig-height: 3
 
 dag2 <- cgraph(U %-->% X + Y, X %-->% M %-->% Y)
@@ -93,6 +108,8 @@ The mediator `M` is a descendant of `X`, so adjusting for it violates the
 backdoor criterion:
 
 ```{r}
+#| label: frontdoor-not-backdoor
+
 is_valid_backdoor(dag2, "X", "Y", "M")
 ```
 
@@ -100,10 +117,14 @@ However, `M` intercepts every causal path from `X` to `Y` and is itself
 unconfounded; this is exactly the *frontdoor criterion*:
 
 ```{r}
+#| label: is-valid-frontdoor
+
 is_valid_frontdoor(dag2, "X", "Y", "M")
 ```
 
 ```{r}
+#| label: frontdoor-set
+
 frontdoor_set(dag2, "X", "Y")
 ```
 
@@ -119,6 +140,7 @@ Consider a graph where `U` is an unobserved confounder and `Z` is an available
 instrument, but there is no mediator on the path from `X` to `Y`:
 
 ```{r}
+#| label: iv-dag
 #| fig-height: 3
 
 dag3 <- cgraph(U %-->% X + Y, Z %-->% X %-->% Y)
@@ -128,6 +150,8 @@ plot(dag3)
 Without a mediator, the frontdoor criterion cannot apply here:
 
 ```{r}
+#| label: iv-not-frontdoor
+
 is_valid_frontdoor(dag3, "X", "Y", "Z")
 ```
 
@@ -136,6 +160,8 @@ d-separated from `Y` once the causal edge `X --> Y` is removed, so it can only
 affect `Y` through `X`:
 
 ```{r}
+#| label: is-valid-iv
+
 is_valid_iv(dag3, "X", "Y", "Z")
 ```
 
@@ -144,6 +170,8 @@ An instrument may also only be valid conditionally on a set of variables. Here
 `W`:
 
 ```{r}
+#| label: conditional-iv
+
 dag5 <- cgraph(W %-->% Z + Y, Z %-->% X %-->% Y, U %-->% X + Y)
 is_valid_iv(dag5, "X", "Y", "Z")
 is_valid_iv(dag5, "X", "Y", "Z", given = "W")
@@ -153,6 +181,8 @@ is_valid_iv(dag5, "X", "Y", "Z", given = "W")
 makes it valid, and `restrict` limits both to the observed variables:
 
 ```{r}
+#| label: iv-set
+
 iv_set(dag5, "X", "Y")
 is.null(iv_set(dag5, "X", "Y", restrict = c("Z", "X", "Y")))
 ```
@@ -165,6 +195,8 @@ in the graph. An ADMG arises naturally by projecting unobserved variables out of
 a DAG with `latent_project()`. Let's project `U` out of `dag3`:
 
 ```{r}
+#| label: latent-project
+
 admg <- latent_project(dag3, "U")
 admg
 ```
@@ -173,6 +205,8 @@ Removing `U` introduces `X <-> Y`, which captures its confounding effect. The
 functions discussed above also work on ADMGs, e.g.:
 
 ```{r}
+#| label: iv-admg
+
 is_valid_iv(admg, "X", "Y", "Z")
 ```
 
@@ -185,6 +219,8 @@ estimand as a formula.
 On a graph with an observed confounder, it recovers the familiar g-formula:
 
 ```{r}
+#| label: id-dag
+
 dag4 <- cgraph(Z %-->% X + Y, X %-->% Y)
 id(dag4, "X", "Y")
 ```
@@ -196,6 +232,8 @@ confounder of `X` and `Y`, and `M` mediates the effect of `X` on `Y`. Projecting
 the effect through the mediator:
 
 ```{r}
+#| label: id-frontdoor
+
 admg2 <- latent_project(dag2, "U")
 id(admg2, "X", "Y")
 ```
@@ -208,12 +246,16 @@ convention.
 with `U` projected out, the causal effect cannot be identified:
 
 ```{r}
+#| label: id-not-identifiable
+
 is.null(id(admg, "X", "Y"))
 ```
 
 `idc()` extends `id()` to conditional effects $P(y \mid do(x), z)$:
 
 ```{r}
+#| label: idc
+
 idc(admg2, "X", "Y", given = "M")
 ```
 

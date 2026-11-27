@@ -21,6 +21,8 @@ Let's build a DAG with a confounder `A` that affects both `X` and `Y`, and a
 mediator `M` between `X` and `Y`:
 
 ```{r}
+#| label: create-dag
+
 dag <- cgraph(A %-->% X + Y, X %-->% M %-->% Y, class = "DAG")
 dag
 ```
@@ -37,6 +39,7 @@ construct it. For a DAG, this means all edges are directed (`%-->%`) and there
 are no cycles. Let's try to create a DAG with a cycle:
 
 ```{r}
+#| label: invalid-dag
 #| error: true
 
 invalid_dag <- cgraph(A %-->% B %-->% C %-->% A)
@@ -50,6 +53,7 @@ let's plot our DAG:
 [^1]: Especially with causal graphs.
 
 ```{r}
+#| label: plot-dag
 #| fig-height: 3
 
 plot(dag)
@@ -66,6 +70,8 @@ conditionally independent. For DAGs, this is determined using *d-separation*.
 Are `X` and `Y` independent?
 
 ```{r}
+#| label: d-separated
+
 d_separated(dag, "X", "Y")
 ```
 
@@ -74,6 +80,8 @@ No, there is a directed path `X --> M --> Y`.
 If we condition on the mediator `M`, does that make them independent?
 
 ```{r}
+#| label: d-separated-given-m
+
 d_separated(dag, "X", "Y", given = "M")
 ```
 
@@ -82,6 +90,8 @@ Still no, the backdoor path via `A`, `X <-- A --> Y`, remains open.
 What if we condition on both `A` and `M`?
 
 ```{r}
+#| label: d-separated-given-am
+
 d_separated(dag, "X", "Y", given = c("A", "M"))
 ```
 
@@ -96,18 +106,24 @@ conditioning on a valid adjustment set.
 Let's find one automatically:
 
 ```{r}
+#| label: adjustment-set
+
 adjustment_set(dag, "X", "Y")
 ```
 
 We can also verify that a specific set is valid:
 
 ```{r}
+#| label: is-valid-adjustment
+
 is_valid_adjustment(dag, "X", "Y", "A")
 ```
 
 And enumerate all minimal valid adjustment sets:
 
 ```{r}
+#| label: all-adjustment-sets
+
 all_adjustment_sets(dag, "X", "Y")
 ```
 

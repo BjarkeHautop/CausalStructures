@@ -31,6 +31,7 @@ class; otherwise it remains undirected.
 Given a DAG, `dag_to_cpdag()` computes its CPDAG:
 
 ```{r}
+#| label: plot-cpdag
 #| fig-height: 3
 
 dag <- cgraph(C %-->% X, A %-->% X + Y, Y %-->% Z)
@@ -46,16 +47,22 @@ because no v-structure or Meek rule forces their orientation.
 lists them all:
 
 ```{r}
+#| label: count-dags
+
 count_dags(cpdag)
 ```
 
 ```{r}
+#| label: enumerate-dags
+
 enumerate_dags(cpdag)
 ```
 
 When you need one concrete DAG to work with, `dag_from_pdag()` picks one:
 
 ```{r}
+#| label: dag-from-pdag
+
 dag_from_pdag(cpdag)
 ```
 
@@ -63,6 +70,8 @@ You can compute adjustment sets on a CPDAG, and the result is valid for every
 DAG in the equivalence class:
 
 ```{r}
+#| label: adjustment-cpdag
+
 all_adjustment_sets(cpdag, "X", "Z")
 ```
 
@@ -74,6 +83,8 @@ discovery, orienting some edges of a CPDAG.
 a PDAG to obtain an MPDAG:
 
 ```{r}
+#| label: meek-closure
+
 pdag <- cgraph(C %---% X, A %-->% X, A %---% Y, Y %-->% Z, class = "PDAG")
 mpdag <- meek_closure(pdag)
 mpdag
@@ -84,6 +95,8 @@ Here, `X --- C` was oriented to `X --> C` using Meek's rules.
 All the functions shown above work on any PDAG, CPDAG or MPDAG:
 
 ```{r}
+#| label: mpdag-queries
+
 count_dags(pdag)
 all_adjustment_sets(mpdag, "X", "Z")
 ```
@@ -98,6 +111,7 @@ MPDAG, yet it cannot be oriented into a DAG without introducing a new
 v-structure:
 
 ```{r}
+#| label: no-consistent-extension
 #| error: true
 
 cg <- cgraph(A %---% B %---% C %---% D %---% A, class = "PDAG")
@@ -125,6 +139,8 @@ Consider a MAG where `A` and `B` share a hidden common cause, `C` directly
 causes `B`, and `B` directly causes `D`:
 
 ```{r}
+#| label: mag
+
 mag <- cgraph(A %<->% B, C %-->% B %-->% D, class = "MAG")
 mag
 ```
@@ -133,6 +149,8 @@ mag
 this MAG, so all MAGs that encode the same conditional independences:
 
 ```{r}
+#| label: mag-to-pag
+
 pag <- mag_to_pag(mag)
 pag
 ```
@@ -148,6 +166,8 @@ via Zhang's orientation rule R1: since `A` and `D` are non-adjacent and
 `enumerate_mags()` lets you explore the equivalence class:
 
 ```{r}
+#| label: enumerate-mags
+
 enumerate_mags(pag)
 ```
 

@@ -1,2 +1,5 @@
 [lint]
 ignore = ["true_false_symbol"]
+
+[lint.undesirable_operator]
+operators = ["->>", ":::"]

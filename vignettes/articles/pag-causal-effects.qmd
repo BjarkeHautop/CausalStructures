@@ -25,6 +25,7 @@ and `B` share a hidden common cause, and `C` and `B` each cause their successor,
 with an added direct effect `A --> D`:
 
 ```{r}
+#| label: plot-pag
 #| fig-height: 3
 
 mag <- cgraph(A %<->% B, C %-->% B %-->% D, A %-->% D, class = "MAG")
@@ -40,6 +41,8 @@ Consequently, `backdoor_set()` cannot determine an adjustment set from the PAG
 alone:
 
 ```{r}
+#| label: no-backdoor-set
+
 is.null(backdoor_set(pag, "A", "D"))
 ```
 
@@ -52,15 +55,19 @@ generalized adjustment criterion (GAC) can therefore be applied directly to the
 PAG with `all_adjustment_sets()`:
 
 ```{r}
+#| label: all-adjustment-sets
+
 all_adjustment_sets(pag, "B", "D", minimal = FALSE)
 ```
 
 ## Adjustment sets
 
 `pagcauses()` considers MAGs compatible with the PAG and returns adjustment sets
-that are valid in at least one such MAG [@wang2025pagcauses]:
+that are valid in at least one such MAG\ [@wang2025pagcauses]:
 
 ```{r}
+#| label: pagcauses
+
 pagcauses(pag, "A", "D")
 ```
 
@@ -74,6 +81,8 @@ The same procedure applies when the ambiguity occurs elsewhere in the graph. For
 example:
 
 ```{r}
+#| label: pagcauses-c
+
 pagcauses(pag, "C", "D")
 ```
 
@@ -81,6 +90,8 @@ If there is no MAG compatible with the PAG in which `D` can have a causal effect
 on `A`, `pagcauses()` returns no possible causal effect:
 
 ```{r}
+#| label: pagcauses-reverse
+
 pagcauses(pag, "D", "A")
 ```
 
@@ -93,6 +104,7 @@ papers. Selection bias shows up as an undirected edge in a PAG, and all three
 functions throw an error if the PAG has one:
 
 ```{r}
+#| label: selection-bias
 #| error: true
 
 selection_pag <- cgraph(A %---% B %---% C %---% D %---% A, class = "PAG")
@@ -107,8 +119,8 @@ $O(3^{(d^2-d)/2})$ with the number of nodes $d$.
 
 `pagcauses()` avoids constructing these MAGs. Instead, it uses graphical
 conditions to check whether a candidate adjustment set can be valid for a MAG
-compatible with the PAG. This reduces the complexity to $O(5^d d^6)$
-[@wang2025pagcauses, Section 3.4].
+compatible with the PAG. This reduces the complexity to
+$O(5^d d^6)$\ [@wang2025pagcauses, Section 3.4].
 
 Depending on your graph size, the brute force approach could of course still be
 faster in practice.
@@ -120,9 +132,11 @@ faster in practice.
 `possible_local_structures()`. For a single node `x`, this function enumerates
 which subsets of its circle-marked neighbors could resolve to `x <-> v`, with
 the remaining circle-marked edges resolving to `x --> v`, in some consistent
-MAG [@wang2023localbk]:
+MAG\ [@wang2023localbk]:
 
 ```{r}
+#| label: possible-local-structures
+
 possible_local_structures(pag, "A")
 ```
 
@@ -132,10 +146,14 @@ Pairing a local structure with `maximal_local_mag()` resolves the edges around
 `A` implied by this local background knowledge:
 
 ```{r}
+#| label: maximal-local-mag
+
 maximal_local_mag(pag, "A", character())
 ```
 
 ```{r}
+#| label: maximal-local-mag-b
+
 maximal_local_mag(pag, "A", "B")
 ```
 
@@ -159,6 +177,7 @@ Consider a MAG where `A` confounds `X`, `B --> X`, and `X` causes `Y`, and view
 its Markov equivalence class:
 
 ```{r}
+#| label: plot-pag3
 #| fig-height: 3
 
 mag3 <- cgraph(B %-->% X, A %<->% X, A %-->% Y, X %-->% Y, class = "MAG")
@@ -169,6 +188,8 @@ plot(pag3)
 We can then check whether the effect of `X` on `Y` is identifiable with `idp()`:
 
 ```{r}
+#| label: idp
+
 idp(pag3, "X", "Y")
 ```
 
@@ -176,6 +197,8 @@ The effect is identifiable, and conditioning on `A` also identifies the
 conditional effect:
 
 ```{r}
+#| label: cidp
+
 cidp(pag3, "X", "Y", given = "A")
 ```
 

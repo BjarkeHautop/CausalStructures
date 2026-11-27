@@ -596,12 +596,23 @@ The gap between plots is `plot_options("spacing")`, or the `spacing` argument of
 A plot (or an arrangement) printed with `newpage = FALSE` is drawn into the
 current grid viewport instead of a new page, e.g. as one panel of a larger grid
 figure. `cgraph_grob()` gives its grid grob, which also lets you combine it with
-ggplot2 plots through patchwork:
+ggplot2 plots through patchwork. Here the DAG is shown next to data simulated
+from it:
 
 ```{r}
-#| eval: false
+#| label: patchwork
+#| fig-width: 8
+#| fig-height: 4
 
-patchwork::wrap_elements(full = cgraph_grob(cgraph_plot(dag))) + my_ggplot
+library(ggplot2)
+library(patchwork)
+
+data <- simulate_data(dag, 200, seed = 1)
+scatter <- ggplot(data, aes(X, Y)) +
+  geom_point(alpha = 0.5) +
+  theme_minimal()
+
+wrap_elements(full = cgraph_grob(cgraph_plot(dag))) + scatter
 ```
 
 ## Combining options
