@@ -637,6 +637,11 @@ makeContent.cs_edge_grob <- function(x) {
   trim_start_mm <- 0
   trim_end_mm <- 0
 
+  # The arrowhead's outline is always solid: a dashed edge's lty would
+  # otherwise dash the polygon's border, leaving a ragged, broken head.
+  head_gp <- x$gp
+  head_gp$lty <- "solid"
+
   .arrowhead_grob <- function(tip_x, tip_y, into) {
     geo <- .plot_arrowhead_geometry(into[1], into[2], x$arrow)
     if (is.null(path)) {
@@ -651,7 +656,7 @@ makeContent.cs_edge_grob <- function(x) {
       grob <- grid::polygonGrob(
         x = grid::unit.c(c1x, tip_x, c2x),
         y = grid::unit.c(c1y, tip_y, c2y),
-        gp = x$gp
+        gp = head_gp
       )
     } else {
       grob <- grid::polygonGrob(
@@ -663,7 +668,7 @@ makeContent.cs_edge_grob <- function(x) {
           c(tip_y - geo$corner1[2], tip_y, tip_y - geo$corner2[2]),
           "mm"
         ),
-        gp = x$gp
+        gp = head_gp
       )
     }
     list(grob = grob, base_offset_mm = geo$base_offset_mm)
