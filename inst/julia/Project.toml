@@ -1,5 +1,5 @@
-name = "csjl"
-uuid = "5b7847be-0a43-48f2-a83d-4b9045fd9db0"
+name = "CausalStructuresBindings"
+uuid = "471030d8-cca3-36b8-8268-f327ff5a2fd6"
 version = "0.1.0"
 
 # The binding package of the R package, which jlbind::install_library() compiles

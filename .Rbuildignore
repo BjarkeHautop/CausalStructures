@@ -20,7 +20,6 @@
 ^vignettes/articles$
 ^vignettes/
 ^\.jlbind$
-^inst/csjl$
 ^_quartodown\.yml$
 ^_quarto$
 ^_quartodown$

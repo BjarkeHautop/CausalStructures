@@ -3,7 +3,7 @@
 # The entrypoints of the Julia binding package, which
 # jlbind::bind_client() looks up in the compiled library and puts into
 # `.jlbind` for the functions below.
-.jlbind_module <- "csjl"
+.jlbind_module <- "CausalStructuresBindings"
 .jlbind_entries <- c(
   "jl_cgraph",
   "jl_generate_graph",

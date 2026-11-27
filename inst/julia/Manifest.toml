@@ -2,7 +2,7 @@
 
 julia_version = "1.13.3"
 manifest_format = "2.1"
-project_hash = "c3bfb8295f693b73e930afd72a783b39c3e884d7"
+project_hash = "17dfd176d7415a762e57f0985a74fd726a074432"
 
 [[deps.ArgTools]]
 uuid = "0dad84c5-d112-42e6-8d28-ef12dabb789f"
@@ -32,6 +32,12 @@ version = "1.4.0"
     Makie = "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
     NetworkLayout = "46757867-2c16-5918-afeb-47bfcb05e46a"
     Sugiyama = "a85cd6b6-3810-52a0-aaf7-38a6bd88fd85"
+
+[[deps.CausalStructuresBindings]]
+deps = ["CausalStructures", "JLBind", "NetworkLayout", "StableRNGs", "Sugiyama"]
+path = "."
+uuid = "471030d8-cca3-36b8-8268-f327ff5a2fd6"
+version = "0.1.0"
 
 [[deps.CompilerSupportLibraries_jll]]
 deps = ["Artifacts", "Libdl"]
@@ -309,12 +315,6 @@ version = "1.3.2+0"
 deps = ["CompilerSupportLibraries_jll", "Libdl"]
 uuid = "3161d3a3-bdf6-5164-811a-617609db77b4"
 version = "1.5.7+1"
-
-[[deps.csjl]]
-deps = ["CausalStructures", "JLBind", "NetworkLayout", "StableRNGs", "Sugiyama"]
-path = "."
-uuid = "5b7847be-0a43-48f2-a83d-4b9045fd9db0"
-version = "0.1.0"
 
 [[deps.libblastrampoline_jll]]
 deps = ["Artifacts", "Libdl"]

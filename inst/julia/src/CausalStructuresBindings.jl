@@ -1,9 +1,10 @@
 """
-    csjl
+    CausalStructuresBindings
 
-The binding layer that exposes CausalStructures.jl to R. It is compiled with
-`juliac --trim=safe` into a shared library that R loads with `dyn.load` and
-calls with `.Call`: each entrypoint takes and returns R objects (`SEXP`s) and
+The binding package of the R package CausalStructures, exposing
+CausalStructures.jl to R. jlbind compiles it with `juliac --trim=safe` into a
+shared library that R loads with `dyn.load` and calls through jlbind's
+`.External` routine: each entrypoint takes and returns R objects (`SEXP`s) and
 converts them itself through R's C API, so there is no marshalling layer in
 between.
 
@@ -14,7 +15,7 @@ reference (`RRef{CausalGraph}`, an external pointer of class `cgraph`). Every
 entrypoint branches on the concrete graph class before calling into
 CausalStructures, so that `--trim` sees only statically resolved calls.
 """
-module csjl
+module CausalStructuresBindings
 
 import CausalStructures as CS
 using CausalStructures:

@@ -1,9 +1,9 @@
 # Design notes:
 # - CausalStructures.jl is compiled with juliac by jlbind, into one library with
 #   the binding packages of every installed package that uses jlbind; the
-#   binding package is inst/julia (`csjl`). There is no Julia session to start
-#   and nothing to precompile.
-# - Each `@rcall` entrypoint `csjl_<name>` takes and returns R objects and
+#   binding package is inst/julia (`CausalStructuresBindings`). There is no
+#   Julia session to start and nothing to precompile.
+# - Each `@rcall` entrypoint `<name>` takes and returns R objects and
 #   converts them itself through R's C API, so a call is a single
 #   `.External(.jlbind$.call, .jlbind$<name>, ...)`, through jlbind's own
 #   routine: the package has no compiled code of its own.
@@ -66,7 +66,7 @@ julia_ready <- function() {
 
 # Plain R data to save a graph as, called by jlbind when R serializes one (see
 # `r_saved_by` in JLBind). Julia rebuilds the graph from it
-# on first use after loading (`r_restore` in inst/julia/src/csjl.jl).
+# on first use after loading (`r_restore` in inst/julia/src/CausalStructuresBindings.jl).
 # jarl-ignore unused_function: called from C by jlbind (src/state.c) when saving
 .jlbind_saved_state <- function(x) {
   marks <- jl_edge_marks(x)

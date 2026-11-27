@@ -118,12 +118,14 @@ JLBind); see its `DESIGN.md`. In short:
 
 This is the code to read first for anything touching the R<->Julia boundary.
 
-- `src/csjl.jl` (module `csjl`) uses JLBind: its `@rcall f(a::T, ...)::R`
-  exports `SEXP csjl_f(SEXP *args, int n)` (checking the argument count itself),
-  converting each argument with `from_sexp(T, a)`, calling `f`, and converting
-  the result with `to_sexp`. `SEXP` passes an R object built in place through
-  unchanged (`edges`, `jl_edge_marks`, `jl_simulate_data`, built with JLBind's
-  `protect`, `alloc`, `mkchar`, ...).
+- `src/CausalStructuresBindings.jl` (module `CausalStructuresBindings`, the name
+  jlbind gives a binding package: `<pkg>Bindings`) uses JLBind: its
+  `@rcall f(a::T, ...)::R` exports
+  `SEXP jlbind24_CausalStructuresBindings_f(SEXP *args, int n)` (checking the
+  argument count itself), converting each argument with `from_sexp(T, a)`,
+  calling `f`, and converting the result with `to_sexp`. `SEXP` passes an R
+  object built in place through unchanged (`edges`, `jl_edge_marks`,
+  `jl_simulate_data`, built with JLBind's `protect`, `alloc`, `mkchar`, ...).
 - `jlbind::update_entrypoints()` writes an R function per `@rcall` into
   `R/jlbind-wrappers.R`, with the `#'` comments directly above the `@rcall`. A
   function that needs no R code is named as in R and exported from there
@@ -162,23 +164,23 @@ This is the code to read first for anything touching the R<->Julia boundary.
 - A trim failure inside CausalStructures.jl itself (e.g. a boxed captured
   variable) is fixed there, with the call added to its `trim-check/entry.jl`,
   which only catches what it calls (keyword forms included).
-- Adding a wrapped function: write the Julia function in `csjl.jl`, add an
-  `@rcall` declaration (with its roxygen tags, or a `jl_` prefix and a
-  hand-written R function calling `jl_name()`), and run
-  `jlbind::update_entrypoints()` and `roxygen2::roxygenise()`. Then rebuild the
-  library (and reload). A function defined in an `@eval` loop builds its name
-  there, so keep that in step with the `@rcall`.
+- Adding a wrapped function: write the Julia function in
+  `CausalStructuresBindings.jl`, add an `@rcall` declaration (with its roxygen
+  tags, or a `jl_` prefix and a hand-written R function calling `jl_name()`),
+  and run `jlbind::update_entrypoints()` and `roxygen2::roxygenise()`. Then
+  rebuild the library (and reload). A function defined in an `@eval` loop builds
+  its name there, so keep that in step with the `@rcall`.
 
 ### Calling the library (no compiled code here)
 
 - The package is pure R: it has no `src/`. `R/jlbind-wrappers.R` lists the
   entrypoint names (`.jlbind_entries`) and each wrapper calls
   `.External(.jlbind$.call, .jlbind$<name>, args...)`. `jlbind::bind_client()`
-  fills `.jlbind` with pointers to the library's `csjl_<name>` functions and
-  `.call` with jlbind's own C routine, which passes the arguments on and raises
-  a returned `jlbind_error` as an R error once the Julia call has returned, so
-  no R wrapper needs to check results. A function called before binding errors
-  instead of crashing. Fixes to how clients call the library ship with jlbind.
+  fills `.jlbind` with pointers to the library's entrypoints and `.call` with
+  jlbind's own C routine, which passes the arguments on and raises a returned
+  `jlbind_error` as an R error once the Julia call has returned, so no R wrapper
+  needs to check results. A function called before binding errors instead of
+  crashing. Fixes to how clients call the library ship with jlbind.
 
 ### The R side
 
@@ -212,11 +214,11 @@ library: its address is the graph's registry handle, and a C finalizer releases
 the library's copy when R collects it (the release is deferred to the next graph
 store, since a finalizer can run mid-call). It survives `saveRDS()` and the like
 through JLBind's `r_saved_by`: `.jlbind_saved_state()` (`R/session.R`) gives the
-plain R data it is saved as, only when saved, and `r_restore` in `csjl.jl`
-rebuilds it on first use after loading. Query functions (`R/queries.R`,
-`R/identification.R`) return plain R vectors, lists and data frames; transform
-functions (`R/transform.R`) return new `cgraph`s. `R/data.R` covers simulating
-data from a graph.
+plain R data it is saved as, only when saved, and `r_restore` in
+`CausalStructuresBindings.jl` rebuilds it on first use after loading. Query
+functions (`R/queries.R`, `R/identification.R`) return plain R vectors, lists
+and data frames; transform functions (`R/transform.R`) return new `cgraph`s.
+`R/data.R` covers simulating data from a graph.
 
 ### Plotting (`R/plot.R`, `R/plot-compose.R`, `R/plot-options.R`, `R/plot-routing.R`, `R/layout.R`)
 
