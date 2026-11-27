@@ -1,0 +1,255 @@
+# CausalStructures
+
+> Representing and Reasoning About Causal Graphs
+
+## Home
+
+CausalStructures is an R binding to the Julia package [CausalStructures.jl](https://github.com/BjarkeHautop/CausalStructures.jl), for representing, validating, and reasoning about causal graphs
+
+### Installation
+
+Install CausalStructures from GitHub:
+
+``` r
+pak::pak("BjarkeHautop/CausalStructures")
+```
+
+CausalStructures needs [Julia](https://julialang.org/) (\>= 1.13); see <https://julialang.org/install/> for the recommended way to install Julia. Once the package is installed, build the compiled CausalStructures.jl library it calls with
+
+``` r
+jlbind::install_library()
+```
+
+This takes a few minutes while Julia downloads and compiles the dependencies, and needs to be redone after installing or updating CausalStructures (or any other package built on [jlbind](https://github.com/BjarkeHautop/jlbind), since they share one compiled library). Pass `julia = "/path/to/julia"` (or set the `JULIA` environment variable) to use a Julia other than the one on the `PATH`.
+
+The compiled library uses the runtime of the Julia that built it, so run `jlbind::install_library(force = TRUE)` again if that Julia is removed (for example by a `juliaup` update).
+
+### Graph types
+
+The following graph types are supported, shown here following the abstract type hierarchy from CausalStructures.jl:
+
+    CausalGraph
+    ├─ DAG            Directed Acyclic Graph
+    ├─ UG             Undirected Graph
+    ├─ AbstractPDAG   All Partially Directed Acyclic Graphs
+    │  ├─ PDAG        Partially Directed Acyclic Graph
+    │  ├─ CPDAG       Completed Partially Directed Acyclic Graph
+    │  └─ MPDAG       Maximally Oriented Partially Directed Acyclic Graph
+    ├─ ADMG           Acyclic Directed Mixed Graph
+    ├─ AbstractAG     All Ancestral Graphs
+    │  ├─ AG          Ancestral Graph
+    │  └─ MAG         Maximal Ancestral Graph
+    ├─ PAG            Partial Ancestral Graph
+    └─ UNKNOWN        No structural constraints
+
+Each graph class encodes structural constraints, such as no cycles, closed under Meek’s rules, etc., and these constraints are verified on construction.
+
+### Example
+
+First, we define a causal graph using the `cgraph()` function, giving its edges and its class:
+
+``` r
+library(CausalStructures)
+
+dag <- cgraph("A --> X + Y, X --> M --> Y", class = "DAG")
+
+# Alternatively, wrap the edges in %...%, and then not use a string:
+cgraph(A %-->% X + Y, X %-->% M %-->% Y, class = "DAG")
+#> DAG with 4 nodes and 4 edges:
+#>   nodes: A, M, X, Y
+#>   edges:
+#>     A --> X, A --> Y, X --> M, M --> Y
+```
+
+You can then run a number of queries and transformations on the causal graph:
+
+``` r
+parents(dag, "Y")
+#> [1] "A" "M"
+adjustment_set(dag, "X", "Y")
+#> [1] "A"
+
+cpdag <- dag_to_cpdag(dag)
+cpdag
+#> CPDAG with 4 nodes and 4 edges:
+#>   nodes: A, M, X, Y
+#>   edges:
+#>     A --- X, M --- X, M --> Y, A --> Y
+```
+
+and plot it, here highlighting the treatment, the outcome and the adjustment set:
+
+``` r
+cgraph_plot(dag) |>
+  style_nodes(fill = "lightskyblue", nodes = c("X", "Y")) |>
+  style_nodes(fill = "gold", nodes = adjustment_set(dag, "X", "Y"))
+```
+
+![](man/figures/README-plot-1.png)
+
+The DAG drawn left to right, with X and Y in blue and the adjustment set, A, in gold.
+
+See the [documentation site](https://bjarkehautop.github.io/CausalStructures/) for the full documentation.
+
+### Multi-threading
+
+Some algorithms (`all_backdoor_sets()`, `all_adjustment_sets()`, `all_frontdoor_sets()`, `enumerate_dags()`, `count_dags()`, `enumerate_mags()`, `pagcauses()`) can use multiple threads. To do so, set the `JULIA_NUM_THREADS` environment variable (a number, or `"auto"` for one per core) *before* loading the package, for example in your `.Renviron` file or with
+
+``` r
+Sys.setenv(JULIA_NUM_THREADS = "4")
+library(CausalStructures)
+```
+
+## Articles
+
+- [Getting Started](https://bjarkehautop.github.io/CausalStructures/vignettes/CausalStructures.llms.md)
+- [Benchmarks](https://bjarkehautop.github.io/CausalStructures/vignettes/articles/benchmarks.llms.md)
+- [Causal Identification](https://bjarkehautop.github.io/CausalStructures/vignettes/articles/causal-identification.llms.md)
+- [Equivalence Classes](https://bjarkehautop.github.io/CausalStructures/vignettes/articles/equivalence-classes.llms.md)
+- [Graph Classes](https://bjarkehautop.github.io/CausalStructures/vignettes/articles/graph-classes.llms.md)
+- [PAG Causal Effects](https://bjarkehautop.github.io/CausalStructures/vignettes/articles/pag-causal-effects.llms.md)
+- [Plotting Causal Graphs](https://bjarkehautop.github.io/CausalStructures/vignettes/articles/plot.llms.md)
+
+## Reference
+
+### Construction
+
+Build causal graphs.
+
+- [`cgraph()`](https://bjarkehautop.github.io/CausalStructures/reference/cgraph.llms.md): Create a causal graph
+- [``%-->%``, ``%<--%``, ``%---%``, ``%<->%``, ``%o->%``, ``%<-o%``, ``%o--%``, ``%--o%``, ``%o-o%``, ``%!-->%``, ``%!<--%``](https://bjarkehautop.github.io/CausalStructures/reference/edge-operators.llms.md): Edge specification operators
+- [``==`(<cgraph>)`, ``!=`(<cgraph>)`](https://bjarkehautop.github.io/CausalStructures/reference/cgraph-equality.llms.md): Compare two graphs
+
+### Graph queries
+
+Whole-graph queries: nodes, edges, and adjacency.
+
+- [`nodes()`, `topological_sort()`, `exogenous_nodes()`](https://bjarkehautop.github.io/CausalStructures/reference/graph-queries.llms.md): Graph-level node queries
+- [`has_edge()`](https://bjarkehautop.github.io/CausalStructures/reference/has_edge.llms.md): Test whether two nodes are adjacent
+- [`edges()`](https://bjarkehautop.github.io/CausalStructures/reference/edges.llms.md): Get all edges in a graph
+
+### Node-set queries
+
+Relatives of a single node.
+
+- [`ancestors()`, `descendants()`, `parents()`, `children()`, `spouses()`](https://bjarkehautop.github.io/CausalStructures/reference/node-queries.llms.md): Node-set queries
+- [`markov_blanket()`](https://bjarkehautop.github.io/CausalStructures/reference/markov_blanket.llms.md): Markov blanket of a node
+- [`neighbors()`](https://bjarkehautop.github.io/CausalStructures/reference/neighbors.llms.md): Neighbors of a node
+- [`possible_ancestors()`, `possible_descendants()`](https://bjarkehautop.github.io/CausalStructures/reference/possible-queries.llms.md): Possible-ancestor/descendant node-set queries
+- [`anteriors()`, `posteriors()`](https://bjarkehautop.github.io/CausalStructures/reference/anteriors.llms.md): Anterior/posterior node-set queries
+- [`possible_d_sep()`](https://bjarkehautop.github.io/CausalStructures/reference/possible_d_sep.llms.md): Find the D-SEP set of two nodes
+- [`districts()`](https://bjarkehautop.github.io/CausalStructures/reference/districts.llms.md): Districts of a mixed graph
+
+### Graph class predicates
+
+Test structural properties of a graph.
+
+- [`is_dag()`, `is_pdag()`, `is_cpdag()`, `is_mpdag()`, `is_ug()`, `is_admg()`, `is_ag()`, `is_mag()`, `is_pag()`, `is_simple()`, `is_acyclic()`](https://bjarkehautop.github.io/CausalStructures/reference/predicates.llms.md): Graph class predicates
+
+### Transformations
+
+Derive a new graph from an existing one.
+
+- [`skeleton()`](https://bjarkehautop.github.io/CausalStructures/reference/skeleton.llms.md): Drop edge marks to an undirected graph
+- [`moralize()`](https://bjarkehautop.github.io/CausalStructures/reference/moralize.llms.md): Moralize a graph
+- [`dag_to_cpdag()`](https://bjarkehautop.github.io/CausalStructures/reference/dag_to_cpdag.llms.md): Convert a DAG to its CPDAG
+- [`dag_from_pdag()`](https://bjarkehautop.github.io/CausalStructures/reference/dag_from_pdag.llms.md): Extend a PDAG to a consistent DAG
+- [`has_consistent_extension()`](https://bjarkehautop.github.io/CausalStructures/reference/has_consistent_extension.llms.md): Check whether a PDAG has a consistent DAG extension
+- [`meek_closure()`](https://bjarkehautop.github.io/CausalStructures/reference/meek_closure.llms.md): Apply Meek's orientation rules
+- [`apply_background_knowledge()`](https://bjarkehautop.github.io/CausalStructures/reference/apply_background_knowledge.llms.md): Apply background knowledge to a PDAG
+- [`dag_to_mpdag()`](https://bjarkehautop.github.io/CausalStructures/reference/dag_to_mpdag.llms.md): Convert a DAG to its MPDAG
+- [`ag_to_mag()`](https://bjarkehautop.github.io/CausalStructures/reference/ag_to_mag.llms.md): Convert an AG to a Markov equivalent MAG
+- [`mag_to_pag()`](https://bjarkehautop.github.io/CausalStructures/reference/mag_to_pag.llms.md): Map a MAG to its PAG equivalence class
+- [`mag_from_pag()`](https://bjarkehautop.github.io/CausalStructures/reference/mag_from_pag.llms.md): Resolve a PAG to a representative MAG
+- [`subgraph()`](https://bjarkehautop.github.io/CausalStructures/reference/subgraph.llms.md): Induced subgraph
+- [`latent_project()`](https://bjarkehautop.github.io/CausalStructures/reference/latent_project.llms.md): Project out latent variables
+- [`exogenize()`](https://bjarkehautop.github.io/CausalStructures/reference/exogenize.llms.md): Make nodes exogenous
+- [`normalize_latent_structure()`](https://bjarkehautop.github.io/CausalStructures/reference/normalize_latent_structure.llms.md): Normalize latent structure
+- [`condition_marginalize()`](https://bjarkehautop.github.io/CausalStructures/reference/condition_marginalize.llms.md): Condition and marginalize a graph
+
+### Mutation and reclassification
+
+Add or remove edges/nodes, or change a graph's tagged class.
+
+- [`add_edges()`, `remove_edges()`](https://bjarkehautop.github.io/CausalStructures/reference/edge-mutation.llms.md): Add or remove edges
+- [`add_nodes()`, `remove_nodes()`](https://bjarkehautop.github.io/CausalStructures/reference/node-mutation.llms.md): Add or remove isolated nodes
+- [`reclass()`](https://bjarkehautop.github.io/CausalStructures/reference/reclass.llms.md): Reclassify a graph
+
+### Separation and identification
+
+d-/m-separation and adjustment/frontdoor/IV identification.
+
+- [`d_separated()`](https://bjarkehautop.github.io/CausalStructures/reference/d_separated.llms.md): Test d-separation
+- [`m_separated()`](https://bjarkehautop.github.io/CausalStructures/reference/m_separated.llms.md): Test m-separation
+- [`minimal_separator()`](https://bjarkehautop.github.io/CausalStructures/reference/minimal_separator.llms.md): Find a minimal separator
+- [`adjustment_set()`](https://bjarkehautop.github.io/CausalStructures/reference/adjustment_set.llms.md): Find an adjustment set
+- [`frontdoor_set()`](https://bjarkehautop.github.io/CausalStructures/reference/frontdoor_set.llms.md): Find a frontdoor adjustment set
+- [`is_valid_backdoor()`](https://bjarkehautop.github.io/CausalStructures/reference/is_valid_backdoor.llms.md): Validate a backdoor adjustment set
+- [`all_backdoor_sets()`](https://bjarkehautop.github.io/CausalStructures/reference/all_backdoor_sets.llms.md): Enumerate backdoor adjustment sets
+- [`all_frontdoor_sets()`](https://bjarkehautop.github.io/CausalStructures/reference/all_frontdoor_sets.llms.md): Enumerate frontdoor adjustment sets
+- [`is_valid_adjustment()`](https://bjarkehautop.github.io/CausalStructures/reference/is_valid_adjustment.llms.md): Validate an adjustment set
+- [`all_adjustment_sets()`](https://bjarkehautop.github.io/CausalStructures/reference/all_adjustment_sets.llms.md): Enumerate all valid adjustment sets
+- [`is_valid_frontdoor()`](https://bjarkehautop.github.io/CausalStructures/reference/is_valid_frontdoor.llms.md): Validate a frontdoor criterion set
+- [`is_valid_iv()`](https://bjarkehautop.github.io/CausalStructures/reference/is_valid_iv.llms.md): Validate instrumental variables
+- [`all_iv_sets()`](https://bjarkehautop.github.io/CausalStructures/reference/all_iv_sets.llms.md): Enumerate all valid instrumental variable sets
+- [`iv_set()`](https://bjarkehautop.github.io/CausalStructures/reference/iv_set.llms.md): Find an instrument and its conditioning set
+- [`backdoor_set()`](https://bjarkehautop.github.io/CausalStructures/reference/backdoor_set.llms.md): Find a generalized backdoor set
+- [`id()`, `idc()`](https://bjarkehautop.github.io/CausalStructures/reference/id.llms.md): Identify an interventional distribution
+- [`idp()`, `cidp()`](https://bjarkehautop.github.io/CausalStructures/reference/idp.llms.md): Identify an interventional distribution from a PAG
+
+### Local IDA
+
+Local structure-learning identification (IDA and its variants).
+
+- [`possible_parent_sets()`](https://bjarkehautop.github.io/CausalStructures/reference/possible_parent_sets.llms.md): Enumerate possible parent sets (local IDA)
+- [`possible_joint_parent_sets()`](https://bjarkehautop.github.io/CausalStructures/reference/possible_joint_parent_sets.llms.md): Enumerate possible joint parent sets (joint-IDA)
+- [`possible_optimal_adjustment_sets()`](https://bjarkehautop.github.io/CausalStructures/reference/possible_optimal_adjustment_sets.llms.md): Enumerate possible optimal adjustment sets (O-set-based IDA)
+- [`possible_local_structures()`](https://bjarkehautop.github.io/CausalStructures/reference/possible_local_structures.llms.md): Enumerate valid local structures at a node of a PAG
+- [`maximal_local_mag()`](https://bjarkehautop.github.io/CausalStructures/reference/maximal_local_mag.llms.md): Build the maximal local MAG for a local structure
+- [`pagcauses()`](https://bjarkehautop.github.io/CausalStructures/reference/pagcauses.llms.md): Find every possible causal effect in a PAG (PAGcauses)
+
+### Equivalence classes
+
+Count and enumerate Markov equivalent graphs.
+
+- [`count_dags()`, `enumerate_dags()`](https://bjarkehautop.github.io/CausalStructures/reference/equivalence.llms.md): Count and enumerate DAGs in a Markov equivalence class
+- [`markov_equivalent()`](https://bjarkehautop.github.io/CausalStructures/reference/markov_equivalent.llms.md): Test whether two graphs are Markov equivalent
+- [`enumerate_mags()`](https://bjarkehautop.github.io/CausalStructures/reference/enumerate_mags.llms.md): Enumerate MAGs in a PAG equivalence class
+
+### Metrics
+
+Compare two graphs, e.g. a learned graph with the true one.
+
+- [`hd()`, `shd()`](https://bjarkehautop.github.io/CausalStructures/reference/hamming.llms.md): Hamming distances between two graphs
+- [`aid()`](https://bjarkehautop.github.io/CausalStructures/reference/aid.llms.md): Adjustment Identification Distance
+- [`separation_distance()`](https://bjarkehautop.github.io/CausalStructures/reference/separation_distance.llms.md): Separation distance between two graphs
+- [`sc_metric()`, `markov_metric()`, `faithfulness_metric()`](https://bjarkehautop.github.io/CausalStructures/reference/sc-metrics.llms.md): Separation/connection metrics between two graphs
+
+### Generation and simulation
+
+- [`simulate_data()`](https://bjarkehautop.github.io/CausalStructures/reference/simulate_data.llms.md): Simulate data from a DAG
+- [`generate_graph()`](https://bjarkehautop.github.io/CausalStructures/reference/generate_graph.llms.md): Generate a random graph
+- [`uniform_dag()`, `uniform_dag_counts()`](https://bjarkehautop.github.io/CausalStructures/reference/uniform_dag.llms.md): Generate a uniformly random DAG
+
+### Plotting
+
+- [`cgraph_plot()`, `plot(<cgraph>)`](https://bjarkehautop.github.io/CausalStructures/reference/cgraph_plot.llms.md): Plot a causal graph
+- [`style_nodes()`, `style_labels()`, `style_title()`, `label_nodes()`, `style_edges()`](https://bjarkehautop.github.io/CausalStructures/reference/plot-styling.llms.md): Style the nodes, edges and labels of a plot
+- [`cgraph_plot_grid()`, `Ops(<cgraph_plot>)`, `Ops(<cgraph_plots>)`](https://bjarkehautop.github.io/CausalStructures/reference/cgraph_plot_grid.llms.md): Arrange several plots in one figure
+- [`cgraph_grob()`](https://bjarkehautop.github.io/CausalStructures/reference/cgraph_grob.llms.md): Grid grob of a causal graph plot
+- [`cgraph_layout()`](https://bjarkehautop.github.io/CausalStructures/reference/cgraph_layout.llms.md): Compute a graph layout
+- [`plot_options()`](https://bjarkehautop.github.io/CausalStructures/reference/plot_options.llms.md): Get or set global default plot styles
+- [`plot_default_options()`](https://bjarkehautop.github.io/CausalStructures/reference/plot_default_options.llms.md): Default plot styling options
+
+### Setup
+
+Check that the compiled CausalStructures.jl library is available, and package options.
+
+- [`julia_ready()`](https://bjarkehautop.github.io/CausalStructures/reference/julia_ready.llms.md): Is the compiled CausalStructures.jl library available?
+- [`CausalStructures_options`](https://bjarkehautop.github.io/CausalStructures/reference/CausalStructures_options.llms.md): Package options
+
+## Optional
+
+- [Authors and Citation](https://bjarkehautop.github.io/CausalStructures/authors.llms.md)
+- [License](https://bjarkehautop.github.io/CausalStructures/LICENSE-text.llms.md)
+- [MIT License](https://bjarkehautop.github.io/CausalStructures/LICENSE.llms.md)

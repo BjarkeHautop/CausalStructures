@@ -31,9 +31,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script><link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-b1b3955aa5c8fbed1f7bd154399845fd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-ddc61b7e90baaf06206f8b5b44bd35f2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-b1b3955aa5c8fbed1f7bd154399845fd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -480,67 +480,73 @@ Convert a DAG to its CPDAG
 Extend a PDAG to a consistent DAG
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t35" href="./meek_closure.html">meek_closure</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t35" href="./has_consistent_extension.html">has_consistent_extension</a>()</code>
+</dt>
+<dd>
+Check whether a PDAG has a consistent DAG extension
+</dd>
+<dt>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t36" href="./meek_closure.html">meek_closure</a>()</code>
 </dt>
 <dd>
 Apply Meek's orientation rules
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t36" href="./apply_background_knowledge.html">apply_background_knowledge</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t37" href="./apply_background_knowledge.html">apply_background_knowledge</a>()</code>
 </dt>
 <dd>
 Apply background knowledge to a PDAG
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t37" href="./dag_to_mpdag.html">dag_to_mpdag</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t38" href="./dag_to_mpdag.html">dag_to_mpdag</a>()</code>
 </dt>
 <dd>
 Convert a DAG to its MPDAG
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t38" href="./ag_to_mag.html">ag_to_mag</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t39" href="./ag_to_mag.html">ag_to_mag</a>()</code>
 </dt>
 <dd>
 Convert an AG to a Markov equivalent MAG
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t39" href="./mag_to_pag.html">mag_to_pag</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t40" href="./mag_to_pag.html">mag_to_pag</a>()</code>
 </dt>
 <dd>
 Map a MAG to its PAG equivalence class
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t40" href="./mag_from_pag.html">mag_from_pag</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t41" href="./mag_from_pag.html">mag_from_pag</a>()</code>
 </dt>
 <dd>
 Resolve a PAG to a representative MAG
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t41" href="./subgraph.html">subgraph</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t42" href="./subgraph.html">subgraph</a>()</code>
 </dt>
 <dd>
 Induced subgraph
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t42" href="./latent_project.html">latent_project</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t43" href="./latent_project.html">latent_project</a>()</code>
 </dt>
 <dd>
 Project out latent variables
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t43" href="./exogenize.html">exogenize</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t44" href="./exogenize.html">exogenize</a>()</code>
 </dt>
 <dd>
 Make nodes exogenous
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t44" href="./normalize_latent_structure.html">normalize_latent_structure</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t45" href="./normalize_latent_structure.html">normalize_latent_structure</a>()</code>
 </dt>
 <dd>
 Normalize latent structure
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t45" href="./condition_marginalize.html">condition_marginalize</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t46" href="./condition_marginalize.html">condition_marginalize</a>()</code>
 </dt>
 <dd>
 Condition and marginalize a graph
@@ -549,19 +555,19 @@ Condition and marginalize a graph
 <p>Add or remove edges/nodes, or change a graph’s tagged class.</p>
 <dl class="ref-index">
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t46" href="./edge-mutation.html">add_edges</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t47" href="./edge-mutation.html">remove_edges</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t47" href="./edge-mutation.html">add_edges</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t48" href="./edge-mutation.html">remove_edges</a>()</code>
 </dt>
 <dd>
 Add or remove edges
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t48" href="./node-mutation.html">add_nodes</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t49" href="./node-mutation.html">remove_nodes</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t49" href="./node-mutation.html">add_nodes</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t50" href="./node-mutation.html">remove_nodes</a>()</code>
 </dt>
 <dd>
 Add or remove isolated nodes
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t50" href="./reclass.html">reclass</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t51" href="./reclass.html">reclass</a>()</code>
 </dt>
 <dd>
 Reclassify a graph
@@ -570,103 +576,103 @@ Reclassify a graph
 <p>d-/m-separation and adjustment/frontdoor/IV identification.</p>
 <dl class="ref-index">
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t51" href="./d_separated.html">d_separated</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t52" href="./d_separated.html">d_separated</a>()</code>
 </dt>
 <dd>
 Test d-separation
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t52" href="./m_separated.html">m_separated</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t53" href="./m_separated.html">m_separated</a>()</code>
 </dt>
 <dd>
 Test m-separation
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t53" href="./minimal_separator.html">minimal_separator</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t54" href="./minimal_separator.html">minimal_separator</a>()</code>
 </dt>
 <dd>
 Find a minimal separator
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t54" href="./adjustment_set.html">adjustment_set</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t55" href="./adjustment_set.html">adjustment_set</a>()</code>
 </dt>
 <dd>
 Find an adjustment set
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t55" href="./frontdoor_set.html">frontdoor_set</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t56" href="./frontdoor_set.html">frontdoor_set</a>()</code>
 </dt>
 <dd>
 Find a frontdoor adjustment set
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t56" href="./is_valid_backdoor.html">is_valid_backdoor</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t57" href="./is_valid_backdoor.html">is_valid_backdoor</a>()</code>
 </dt>
 <dd>
 Validate a backdoor adjustment set
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t57" href="./all_backdoor_sets.html">all_backdoor_sets</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t58" href="./all_backdoor_sets.html">all_backdoor_sets</a>()</code>
 </dt>
 <dd>
 Enumerate backdoor adjustment sets
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t58" href="./all_frontdoor_sets.html">all_frontdoor_sets</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t59" href="./all_frontdoor_sets.html">all_frontdoor_sets</a>()</code>
 </dt>
 <dd>
 Enumerate frontdoor adjustment sets
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t59" href="./is_valid_adjustment.html">is_valid_adjustment</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t60" href="./is_valid_adjustment.html">is_valid_adjustment</a>()</code>
 </dt>
 <dd>
 Validate an adjustment set
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t60" href="./all_adjustment_sets.html">all_adjustment_sets</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t61" href="./all_adjustment_sets.html">all_adjustment_sets</a>()</code>
 </dt>
 <dd>
 Enumerate all valid adjustment sets
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t61" href="./is_valid_frontdoor.html">is_valid_frontdoor</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t62" href="./is_valid_frontdoor.html">is_valid_frontdoor</a>()</code>
 </dt>
 <dd>
 Validate a frontdoor criterion set
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t62" href="./is_valid_iv.html">is_valid_iv</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t63" href="./is_valid_iv.html">is_valid_iv</a>()</code>
 </dt>
 <dd>
 Validate instrumental variables
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t63" href="./all_iv_sets.html">all_iv_sets</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t64" href="./all_iv_sets.html">all_iv_sets</a>()</code>
 </dt>
 <dd>
 Enumerate all valid instrumental variable sets
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t64" href="./iv_set.html">iv_set</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t65" href="./iv_set.html">iv_set</a>()</code>
 </dt>
 <dd>
 Find an instrument and its conditioning set
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t65" href="./backdoor_set.html">backdoor_set</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t66" href="./backdoor_set.html">backdoor_set</a>()</code>
 </dt>
 <dd>
 Find a generalized backdoor set
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t66" href="./id.html">id</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t67" href="./id.html">idc</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t67" href="./id.html">id</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t68" href="./id.html">idc</a>()</code>
 </dt>
 <dd>
 Identify an interventional distribution
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t68" href="./idp.html">idp</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t69" href="./idp.html">cidp</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t69" href="./idp.html">idp</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t70" href="./idp.html">cidp</a>()</code>
 </dt>
 <dd>
 Identify an interventional distribution from a PAG
@@ -675,37 +681,37 @@ Identify an interventional distribution from a PAG
 <p>Local structure-learning identification (IDA and its variants).</p>
 <dl class="ref-index">
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t70" href="./possible_parent_sets.html">possible_parent_sets</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t71" href="./possible_parent_sets.html">possible_parent_sets</a>()</code>
 </dt>
 <dd>
 Enumerate possible parent sets (local IDA)
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t71" href="./possible_joint_parent_sets.html">possible_joint_parent_sets</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t72" href="./possible_joint_parent_sets.html">possible_joint_parent_sets</a>()</code>
 </dt>
 <dd>
 Enumerate possible joint parent sets (joint-IDA)
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t72" href="./possible_optimal_adjustment_sets.html">possible_optimal_adjustment_sets</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t73" href="./possible_optimal_adjustment_sets.html">possible_optimal_adjustment_sets</a>()</code>
 </dt>
 <dd>
 Enumerate possible optimal adjustment sets (O-set-based IDA)
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t73" href="./possible_local_structures.html">possible_local_structures</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t74" href="./possible_local_structures.html">possible_local_structures</a>()</code>
 </dt>
 <dd>
 Enumerate valid local structures at a node of a PAG
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t74" href="./maximal_local_mag.html">maximal_local_mag</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t75" href="./maximal_local_mag.html">maximal_local_mag</a>()</code>
 </dt>
 <dd>
 Build the maximal local MAG for a local structure
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t75" href="./pagcauses.html">pagcauses</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t76" href="./pagcauses.html">pagcauses</a>()</code>
 </dt>
 <dd>
 Find every possible causal effect in a PAG (PAGcauses)
@@ -714,19 +720,19 @@ Find every possible causal effect in a PAG (PAGcauses)
 <p>Count and enumerate Markov equivalent graphs.</p>
 <dl class="ref-index">
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t76" href="./equivalence.html">count_dags</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t77" href="./equivalence.html">enumerate_dags</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t77" href="./equivalence.html">count_dags</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t78" href="./equivalence.html">enumerate_dags</a>()</code>
 </dt>
 <dd>
 Count and enumerate DAGs in a Markov equivalence class
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t78" href="./markov_equivalent.html">markov_equivalent</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t79" href="./markov_equivalent.html">markov_equivalent</a>()</code>
 </dt>
 <dd>
 Test whether two graphs are Markov equivalent
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t79" href="./enumerate_mags.html">enumerate_mags</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t80" href="./enumerate_mags.html">enumerate_mags</a>()</code>
 </dt>
 <dd>
 Enumerate MAGs in a PAG equivalence class
@@ -735,25 +741,25 @@ Enumerate MAGs in a PAG equivalence class
 <p>Compare two graphs, e.g. a learned graph with the true one.</p>
 <dl class="ref-index">
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t80" href="./hamming.html">hd</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t81" href="./hamming.html">shd</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t81" href="./hamming.html">hd</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t82" href="./hamming.html">shd</a>()</code>
 </dt>
 <dd>
 Hamming distances between two graphs
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t82" href="./aid.html">aid</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t83" href="./aid.html">aid</a>()</code>
 </dt>
 <dd>
 Adjustment Identification Distance
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t83" href="./separation_distance.html">separation_distance</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t84" href="./separation_distance.html">separation_distance</a>()</code>
 </dt>
 <dd>
 Separation distance between two graphs
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t84" href="./sc-metrics.html">sc_metric</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t85" href="./sc-metrics.html">markov_metric</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t86" href="./sc-metrics.html">faithfulness_metric</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t85" href="./sc-metrics.html">sc_metric</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t86" href="./sc-metrics.html">markov_metric</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t87" href="./sc-metrics.html">faithfulness_metric</a>()</code>
 </dt>
 <dd>
 Separation/connection metrics between two graphs
@@ -761,19 +767,19 @@ Separation/connection metrics between two graphs
 </dl></section><section id="generation-and-simulation" class="level2"><h2 class="anchored" data-anchor-id="generation-and-simulation">Generation and simulation</h2>
 <dl class="ref-index">
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t87" href="./simulate_data.html">simulate_data</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t88" href="./simulate_data.html">simulate_data</a>()</code>
 </dt>
 <dd>
 Simulate data from a DAG
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t88" href="./generate_graph.html">generate_graph</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t89" href="./generate_graph.html">generate_graph</a>()</code>
 </dt>
 <dd>
 Generate a random graph
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t89" href="./uniform_dag.html">uniform_dag</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t90" href="./uniform_dag.html">uniform_dag_counts</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t90" href="./uniform_dag.html">uniform_dag</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t91" href="./uniform_dag.html">uniform_dag_counts</a>()</code>
 </dt>
 <dd>
 Generate a uniformly random DAG
@@ -781,43 +787,43 @@ Generate a uniformly random DAG
 </dl></section><section id="plotting" class="level2"><h2 class="anchored" data-anchor-id="plotting">Plotting</h2>
 <dl class="ref-index">
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t91" href="./cgraph_plot.html">cgraph_plot</a>()</code> <code><a href="../reference/cgraph_plot.html">plot(<i>&lt;cgraph&gt;</i>)</a></code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t92" href="./cgraph_plot.html">cgraph_plot</a>()</code> <code><a href="../reference/cgraph_plot.html">plot(<i>&lt;cgraph&gt;</i>)</a></code>
 </dt>
 <dd>
 Plot a causal graph
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t92" href="./plot-styling.html">style_nodes</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t93" href="./plot-styling.html">style_labels</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t94" href="./plot-styling.html">style_title</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t95" href="./plot-styling.html">label_nodes</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t96" href="./plot-styling.html">style_edges</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t93" href="./plot-styling.html">style_nodes</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t94" href="./plot-styling.html">style_labels</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t95" href="./plot-styling.html">style_title</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t96" href="./plot-styling.html">label_nodes</a>()</code> <code><a class="quartodown-tip-ref" data-quartodown-tip="t97" href="./plot-styling.html">style_edges</a>()</code>
 </dt>
 <dd>
 Style the nodes, edges and labels of a plot
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t97" href="./cgraph_plot_grid.html">cgraph_plot_grid</a>()</code> <code><a href="../reference/cgraph_plot_grid.html">Ops(<i>&lt;cgraph_plot&gt;</i>)</a></code> <code><a href="../reference/cgraph_plot_grid.html">Ops(<i>&lt;cgraph_plots&gt;</i>)</a></code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t98" href="./cgraph_plot_grid.html">cgraph_plot_grid</a>()</code> <code><a href="../reference/cgraph_plot_grid.html">Ops(<i>&lt;cgraph_plot&gt;</i>)</a></code> <code><a href="../reference/cgraph_plot_grid.html">Ops(<i>&lt;cgraph_plots&gt;</i>)</a></code>
 </dt>
 <dd>
 Arrange several plots in one figure
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t98" href="./cgraph_grob.html">cgraph_grob</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t99" href="./cgraph_grob.html">cgraph_grob</a>()</code>
 </dt>
 <dd>
 Grid grob of a causal graph plot
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t99" href="./cgraph_layout.html">cgraph_layout</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t100" href="./cgraph_layout.html">cgraph_layout</a>()</code>
 </dt>
 <dd>
 Compute a graph layout
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t100" href="./plot_options.html">plot_options</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t101" href="./plot_options.html">plot_options</a>()</code>
 </dt>
 <dd>
 Get or set global default plot styles
 </dd>
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t101" href="./plot_default_options.html">plot_default_options</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t102" href="./plot_default_options.html">plot_default_options</a>()</code>
 </dt>
 <dd>
 Default plot styling options
@@ -826,7 +832,7 @@ Default plot styling options
 <p>Check that the compiled CausalStructures.jl library is available, and package options.</p>
 <dl class="ref-index">
 <dt>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t102" href="./julia_ready.html">julia_ready</a>()</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t103" href="./julia_ready.html">julia_ready</a>()</code>
 </dt>
 <dd>
 Is the compiled CausalStructures.jl library available?
@@ -1764,66 +1770,69 @@ Package options
 <code class="quartodown-tip-sig"><span class="fu">dag_from_pdag</span>(cg)</code><span class="quartodown-tip-brief">Extend a PDAG to a consistent DAG</span>
 </div>
 <div data-for="t35">
-<code class="quartodown-tip-sig"><span class="fu">meek_closure</span>(cg, <span class="at">check_cycles</span> <span class="at">=</span> <span class="cn">TRUE</span>, <span class="at">r4</span> <span class="at">=</span> <span class="cn">TRUE</span>)</code><span class="quartodown-tip-brief">Apply Meek's orientation rules</span>
+<code class="quartodown-tip-sig"><span class="fu">has_consistent_extension</span>(cg)</code><span class="quartodown-tip-brief">Check whether a PDAG has a consistent DAG extension</span>
 </div>
 <div data-for="t36">
-<code class="quartodown-tip-sig"><span class="fu">apply_background_knowledge</span>(cg, ..., <span class="at">spec</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Apply background knowledge to a PDAG</span>
+<code class="quartodown-tip-sig"><span class="fu">meek_closure</span>(cg, <span class="at">check_cycles</span> <span class="at">=</span> <span class="cn">TRUE</span>, <span class="at">r4</span> <span class="at">=</span> <span class="cn">TRUE</span>)</code><span class="quartodown-tip-brief">Apply Meek's orientation rules</span>
 </div>
 <div data-for="t37">
-<code class="quartodown-tip-sig"><span class="fu">dag_to_mpdag</span>(cg, ..., <span class="at">spec</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Convert a DAG to its MPDAG</span>
+<code class="quartodown-tip-sig"><span class="fu">apply_background_knowledge</span>(cg, ..., <span class="at">spec</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Apply background knowledge to a PDAG</span>
 </div>
 <div data-for="t38">
-<code class="quartodown-tip-sig"><span class="fu">ag_to_mag</span>(cg)</code><span class="quartodown-tip-brief">Convert an AG to a Markov equivalent MAG</span>
+<code class="quartodown-tip-sig"><span class="fu">dag_to_mpdag</span>(cg, ..., <span class="at">spec</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Convert a DAG to its MPDAG</span>
 </div>
 <div data-for="t39">
-<code class="quartodown-tip-sig"><span class="fu">mag_to_pag</span>(cg)</code><span class="quartodown-tip-brief">Map a MAG to its PAG equivalence class</span>
+<code class="quartodown-tip-sig"><span class="fu">ag_to_mag</span>(cg)</code><span class="quartodown-tip-brief">Convert an AG to a Markov equivalent MAG</span>
 </div>
 <div data-for="t40">
-<code class="quartodown-tip-sig"><span class="fu">mag_from_pag</span>(cg)</code><span class="quartodown-tip-brief">Resolve a PAG to a representative MAG</span>
+<code class="quartodown-tip-sig"><span class="fu">mag_to_pag</span>(cg)</code><span class="quartodown-tip-brief">Map a MAG to its PAG equivalence class</span>
 </div>
 <div data-for="t41">
-<code class="quartodown-tip-sig"><span class="fu">subgraph</span>(cg, nodes)</code><span class="quartodown-tip-brief">Induced subgraph</span>
+<code class="quartodown-tip-sig"><span class="fu">mag_from_pag</span>(cg)</code><span class="quartodown-tip-brief">Resolve a PAG to a representative MAG</span>
 </div>
 <div data-for="t42">
-<code class="quartodown-tip-sig"><span class="fu">latent_project</span>(cg, latents)</code><span class="quartodown-tip-brief">Project out latent variables</span>
+<code class="quartodown-tip-sig"><span class="fu">subgraph</span>(cg, nodes)</code><span class="quartodown-tip-brief">Induced subgraph</span>
 </div>
 <div data-for="t43">
-<code class="quartodown-tip-sig"><span class="fu">exogenize</span>(cg, nodes)</code><span class="quartodown-tip-brief">Make nodes exogenous</span>
+<code class="quartodown-tip-sig"><span class="fu">latent_project</span>(cg, latents)</code><span class="quartodown-tip-brief">Project out latent variables</span>
 </div>
 <div data-for="t44">
-<code class="quartodown-tip-sig"><span class="fu">normalize_latent_structure</span>(cg, latents)</code><span class="quartodown-tip-brief">Normalize latent structure</span>
+<code class="quartodown-tip-sig"><span class="fu">exogenize</span>(cg, nodes)</code><span class="quartodown-tip-brief">Make nodes exogenous</span>
 </div>
 <div data-for="t45">
-<code class="quartodown-tip-sig"><span class="fu">condition_marginalize</span>(cg, <span class="at">given</span> <span class="at">=</span> <span class="fu">character</span>(), <span class="at">index</span> <span class="at">=</span> <span class="fu">character</span>())</code><span class="quartodown-tip-brief">Condition and marginalize a graph</span>
+<code class="quartodown-tip-sig"><span class="fu">normalize_latent_structure</span>(cg, latents)</code><span class="quartodown-tip-brief">Normalize latent structure</span>
 </div>
 <div data-for="t46">
-<code class="quartodown-tip-sig"><span class="fu">add_edges</span>(cg, ..., <span class="at">spec</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Add or remove edges</span>
+<code class="quartodown-tip-sig"><span class="fu">condition_marginalize</span>(cg, <span class="at">given</span> <span class="at">=</span> <span class="fu">character</span>(), <span class="at">index</span> <span class="at">=</span> <span class="fu">character</span>())</code><span class="quartodown-tip-brief">Condition and marginalize a graph</span>
 </div>
 <div data-for="t47">
-<code class="quartodown-tip-sig"><span class="fu">remove_edges</span>(cg, ..., <span class="at">spec</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Add or remove edges</span>
+<code class="quartodown-tip-sig"><span class="fu">add_edges</span>(cg, ..., <span class="at">spec</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Add or remove edges</span>
 </div>
 <div data-for="t48">
-<code class="quartodown-tip-sig"><span class="fu">add_nodes</span>(cg, nodes)</code><span class="quartodown-tip-brief">Add or remove isolated nodes</span>
+<code class="quartodown-tip-sig"><span class="fu">remove_edges</span>(cg, ..., <span class="at">spec</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Add or remove edges</span>
 </div>
 <div data-for="t49">
-<code class="quartodown-tip-sig"><span class="fu">remove_nodes</span>(cg, nodes)</code><span class="quartodown-tip-brief">Add or remove isolated nodes</span>
+<code class="quartodown-tip-sig"><span class="fu">add_nodes</span>(cg, nodes)</code><span class="quartodown-tip-brief">Add or remove isolated nodes</span>
 </div>
 <div data-for="t50">
+<code class="quartodown-tip-sig"><span class="fu">remove_nodes</span>(cg, nodes)</code><span class="quartodown-tip-brief">Add or remove isolated nodes</span>
+</div>
+<div data-for="t51">
 <code class="quartodown-tip-sig"><span class="fu">reclass</span>(
   cg,
   <span class="at">class</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"DAG"</span>, <span class="st">"UG"</span>, <span class="st">"PDAG"</span>, <span class="st">"CPDAG"</span>, <span class="st">"MPDAG"</span>, <span class="st">"ADMG"</span>, <span class="st">"AG"</span>, <span class="st">"MAG"</span>, <span class="st">"PAG"</span>, <span class="st">"UNKNOWN"</span>)
 )</code><span class="quartodown-tip-brief">Reclassify a graph</span>
 </div>
-<div data-for="t51">
+<div data-for="t52">
 <code class="quartodown-tip-sig"><span class="fu">d_separated</span>(cg, x, y, <span class="at">given</span> <span class="at">=</span> <span class="fu">character</span>())</code><span class="quartodown-tip-brief">Test d-separation</span>
 </div>
-<div data-for="t52">
+<div data-for="t53">
 <code class="quartodown-tip-sig"><span class="fu">m_separated</span>(cg, x, y, <span class="at">given</span> <span class="at">=</span> <span class="fu">character</span>())</code><span class="quartodown-tip-brief">Test m-separation</span>
 </div>
-<div data-for="t53">
+<div data-for="t54">
 <code class="quartodown-tip-sig"><span class="fu">minimal_separator</span>(cg, x, y, <span class="at">include</span> <span class="at">=</span> <span class="fu">character</span>(), <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Find a minimal separator</span>
 </div>
-<div data-for="t54">
+<div data-for="t55">
 <code class="quartodown-tip-sig"><span class="fu">adjustment_set</span>(
   cg,
   x,
@@ -1833,13 +1842,13 @@ Package options
   <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>
 )</code><span class="quartodown-tip-brief">Find an adjustment set</span>
 </div>
-<div data-for="t55">
+<div data-for="t56">
 <code class="quartodown-tip-sig"><span class="fu">frontdoor_set</span>(cg, x, y, <span class="at">include</span> <span class="at">=</span> <span class="fu">character</span>(), <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Find a frontdoor adjustment set</span>
 </div>
-<div data-for="t56">
+<div data-for="t57">
 <code class="quartodown-tip-sig"><span class="fu">is_valid_backdoor</span>(cg, x, y, <span class="at">given</span> <span class="at">=</span> <span class="fu">character</span>())</code><span class="quartodown-tip-brief">Validate a backdoor adjustment set</span>
 </div>
-<div data-for="t57">
+<div data-for="t58">
 <code class="quartodown-tip-sig"><span class="fu">all_backdoor_sets</span>(
   cg,
   x,
@@ -1850,13 +1859,13 @@ Package options
   <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>
 )</code><span class="quartodown-tip-brief">Enumerate backdoor adjustment sets</span>
 </div>
-<div data-for="t58">
+<div data-for="t59">
 <code class="quartodown-tip-sig"><span class="fu">all_frontdoor_sets</span>(cg, x, y, <span class="at">include</span> <span class="at">=</span> <span class="fu">character</span>(), <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Enumerate frontdoor adjustment sets</span>
 </div>
-<div data-for="t59">
+<div data-for="t60">
 <code class="quartodown-tip-sig"><span class="fu">is_valid_adjustment</span>(cg, x, y, <span class="at">given</span> <span class="at">=</span> <span class="fu">character</span>())</code><span class="quartodown-tip-brief">Validate an adjustment set</span>
 </div>
-<div data-for="t60">
+<div data-for="t61">
 <code class="quartodown-tip-sig"><span class="fu">all_adjustment_sets</span>(
   cg,
   x,
@@ -1867,13 +1876,13 @@ Package options
   <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>
 )</code><span class="quartodown-tip-brief">Enumerate all valid adjustment sets</span>
 </div>
-<div data-for="t61">
+<div data-for="t62">
 <code class="quartodown-tip-sig"><span class="fu">is_valid_frontdoor</span>(cg, x, y, <span class="at">given</span> <span class="at">=</span> <span class="fu">character</span>())</code><span class="quartodown-tip-brief">Validate a frontdoor criterion set</span>
 </div>
-<div data-for="t62">
+<div data-for="t63">
 <code class="quartodown-tip-sig"><span class="fu">is_valid_iv</span>(cg, x, y, <span class="at">z</span> <span class="at">=</span> <span class="fu">character</span>(), <span class="at">given</span> <span class="at">=</span> <span class="fu">character</span>())</code><span class="quartodown-tip-brief">Validate instrumental variables</span>
 </div>
-<div data-for="t63">
+<div data-for="t64">
 <code class="quartodown-tip-sig"><span class="fu">all_iv_sets</span>(
   cg,
   x,
@@ -1885,61 +1894,61 @@ Package options
   <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>
 )</code><span class="quartodown-tip-brief">Enumerate all valid instrumental variable sets</span>
 </div>
-<div data-for="t64">
+<div data-for="t65">
 <code class="quartodown-tip-sig"><span class="fu">iv_set</span>(cg, x, y, <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Find an instrument and its conditioning set</span>
 </div>
-<div data-for="t65">
+<div data-for="t66">
 <code class="quartodown-tip-sig"><span class="fu">backdoor_set</span>(cg, x, y, <span class="at">include</span> <span class="at">=</span> <span class="fu">character</span>(), <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Find a generalized backdoor set</span>
 </div>
-<div data-for="t66">
+<div data-for="t67">
 <code class="quartodown-tip-sig"><span class="fu">id</span>(cg, x, y)</code><span class="quartodown-tip-brief">Identify an interventional distribution</span>
 </div>
-<div data-for="t67">
+<div data-for="t68">
 <code class="quartodown-tip-sig"><span class="fu">idc</span>(cg, x, y, <span class="at">given</span> <span class="at">=</span> <span class="fu">character</span>())</code><span class="quartodown-tip-brief">Identify an interventional distribution</span>
 </div>
-<div data-for="t68">
+<div data-for="t69">
 <code class="quartodown-tip-sig"><span class="fu">idp</span>(cg, x, y)</code><span class="quartodown-tip-brief">Identify an interventional distribution from a PAG</span>
 </div>
-<div data-for="t69">
+<div data-for="t70">
 <code class="quartodown-tip-sig"><span class="fu">cidp</span>(cg, x, y, <span class="at">given</span> <span class="at">=</span> <span class="fu">character</span>())</code><span class="quartodown-tip-brief">Identify an interventional distribution from a PAG</span>
 </div>
-<div data-for="t70">
+<div data-for="t71">
 <code class="quartodown-tip-sig"><span class="fu">possible_parent_sets</span>(cg, x)</code><span class="quartodown-tip-brief">Enumerate possible parent sets (local IDA)</span>
 </div>
-<div data-for="t71">
+<div data-for="t72">
 <code class="quartodown-tip-sig"><span class="fu">possible_joint_parent_sets</span>(cg, xs)</code><span class="quartodown-tip-brief">Enumerate possible joint parent sets (joint-IDA)</span>
 </div>
-<div data-for="t72">
+<div data-for="t73">
 <code class="quartodown-tip-sig"><span class="fu">possible_optimal_adjustment_sets</span>(cg, x, y)</code><span class="quartodown-tip-brief">Enumerate possible optimal adjustment sets (O-set-based IDA)</span>
 </div>
-<div data-for="t73">
+<div data-for="t74">
 <code class="quartodown-tip-sig"><span class="fu">possible_local_structures</span>(cg, x)</code><span class="quartodown-tip-brief">Enumerate valid local structures at a node of a PAG</span>
 </div>
-<div data-for="t74">
+<div data-for="t75">
 <code class="quartodown-tip-sig"><span class="fu">maximal_local_mag</span>(cg, x, c)</code><span class="quartodown-tip-brief">Build the maximal local MAG for a local structure</span>
 </div>
-<div data-for="t75">
+<div data-for="t76">
 <code class="quartodown-tip-sig"><span class="fu">pagcauses</span>(cg, x, y)</code><span class="quartodown-tip-brief">Find every possible causal effect in a PAG (PAGcauses)</span>
 </div>
-<div data-for="t76">
+<div data-for="t77">
 <code class="quartodown-tip-sig"><span class="fu">count_dags</span>(cg)</code><span class="quartodown-tip-brief">Count and enumerate DAGs in a Markov equivalence class</span>
 </div>
-<div data-for="t77">
+<div data-for="t78">
 <code class="quartodown-tip-sig"><span class="fu">enumerate_dags</span>(cg)</code><span class="quartodown-tip-brief">Count and enumerate DAGs in a Markov equivalence class</span>
 </div>
-<div data-for="t78">
+<div data-for="t79">
 <code class="quartodown-tip-sig"><span class="fu">markov_equivalent</span>(cg1, cg2)</code><span class="quartodown-tip-brief">Test whether two graphs are Markov equivalent</span>
 </div>
-<div data-for="t79">
+<div data-for="t80">
 <code class="quartodown-tip-sig"><span class="fu">enumerate_mags</span>(cg, <span class="at">selection_bias</span> <span class="at">=</span> <span class="cn">TRUE</span>)</code><span class="quartodown-tip-brief">Enumerate MAGs in a PAG equivalence class</span>
 </div>
-<div data-for="t80">
+<div data-for="t81">
 <code class="quartodown-tip-sig"><span class="fu">hd</span>(cg1, cg2, <span class="at">normalized</span> <span class="at">=</span> <span class="cn">FALSE</span>)</code><span class="quartodown-tip-brief">Hamming distances between two graphs</span>
 </div>
-<div data-for="t81">
+<div data-for="t82">
 <code class="quartodown-tip-sig"><span class="fu">shd</span>(cg1, cg2, <span class="at">normalized</span> <span class="at">=</span> <span class="cn">FALSE</span>)</code><span class="quartodown-tip-brief">Hamming distances between two graphs</span>
 </div>
-<div data-for="t82">
+<div data-for="t83">
 <code class="quartodown-tip-sig"><span class="fu">aid</span>(
   cg_truth,
   cg_test,
@@ -1947,7 +1956,7 @@ Package options
   <span class="at">normalized</span> <span class="at">=</span> <span class="cn">FALSE</span>
 )</code><span class="quartodown-tip-brief">Adjustment Identification Distance</span>
 </div>
-<div data-for="t83">
+<div data-for="t84">
 <code class="quartodown-tip-sig"><span class="fu">separation_distance</span>(
   cg1,
   cg2,
@@ -1957,16 +1966,16 @@ Package options
   <span class="at">normalized</span> <span class="at">=</span> <span class="cn">FALSE</span>
 )</code><span class="quartodown-tip-brief">Separation distance between two graphs</span>
 </div>
-<div data-for="t84">
+<div data-for="t85">
 <code class="quartodown-tip-sig"><span class="fu">sc_metric</span>(cg1, cg2, <span class="at">max_order</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Separation/connection metrics between two graphs</span>
 </div>
-<div data-for="t85">
+<div data-for="t86">
 <code class="quartodown-tip-sig"><span class="fu">markov_metric</span>(cg_truth, cg_test, <span class="at">max_order</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Separation/connection metrics between two graphs</span>
 </div>
-<div data-for="t86">
+<div data-for="t87">
 <code class="quartodown-tip-sig"><span class="fu">faithfulness_metric</span>(cg_truth, cg_test, <span class="at">max_order</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Separation/connection metrics between two graphs</span>
 </div>
-<div data-for="t87">
+<div data-for="t88">
 <code class="quartodown-tip-sig"><span class="fu">simulate_data</span>(
   cg,
   n,
@@ -1977,7 +1986,7 @@ Package options
   <span class="at">seed</span> <span class="at">=</span> <span class="cn">NULL</span>
 )</code><span class="quartodown-tip-brief">Simulate data from a DAG</span>
 </div>
-<div data-for="t88">
+<div data-for="t89">
 <code class="quartodown-tip-sig"><span class="fu">generate_graph</span>(
   n,
   <span class="at">m</span> <span class="at">=</span> <span class="cn">NULL</span>,
@@ -1987,13 +1996,13 @@ Package options
   <span class="at">seed</span> <span class="at">=</span> <span class="cn">NULL</span>
 )</code><span class="quartodown-tip-brief">Generate a random graph</span>
 </div>
-<div data-for="t89">
+<div data-for="t90">
 <code class="quartodown-tip-sig"><span class="fu">uniform_dag</span>(n, <span class="at">seed</span> <span class="at">=</span> <span class="cn">NULL</span>, <span class="at">counts</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Generate a uniformly random DAG</span>
 </div>
-<div data-for="t90">
+<div data-for="t91">
 <code class="quartodown-tip-sig"><span class="fu">uniform_dag_counts</span>(n)</code><span class="quartodown-tip-brief">Generate a uniformly random DAG</span>
 </div>
-<div data-for="t91">
+<div data-for="t92">
 <code class="quartodown-tip-sig"><span class="fu">cgraph_plot</span>(
   x,
   <span class="at">layout</span> <span class="at">=</span> <span class="cn">NULL</span>,
@@ -2004,22 +2013,22 @@ Package options
   ...
 )</code><span class="quartodown-tip-brief">Plot a causal graph</span>
 </div>
-<div data-for="t92">
+<div data-for="t93">
 <code class="quartodown-tip-sig"><span class="fu">style_nodes</span>(p, ..., <span class="at">nodes</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Style the nodes, edges and labels of a plot</span>
 </div>
-<div data-for="t93">
+<div data-for="t94">
 <code class="quartodown-tip-sig"><span class="fu">style_labels</span>(p, ..., <span class="at">nodes</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Style the nodes, edges and labels of a plot</span>
 </div>
-<div data-for="t94">
+<div data-for="t95">
 <code class="quartodown-tip-sig"><span class="fu">style_title</span>(p, ...)</code><span class="quartodown-tip-brief">Style the nodes, edges and labels of a plot</span>
 </div>
-<div data-for="t95">
+<div data-for="t96">
 <code class="quartodown-tip-sig"><span class="fu">label_nodes</span>(p, ...)</code><span class="quartodown-tip-brief">Style the nodes, edges and labels of a plot</span>
 </div>
-<div data-for="t96">
+<div data-for="t97">
 <code class="quartodown-tip-sig"><span class="fu">style_edges</span>(p, ..., <span class="at">from</span> <span class="at">=</span> <span class="cn">NULL</span>, <span class="at">to</span> <span class="at">=</span> <span class="cn">NULL</span>, <span class="at">type</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Style the nodes, edges and labels of a plot</span>
 </div>
-<div data-for="t97">
+<div data-for="t98">
 <code class="quartodown-tip-sig"><span class="fu">cgraph_plot_grid</span>(
   ...,
   <span class="at">nrow</span> <span class="at">=</span> <span class="cn">NULL</span>,
@@ -2030,10 +2039,10 @@ Package options
   <span class="at">spacing</span> <span class="at">=</span> <span class="cn">NULL</span>
 )</code><span class="quartodown-tip-brief">Arrange several plots in one figure</span>
 </div>
-<div data-for="t98">
+<div data-for="t99">
 <code class="quartodown-tip-sig"><span class="fu">cgraph_grob</span>(x)</code><span class="quartodown-tip-brief">Grid grob of a causal graph plot</span>
 </div>
-<div data-for="t99">
+<div data-for="t100">
 <code class="quartodown-tip-sig"><span class="fu">cgraph_layout</span>(
   x,
   <span class="at">method</span> <span class="at">=</span> <span class="cn">NULL</span>,
@@ -2042,13 +2051,13 @@ Package options
   ...
 )</code><span class="quartodown-tip-brief">Compute a graph layout</span>
 </div>
-<div data-for="t100">
+<div data-for="t101">
 <code class="quartodown-tip-sig"><span class="fu">plot_options</span>(...)</code><span class="quartodown-tip-brief">Get or set global default plot styles</span>
 </div>
-<div data-for="t101">
+<div data-for="t102">
 <code class="quartodown-tip-sig"><span class="fu">plot_default_options</span>()</code><span class="quartodown-tip-brief">Default plot styling options</span>
 </div>
-<div data-for="t102">
+<div data-for="t103">
 <code class="quartodown-tip-sig"><span class="fu">julia_ready</span>()</code><span class="quartodown-tip-brief">Is the compiled CausalStructures.jl library available?</span>
 </div>
 </div>

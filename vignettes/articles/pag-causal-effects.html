@@ -85,9 +85,9 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script><link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-b1b3955aa5c8fbed1f7bd154399845fd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-ddc61b7e90baaf06206f8b5b44bd35f2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-b1b3955aa5c8fbed1f7bd154399845fd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -156,13 +156,13 @@ window.Quarto = {
 };
 </script><meta property="og:title" content="PAG Causal Effects – CausalStructures 0.0.0.9000">
 <meta property="og:description" content="Representing and Reasoning About Causal Graphs">
-<meta property="og:image" content="https://bjarkehautop.github.io/CausalStructures/vignettes/articles/pag-causal-effects_files/figure-html/unnamed-chunk-1-1.png">
+<meta property="og:image" content="https://bjarkehautop.github.io/CausalStructures/vignettes/articles/pag-causal-effects_files/figure-html/plot-pag-1.png">
 <meta property="og:site_name" content="CausalStructures 0.0.0.9000">
 <meta property="og:image:height" content="576">
 <meta property="og:image:width" content="1344">
 <meta name="twitter:title" content="PAG Causal Effects – CausalStructures 0.0.0.9000">
 <meta name="twitter:description" content="Representing and Reasoning About Causal Graphs">
-<meta name="twitter:image" content="https://bjarkehautop.github.io/CausalStructures/vignettes/articles/pag-causal-effects_files/figure-html/unnamed-chunk-1-1.png">
+<meta name="twitter:image" content="https://bjarkehautop.github.io/CausalStructures/vignettes/articles/pag-causal-effects_files/figure-html/plot-pag-1.png">
 <meta name="twitter:card" content="summary">
 </head>
 <body class="nav-fixed quarto-light">
@@ -448,7 +448,7 @@ window.Quarto = {
 </div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="pag-causal-effects_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+<figure class="figure"><p><img src="pag-causal-effects_files/figure-html/plot-pag-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -476,7 +476,7 @@ window.Quarto = {
 </div>
 </div>
 </section><section id="adjustment-sets" class="level2"><h2 class="anchored" data-anchor-id="adjustment-sets">Adjustment sets</h2>
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/pagcauses.html">pagcauses</a>()</code> considers MAGs compatible with the PAG and returns adjustment sets that are valid in at least one such MAG <span class="citation" data-cites="wang2025pagcauses">(<a href="#ref-wang2025pagcauses" role="doc-biblioref">Wang et al. 2025</a>)</span>:</p>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/pagcauses.html">pagcauses</a>()</code> considers MAGs compatible with the PAG and returns adjustment sets that are valid in at least one such MAG <span class="citation" data-cites="wang2025pagcauses">(<a href="#ref-wang2025pagcauses" role="doc-biblioref">Wang et al. 2025</a>)</span>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/pagcauses.html">pagcauses</a></span>(pag, <span class="st">"A"</span>, <span class="st">"D"</span>)</span>
@@ -543,12 +543,12 @@ window.Quarto = {
 </div>
 <div class="callout-body-container callout-body">
 <p>One could enumerate all MAGs with <code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="../../reference/enumerate_mags.html">enumerate_mags</a>()</code> and apply <code><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="../../reference/backdoor_set.html">backdoor_set</a>()</code> to each one. However, the number of MAGs in a Markov equivalence class grows as <span class="math inline">\(O(3^{(d^2-d)/2})\)</span> with the number of nodes <span class="math inline">\(d\)</span>.</p>
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/pagcauses.html">pagcauses</a>()</code> avoids constructing these MAGs. Instead, it uses graphical conditions to check whether a candidate adjustment set can be valid for a MAG compatible with the PAG. This reduces the complexity to <span class="math inline">\(O(5^d d^6)\)</span> <span class="citation" data-cites="wang2025pagcauses">(<a href="#ref-wang2025pagcauses" role="doc-biblioref">Wang et al. 2025, sec. 3.4</a>)</span>.</p>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/pagcauses.html">pagcauses</a>()</code> avoids constructing these MAGs. Instead, it uses graphical conditions to check whether a candidate adjustment set can be valid for a MAG compatible with the PAG. This reduces the complexity to <span class="math inline">\(O(5^d d^6)\)</span> <span class="citation" data-cites="wang2025pagcauses">(<a href="#ref-wang2025pagcauses" role="doc-biblioref">Wang et al. 2025, sec. 3.4</a>)</span>.</p>
 <p>Depending on your graph size, the brute force approach could of course still be faster in practice.</p>
 </div>
 </div>
 </section><section id="local-structures" class="level2"><h2 class="anchored" data-anchor-id="local-structures">Local structures</h2>
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/pagcauses.html">pagcauses</a>()</code> builds on a smaller graphical primitive: <code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="../../reference/possible_local_structures.html">possible_local_structures</a>()</code>. For a single node <code>x</code>, this function enumerates which subsets of its circle-marked neighbors could resolve to <code>x &lt;-&gt; v</code>, with the remaining circle-marked edges resolving to <code>x --&gt; v</code>, in some consistent MAG <span class="citation" data-cites="wang2023localbk">(<a href="#ref-wang2023localbk" role="doc-biblioref">Wang et al. 2023</a>)</span>:</p>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/pagcauses.html">pagcauses</a>()</code> builds on a smaller graphical primitive: <code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="../../reference/possible_local_structures.html">possible_local_structures</a>()</code>. For a single node <code>x</code>, this function enumerates which subsets of its circle-marked neighbors could resolve to <code>x &lt;-&gt; v</code>, with the remaining circle-marked edges resolving to <code>x --&gt; v</code>, in some consistent MAG <span class="citation" data-cites="wang2023localbk">(<a href="#ref-wang2023localbk" role="doc-biblioref">Wang et al. 2023</a>)</span>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="../../reference/possible_local_structures.html">possible_local_structures</a></span>(pag, <span class="st">"A"</span>)</span>
@@ -594,7 +594,7 @@ window.Quarto = {
 </div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="pag-causal-effects_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+<figure class="figure"><p><img src="pag-causal-effects_files/figure-html/plot-pag3-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>

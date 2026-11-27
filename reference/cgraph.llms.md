@@ -1,0 +1,49 @@
+# Create a causal graph
+
+Source: [`R/construction.R`](https://github.com/BjarkeHautop/CausalStructures/blob/HEAD/R/construction.R)
+
+## Description
+
+Builds a graph from edge expressions using the operators documented at [edge-operators](edge-operators.llms.md), e.g. `A %-->% X + Y, X %-->% M %-->% Y`. A bare node name (or `+`-combination of names) declares isolated node(s).
+
+## Usage
+
+``` r
+cgraph(
+  ...,
+  spec = NULL,
+  class = c("DAG", "UG", "PDAG", "CPDAG", "MPDAG", "ADMG", "AG", "MAG", "PAG", "UNKNOWN")
+)
+```
+
+## Arguments
+
+|  |  |
+|----|----|
+| `...` | Edge expressions (see [edge-operators](edge-operators.llms.md)) and/or bare node declarations. Mutually exclusive with `spec`. |
+| `spec` | Graph specification string, for programmatic construction. Mutually exclusive with `...`. |
+| `class` | Graph class: `"DAG"`, `"UG"`, `"PDAG"`, `"CPDAG"`, `"MPDAG"`, `"ADMG"`, `"AG"`, `"MAG"`, `"PAG"`, or `"UNKNOWN"` (no structural constraints; accepts all edge types, including multiple edges between the same pair of nodes). |
+
+## Details
+
+For programmatic construction (e.g. from an edge list assembled at runtime), pass a spec string directly via `spec` instead of `...`, using the same syntax as the operators expand to (e.g. `"A --> X + Y, X --> M --> Y"`).
+
+## Value
+
+A `cgraph`: a reference to a graph held by the Julia library. It can be saved and loaded like any R object (e.g. with `saveRDS()`).
+
+## Examples
+
+``` r
+dag <- cgraph(A %-->% X + Y, X %-->% M %-->% Y, class = "DAG")
+cpdag <- cgraph(A %---% B %---% C, class = "CPDAG")
+
+# equivalent to the dag above, built from a spec string
+dag2 <- cgraph(spec = "A --> X + Y, X --> M --> Y", class = "DAG")
+
+cgraph(A %-->% B, A %<->% B, class = "UNKNOWN")
+#> UNKNOWN with 2 nodes and 2 edges:
+#>   nodes: A, B
+#>   edges:
+#>     A --> B, A <-> B
+```

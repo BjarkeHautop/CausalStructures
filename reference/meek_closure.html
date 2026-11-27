@@ -66,9 +66,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script><link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-b1b3955aa5c8fbed1f7bd154399845fd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-ddc61b7e90baaf06206f8b5b44bd35f2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-b1b3955aa5c8fbed1f7bd154399845fd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -435,10 +435,13 @@ If <code>TRUE</code> (default), apply rule R4. Disabling this can speed up closu
 <li>
 <p><strong>R4</strong>: <code>a --- b</code>, <code>a --- c</code>, and <code>c --&gt; d --&gt; b</code>, with <code>c</code> not adjacent to <code>b</code> and <code>a</code> adjacent to <code>d</code>, implies <code>a --&gt; b</code>.</p>
 </li>
-</ul></section><section id="value" class="level2"><h2 class="anchored" data-anchor-id="value">Value</h2>
+</ul>
+<p>The rules are sound: an orientation a rule implies is in every consistent DAG extension of <code>cg</code>. When <code>cg</code> has a consistent extension (see <code><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./has_consistent_extension.html">has_consistent_extension</a>()</code>), the closure is therefore unique and does not depend on the order the rules are applied in. Without one, two rules can orient the same edge in opposite directions, so the closure is not well defined; if a rule’s orientation would close a directed cycle, <code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./meek_closure.html">meek_closure</a>()</code> errors (see <code>check_cycles</code>), much like the FAIL of Algorithm 1 in Perković et al. (2017).</p>
+</section><section id="value" class="level2"><h2 class="anchored" data-anchor-id="value">Value</h2>
 <p>A <code>cgraph</code> of class <code>MPDAG</code>.</p>
 </section><section id="references" class="level2"><h2 class="anchored" data-anchor-id="references">References</h2>
 <p>Meek C (1995). “Causal inference and causal explanation with background knowledge.” In <em>Proceedings of UAI 1995</em>, 403–410.</p>
+<p>Perkovi’c E, Kalisch M, Maathuis MH (2017). “Interpreting and using CPDAGs with background knowledge.” In <em>Proceedings of UAI 2017</em>.</p>
 </section><section id="examples" class="level2"><h2 class="anchored" data-anchor-id="examples">Examples</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
@@ -1288,6 +1291,9 @@ If <code>TRUE</code> (default), apply rule R4. Disabling this can speed up closu
 </div>
 <div data-for="t4">
 <code class="quartodown-tip-sig">lhs <span class="sc">%---%</span> rhs</code><span class="quartodown-tip-brief">Edge specification operators</span>
+</div>
+<div data-for="t5">
+<code class="quartodown-tip-sig"><span class="fu">has_consistent_extension</span>(cg)</code><span class="quartodown-tip-brief">Check whether a PDAG has a consistent DAG extension</span>
 </div>
 </div>
 </body>
