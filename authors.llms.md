@@ -14,14 +14,14 @@
 
 Source: [`DESCRIPTION`](https://github.com/BjarkeHautop/CausalStructures/blob/HEAD/DESCRIPTION)
 
-Kristensen B (2026). *CausalStructures: Representing and Reasoning About Causal Graphs*. R package version 0.1.0, <https://github.com/BjarkeHautop/CausalStructures>.
+Kristensen B (2026). *CausalStructures: Representing and Reasoning About Causal Graphs*. R package version 0.1.0.9000, <https://github.com/BjarkeHautop/CausalStructures>.
 
 ``` bibtex
 @Manual{,
   title = {CausalStructures: Representing and Reasoning About Causal Graphs},
   author = {Bjarke Hautop Kristensen},
   year = {2026},
-  note = {R package version 0.1.0},
+  note = {R package version 0.1.0.9000},
   url = {https://github.com/BjarkeHautop/CausalStructures},
 }
 ```
