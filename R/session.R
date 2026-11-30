@@ -54,9 +54,10 @@ NULL
 
 #' Is the compiled CausalStructures.jl library available?
 #'
-#' Every function of the package calls the library built by
-#' [jlbind::install_library()], and errors if it is not available. When it is
-#' not, `jlbind::check_bound("CausalStructures")` says why.
+#' Every function of the package calls the library built (or, with `method =
+#' "download"`, downloaded) by [jlbind::install_library()], and errors if it is
+#' not available. When it is not, `jlbind::check_bound("CausalStructures")` says
+#' why.
 #'
 #' @return A logical scalar.
 #' @export

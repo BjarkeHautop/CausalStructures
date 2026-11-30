@@ -4,7 +4,7 @@ environment_id = "471030d8-cca3-36b8-8268-f327ff5a2fd6"
 environment_name = "CausalStructuresBindings"
 julia_version = "1.14.0-beta1"
 manifest_format = "2.2"
-project_hash = "17dfd176d7415a762e57f0985a74fd726a074432"
+project_hash = "e501ad6e3527093c3a0be3978eafe99cc1fe4488"
 
 [[deps.ArgTools]]
 uuid = "0dad84c5-d112-42e6-8d28-ef12dabb789f"
@@ -234,8 +234,8 @@ version = "2026.11.5"
 
 [[deps.NetworkLayout]]
 deps = ["GeometryBasics", "LinearAlgebra", "Random", "Requires", "StaticArrays"]
-git-tree-sha1 = "6b36c6747da93d82a4023a8bf15317356ca924cf"
-repo-rev = "trim-compat"
+git-tree-sha1 = "5962fac90f25e513c535f3ee140b6efe25a6ae9d"
+repo-rev = "no-blas-stress"
 repo-url = "https://github.com/BjarkeHautop/NetworkLayout.jl"
 uuid = "46757867-2c16-5918-afeb-47bfcb05e46a"
 version = "0.4.11"

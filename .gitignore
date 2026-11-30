@@ -18,3 +18,4 @@ README.html
 _quarto/
 _quarto/*
 !_quarto/_freeze/
+/binary/
