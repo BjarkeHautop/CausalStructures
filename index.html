@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>CausalStructures 0.0.0.9000</title>
+<title>CausalStructures 0.1.0</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -110,14 +110,14 @@ visitors who prefer it, before Quarto reads the stored choice.
     // No localStorage: keep Quarto's light default.
   }
 })();
-</script><meta property="og:title" content="CausalStructures 0.0.0.9000">
+</script><meta property="og:title" content="CausalStructures 0.1.0">
 <meta property="og:description" content="Representing and Reasoning About Causal Graphs">
 <meta property="og:image" content="https://bjarkehautop.github.io/CausalStructures/man/figures/logo-light.png">
-<meta property="og:site_name" content="CausalStructures 0.0.0.9000">
+<meta property="og:site_name" content="CausalStructures 0.1.0">
 <meta property="og:image:alt" content="CausalStructures logo">
 <meta property="og:image:height" content="1200">
 <meta property="og:image:width" content="1037">
-<meta name="twitter:title" content="CausalStructures 0.0.0.9000">
+<meta name="twitter:title" content="CausalStructures 0.1.0">
 <meta name="twitter:description" content="Representing and Reasoning About Causal Graphs">
 <meta name="twitter:image" content="https://bjarkehautop.github.io/CausalStructures/man/figures/logo-light.png">
 <meta name="twitter:card" content="summary">
@@ -298,7 +298,7 @@ visitors who prefer it, before Quarto reads the stored choice.
   <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">CausalStructures 0.0.0.9000</span>
+    <span class="navbar-title">CausalStructures 0.1.0</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -378,22 +378,19 @@ visitors who prefer it, before Quarto reads the stored choice.
 </h1>
 <p>CausalStructures is an R binding to the Julia package <a href="https://github.com/BjarkeHautop/CausalStructures.jl">CausalStructures.jl</a>, for representing, validating, and reasoning about causal graphs</p>
 <section id="installation" class="level2"><h2 class="anchored" data-anchor-id="installation">Installation</h2>
-<p>Install CausalStructures from GitHub:</p>
+<p>Install the latest release of CausalStructures, then download the pre-built library of CausalStructures.jl it calls (for Linux, macOS and Windows; no Julia needed):</p>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html">pak</a></span>(<span class="st">"BjarkeHautop/CausalStructures"</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html">pak</a></span>(<span class="st">"BjarkeHautop/CausalStructures@*release"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>jlbind<span class="sc">::</span><span class="fu"><a href="https://bjarkehautop.github.io/jlbind/reference/install_library.html">install_library</a></span>(<span class="st">"CausalStructures"</span>, <span class="at">method =</span> <span class="st">"download"</span>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
-<p>CausalStructures calls a compiled library of the Julia package CausalStructures.jl. Releases come with pre-built libraries for Linux, macOS and Windows, so you don’t need Julia:</p>
+<p>To build the library yourself instead, which takes a few minutes and is needed for the development version, install <a href="https://julialang.org/install/">Julia</a> (&gt;= 1.13) and run:</p>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>jlbind<span class="sc">::</span><span class="fu"><a href="https://bjarkehautop.github.io/jlbind/reference/install_library.html">install_library</a></span>(<span class="st">"CausalStructures"</span>, <span class="at">method =</span> <span class="st">"download"</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html">pak</a></span>(<span class="st">"BjarkeHautop/CausalStructures"</span>) <span class="co"># development version</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>jlbind<span class="sc">::</span><span class="fu"><a href="https://bjarkehautop.github.io/jlbind/reference/install_library.html">install_library</a></span>()</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
-<p>Or, with <a href="https://julialang.org/install/">Julia</a> (&gt;= 1.13), build it yourself, which takes a few minutes (and is needed for the development version):</p>
-<div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>jlbind<span class="sc">::</span><span class="fu"><a href="https://bjarkehautop.github.io/jlbind/reference/install_library.html">install_library</a></span>()</span></code></pre></div>
-<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
-</div>
-<p>Either way, run it again after updating CausalStructures. A built library uses the Julia that built it, so rerun <code>jlbind::<a href="https://bjarkehautop.github.io/jlbind/reference/install_library.html">install_library</a>(force = TRUE)</code> if that Julia is removed (e.g. by a <code>juliaup</code> update).</p>
+<p>Either way, run <code>jlbind::<a href="https://bjarkehautop.github.io/jlbind/reference/install_library.html">install_library</a>()</code> again (with the same arguments) after updating CausalStructures. A library you built uses the Julia that built it, so rerun <code>jlbind::<a href="https://bjarkehautop.github.io/jlbind/reference/install_library.html">install_library</a>(force = TRUE)</code> if that Julia is removed (e.g. by a <code>juliaup</code> update).</p>
 </section><section id="graph-types" class="level2"><h2 class="anchored" data-anchor-id="graph-types">Graph types</h2>
 <p>The following graph types are supported, shown here following the abstract type hierarchy from CausalStructures.jl:</p>
 <pre><code>CausalGraph
@@ -413,40 +410,40 @@ visitors who prefer it, before Quarto reads the stored choice.
 </section><section id="example" class="level2"><h2 class="anchored" data-anchor-id="example">Example</h2>
 <p>First, we define a causal graph using the <code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="reference/cgraph.html">cgraph</a>()</code> function, giving its edges and its class:</p>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<a href="https://bjarkehautop.github.io/CausalStructures/">CausalStructures</a>)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>dag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="reference/cgraph.html">cgraph</a></span>(<span class="st">"U --&gt; X + M, M --&gt; N, N --&gt; Y, X --&gt; Y"</span>, <span class="at">class =</span> <span class="st">"DAG"</span>)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Alternatively, wrap the edges in %...%, and then not use a string:</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="reference/cgraph.html">cgraph</a></span>(U <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/edge-operators.html">%--&gt;%</a></span> X <span class="sc">+</span> M, M <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/edge-operators.html">%--&gt;%</a></span> N, N <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/edge-operators.html">%--&gt;%</a></span> Y, X <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/edge-operators.html">%--&gt;%</a></span> Y, <span class="at">class =</span> <span class="st">"DAG"</span>)</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; DAG with 5 nodes and 5 edges:</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: M, N, U, X, Y</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges:</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     U --&gt; X, U --&gt; M, M --&gt; N, N --&gt; Y, X --&gt; Y</span></span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<a href="https://bjarkehautop.github.io/CausalStructures/">CausalStructures</a>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>dag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="reference/cgraph.html">cgraph</a></span>(<span class="st">"U --&gt; X + M, M --&gt; N, N --&gt; Y, X --&gt; Y"</span>, <span class="at">class =</span> <span class="st">"DAG"</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Alternatively, wrap the edges in %...%, and then not use a string:</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="reference/cgraph.html">cgraph</a></span>(U <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/edge-operators.html">%--&gt;%</a></span> X <span class="sc">+</span> M, M <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/edge-operators.html">%--&gt;%</a></span> N, N <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/edge-operators.html">%--&gt;%</a></span> Y, X <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/edge-operators.html">%--&gt;%</a></span> Y, <span class="at">class =</span> <span class="st">"DAG"</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; DAG with 5 nodes and 5 edges:</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: M, N, U, X, Y</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges:</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     U --&gt; X, U --&gt; M, M --&gt; N, N --&gt; Y, X --&gt; Y</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <p><code><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/adjustment_set.html">adjustment_set</a>()</code> finds a set of variables that identifies the causal effect of <code>X</code> on <code>Y</code>, here via the O-set, which minimizes the asymptotic variance of the effect estimator:</p>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/adjustment_set.html">adjustment_set</a></span>(dag, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="at">type =</span> <span class="st">"optimal"</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "N"</span></span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/adjustment_set.html">adjustment_set</a></span>(dag, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="at">type =</span> <span class="st">"optimal"</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "N"</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <p>If <code>U</code> is unobserved, we can project it out to obtain an ADMG over the observed variables, replacing <code>U</code> with a bidirected edge <code>M &lt;-&gt; X</code> that captures its confounding effect. We can then enumerate all valid adjustment sets under the generalized adjustment criterion:</p>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>admg <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="reference/latent_project.html">latent_project</a></span>(dag, <span class="st">"U"</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="reference/all_adjustment_sets.html">all_adjustment_sets</a></span>(admg, <span class="st">"X"</span>, <span class="st">"Y"</span>)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [[1]]</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "M"</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [[2]]</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "N"</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>admg <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="reference/latent_project.html">latent_project</a></span>(dag, <span class="st">"U"</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="reference/all_adjustment_sets.html">all_adjustment_sets</a></span>(admg, <span class="st">"X"</span>, <span class="st">"Y"</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [[1]]</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "M"</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [[2]]</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "N"</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <p>Any graph class can be plotted, here placing the nodes by hand and drawing the DAG and the ADMG side by side:</p>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>pos <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">U =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">X =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">M =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>), <span class="at">N =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>), <span class="at">Y =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">0</span>))</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="reference/cgraph_plot.html">cgraph_plot</a></span>(dag, <span class="at">layout =</span> pos, <span class="at">main =</span> <span class="st">"DAG"</span>) <span class="sc">|</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="reference/cgraph_plot.html">cgraph_plot</a></span>(admg, <span class="at">layout =</span> pos, <span class="at">main =</span> <span class="st">"ADMG after projecting out U"</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>pos <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">U =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">X =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">M =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>), <span class="at">N =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>), <span class="at">Y =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">0</span>))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="reference/cgraph_plot.html">cgraph_plot</a></span>(dag, <span class="at">layout =</span> pos, <span class="at">main =</span> <span class="st">"DAG"</span>) <span class="sc">|</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="reference/cgraph_plot.html">cgraph_plot</a></span>(admg, <span class="at">layout =</span> pos, <span class="at">main =</span> <span class="st">"ADMG after projecting out U"</span>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <!-- Linked by hand, as Quarto's GFM output drops the alt text of plots. -->
@@ -458,8 +455,8 @@ visitors who prefer it, before Quarto reads the stored choice.
 </section><section id="multi-threading" class="level2"><h2 class="anchored" data-anchor-id="multi-threading">Multi-threading</h2>
 <p>Some algorithms (<code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="reference/all_backdoor_sets.html">all_backdoor_sets</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="reference/all_adjustment_sets.html">all_adjustment_sets</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="reference/all_frontdoor_sets.html">all_frontdoor_sets</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="reference/equivalence.html">enumerate_dags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="reference/equivalence.html">count_dags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="reference/enumerate_mags.html">enumerate_mags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="reference/pagcauses.html">pagcauses</a>()</code>) can use multiple threads. To do so, set the <code>JULIA_NUM_THREADS</code> environment variable (a number, or <code>"auto"</code> for one per core) <em>before</em> loading the package, for example in your <code>.Renviron</code> file or with</p>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Sys.setenv</span>(<span class="at">JULIA_NUM_THREADS =</span> <span class="st">"4"</span>)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<a href="https://bjarkehautop.github.io/CausalStructures/">CausalStructures</a>)</span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Sys.setenv</span>(<span class="at">JULIA_NUM_THREADS =</span> <span class="st">"4"</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<a href="https://bjarkehautop.github.io/CausalStructures/">CausalStructures</a>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </section></section><div class="no-row-height column-margin column-container"><div class="">
