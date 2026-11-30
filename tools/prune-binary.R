@@ -7,8 +7,12 @@
 #
 # CausalStructures.jl's dependencies declare LinearAlgebra, so JuliaC bundles
 # the libraries of most of Julia's standard libraries, BLAS among them; this
-# keeps only the runtime itself. Nothing calls BLAS: the stress layout of
-# NetworkLayout.jl's no-blas-stress branch computes without it.
+# keeps only the runtime itself, with the libraries Julia opens by name after
+# it starts: PCRE2 (any Regex, as in the graph DSL's parser) and GMP and MPFR
+# (BigInt, as in uniform_dag_counts(), and BigFloat). Nothing calls BLAS: the
+# stress layout of NetworkLayout.jl's no-blas-stress branch computes without
+# it. Linux and Windows CI runners have other copies of PCRE2, GMP and MPFR
+# that the tests could load instead, so only macOS catches their removal.
 
 function(dir) {
   windows <- .Platform$OS.type == "windows"
@@ -25,6 +29,9 @@ function(dir) {
     "libatomic",
     "libgcc_s",
     "libopenlibm",
+    "libpcre2-8",
+    "libgmp",
+    "libmpfr",
     if (windows) {
       c(
         "libgcc_s_seh-1",
@@ -33,7 +40,10 @@ function(dir) {
         "libatomic-1",
         "libssp-0",
         "zlib1",
-        "libzstd-1"
+        "libzstd-1",
+        "libpcre2-8-0",
+        "libgmp-10",
+        "libmpfr-6"
       )
     }
   )
