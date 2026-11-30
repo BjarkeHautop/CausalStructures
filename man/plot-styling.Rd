@@ -72,7 +72,10 @@ mm around the text, times \code{size}.
 \item \code{col}, \code{lwd}, \code{lty}: line color, width and type.
 \item \code{fill}: arrowhead fill, by default the edge's \code{col}; \code{NA} for hollow.
 \item \code{arrow_size}, \code{circle_size}: arrowhead length and endpoint circle radius,
-in mm.
+in mm. Unset, they are 0.4 and 0.28 times the average node's marker
+radius: its \code{radius} if set, otherwise the radius of a circle node fitting
+a one-character label at its font size and \code{padding}, times \code{size} (so
+long labels don't enlarge them).
 \item \code{gap}: space in mm between the edge ends and the nodes.
 \item \code{curvature}: how far the edge bows; positive to the left travelling from
 its first node to its second, as listed by \code{\link[=edges]{edges()}}. \code{0} turns off the

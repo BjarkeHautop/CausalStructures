@@ -155,7 +155,16 @@
   label_gpar <- do.call(grid::gpar, .plot_gpar_params(label_style))
   tg <- grid::textGrob(label, gp = label_gpar)
   w <- grid::convertWidth(grid::grobWidth(tg), "mm", valueOnly = TRUE)
-  h <- grid::convertHeight(grid::grobHeight(tg), "mm", valueOnly = TRUE)
+  # As in CausalStructures.jl, the height is a full line's (1.165 times the
+  # font size, Makie's `text_bb` height for its default font) rather than the
+  # ink of these letters, so every one-letter node is the same size, with 1.2
+  # lines per extra line.
+  n_lines <- length(strsplit(label, "\n", fixed = TRUE)[[1]])
+  grid::pushViewport(grid::viewport(gp = label_gpar))
+  font_mm <- grid::convertHeight(grid::unit(1, "char"), "mm", valueOnly = TRUE)
+  grid::popViewport()
+  line_h <- 1.165 * font_mm
+  h <- line_h * (1 + 1.2 * (max(n_lines, 1) - 1))
 
   if (.plot_is_boxy(shape)) {
     hw <- 0.5 * w + padding_mm
@@ -201,6 +210,7 @@
   circle_grobs <- grid::gList()
   label_grobs <- grid::gList()
   node_geom <- vector("list", n_nodes)
+  marker_radii <- numeric(n_nodes)
 
   padding_global_mm <- node_style$global$padding
 
@@ -306,13 +316,25 @@
       hh = hh,
       circumradius = .plot_circumradius(shape, hw, hh)
     )
+    marker_radii[i] <- .plot_marker_radius(style, node_label_style, padding_mm)
   }
 
   list(
     circle_grobs = circle_grobs,
     label_grobs = label_grobs,
-    node_geom = node_geom
+    node_geom = node_geom,
+    marker_radius = mean(marker_radii)
   )
+}
+
+# The node size (mm) the default arrowhead and endpoint-circle sizes scale
+# with, as in CausalStructures.jl: a fixed `radius` as is, otherwise the radius
+# of a circle node fitting a one-character label at the node's font size and
+# padding, so long labels don't inflate the markers.
+.plot_marker_radius <- function(style, label_style, padding_mm) {
+  r <- style$radius %||%
+    .plot_shape_half_extents("circle", "X", label_style, padding_mm)[1]
+  r * style$size
 }
 
 # gTree whose children (a line between two node boundaries, with an
@@ -911,8 +933,12 @@ makeContent.cs_graph_grob <- function(x) {
   if (identical(ends, NA)) {
     return(NULL)
   }
+  # As in CausalStructures.jl, the head is `arrow_size` deep along the edge
+  # and its base as wide; grid::arrow() takes the side length and half-angle.
+  angle <- atan(0.5)
   grid::arrow(
-    length = grid::unit(arrow_size, "mm"),
+    length = grid::unit(arrow_size / cos(angle), "mm"),
+    angle = angle * 180 / pi,
     ends = ends,
     type = "closed"
   )
@@ -1081,7 +1107,8 @@ makeContent.cs_graph_grob <- function(x) {
   coords,
   node_geom,
   edge_style,
-  auto_paths = NULL
+  auto_paths = NULL,
+  marker_radius = 0
 ) {
   n_edges <- nrow(edges)
   edge_grobs <- grid::gList()
@@ -1112,7 +1139,7 @@ makeContent.cs_graph_grob <- function(x) {
     arrow <- .plot_edge_arrow(
       edges$src_mark[i],
       edges$dst_mark[i],
-      style$arrow_size
+      style$arrow_size %||% (0.4 * marker_radius)
     )
 
     edge_grobs[[i]] <- .plot_edge_grob(
@@ -1126,7 +1153,7 @@ makeContent.cs_graph_grob <- function(x) {
       dst_mark = edges$dst_mark[i],
       arrow = arrow,
       gp = edge_gpar,
-      circle_size = style$circle_size,
+      circle_size = style$circle_size %||% (0.28 * marker_radius),
       curvature = style$curvature,
       fan_slot = fan_slots[i],
       name = paste0("edge.", i),
@@ -1449,7 +1476,8 @@ cgraph_grob <- function(x) {
     coords,
     nodes_res$node_geom,
     styles$edge_style,
-    auto_paths
+    auto_paths,
+    nodes_res$marker_radius
   )
 
   # Shrink from [0, 1] x [0, 1] npc by the largest node's half-extent on each

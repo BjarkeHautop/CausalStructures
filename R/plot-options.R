@@ -33,21 +33,19 @@ plot_default_options <- function() {
       fill = "white",
       col = "black",
       lwd = 1,
-      padding = 2,
+      padding = 2.65,
       size = 1,
       shape = "circle"
     ),
     edge_style = list(
       col = "black",
       lwd = 1,
-      arrow_size = 3,
-      circle_size = 1.5,
       gap = 0,
       label_col = "black",
       label_fontsize = 9,
       label_shift = 0.5
     ),
-    label_style = list(col = "black", fontsize = 10),
+    label_style = list(col = "black", fontsize = 10.5),
     title_style = list(col = "black", fontsize = 14, fontface = "bold"),
     spacing = grid::unit(1, "lines")
   )
