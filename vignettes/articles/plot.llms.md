@@ -545,6 +545,6 @@ cgraph_plot(pag, layout = "stress", main = "A cool PAG") |>
 
 ## Footnotes
 
-[^1]: The compiled library uses [a fork of NetworkLayout.jl](https://github.com/BjarkeHautop/NetworkLayout.jl/tree/trim-compat), since the released version does not compile with `juliac --trim=safe`.
+[^1]: The compiled library uses [a fork of NetworkLayout.jl](https://github.com/BjarkeHautop/NetworkLayout.jl/tree/no-blas-stress), since the released version does not compile with `juliac --trim=safe`.
 
 [^2]: `plot_options()` presets for common conventions are also welcome as PRs!

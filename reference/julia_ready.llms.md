@@ -4,7 +4,7 @@ Source: [`R/session.R`](https://github.com/BjarkeHautop/CausalStructures/blob/HE
 
 ## Description
 
-Every function of the package calls the library built by [`jlbind::install_library()`](https://bjarkehautop.github.io/jlbind/reference/install_library.html), and errors if it is not available. When it is not, `jlbind::check_bound("CausalStructures")` says why.
+Every function of the package calls the library built (or, with `method = "download"`, downloaded) by [`jlbind::install_library()`](https://bjarkehautop.github.io/jlbind/reference/install_library.html), and errors if it is not available. When it is not, `jlbind::check_bound("CausalStructures")` says why.
 
 ## Usage
 
