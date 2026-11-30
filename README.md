@@ -74,46 +74,53 @@ its edges and its class:
 ``` r
 library(CausalStructures)
 
-dag <- cgraph("A --> X + Y, X --> M --> Y", class = "DAG")
+dag <- cgraph("U --> X + M, M --> N, N --> Y, X --> Y", class = "DAG")
 
 # Alternatively, wrap the edges in %...%, and then not use a string:
-cgraph(A %-->% X + Y, X %-->% M %-->% Y, class = "DAG")
-#> DAG with 4 nodes and 4 edges:
-#>   nodes: A, M, X, Y
+cgraph(U %-->% X + M, M %-->% N, N %-->% Y, X %-->% Y, class = "DAG")
+#> DAG with 5 nodes and 5 edges:
+#>   nodes: M, N, U, X, Y
 #>   edges:
-#>     A --> X, A --> Y, X --> M, M --> Y
+#>     U --> X, U --> M, M --> N, N --> Y, X --> Y
 ```
 
-You can then run a number of queries and transformations on the causal
-graph:
+`adjustment_set()` finds a set of variables that identifies the causal
+effect of `X` on `Y`, here via the O-set, which minimizes the asymptotic
+variance of the effect estimator:
 
 ``` r
-parents(dag, "Y")
-#> [1] "A" "M"
-adjustment_set(dag, "X", "Y")
-#> [1] "A"
-
-cpdag <- dag_to_cpdag(dag)
-cpdag
-#> CPDAG with 4 nodes and 4 edges:
-#>   nodes: A, M, X, Y
-#>   edges:
-#>     A --- X, M --- X, M --> Y, A --> Y
+adjustment_set(dag, "X", "Y", type = "optimal")
+#> [1] "N"
 ```
 
-and plot it, here highlighting the treatment, the outcome and the
-adjustment set:
+If `U` is unobserved, we can project it out to obtain an ADMG over the
+observed variables, replacing `U` with a bidirected edge `M <-> X` that
+captures its confounding effect. We can then enumerate all valid
+adjustment sets under the generalized adjustment criterion:
 
 ``` r
-cgraph_plot(dag) |>
-  style_nodes(fill = "lightskyblue", nodes = c("X", "Y")) |>
-  style_nodes(fill = "gold", nodes = adjustment_set(dag, "X", "Y"))
+admg <- latent_project(dag, "U")
+all_adjustment_sets(admg, "X", "Y")
+#> [[1]]
+#> [1] "M"
+#> 
+#> [[2]]
+#> [1] "N"
+```
+
+Any graph class can be plotted, here placing the nodes by hand and
+drawing the DAG and the ADMG side by side:
+
+``` r
+pos <- list(U = c(0, 1), X = c(0, 0), M = c(1, 1), N = c(2, 1), Y = c(2, 0))
+cgraph_plot(dag, layout = pos, main = "DAG") |
+  cgraph_plot(admg, layout = pos, main = "ADMG after projecting out U")
 ```
 
 <!-- Linked by hand, as Quarto's GFM output drops the alt text of plots. -->
 
-![The DAG drawn left to right, with X and Y in blue and the adjustment
-set, A, in gold.](man/figures/README-plot-1.png)
+![The DAG and the ADMG obtained by projecting out U, side by
+side.](man/figures/README-plot-1.png)
 
 See the [documentation
 site](https://bjarkehautop.github.io/CausalStructures/) for the full

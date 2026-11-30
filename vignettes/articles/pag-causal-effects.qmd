@@ -147,14 +147,16 @@ Pairing a local structure with `maximal_local_mag()` resolves the edges around
 
 ```{r}
 #| label: maximal-local-mag
+#| fig-height: 3
 
-maximal_local_mag(pag, "A", character())
+plot(maximal_local_mag(pag, "A", character()))
 ```
 
 ```{r}
 #| label: maximal-local-mag-b
+#| fig-height: 3
 
-maximal_local_mag(pag, "A", "B")
+plot(maximal_local_mag(pag, "A", "B"))
 ```
 
 These correspond to the two cases considered by `pagcauses(pag, "A", "D")`: the

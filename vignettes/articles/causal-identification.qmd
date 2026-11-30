@@ -101,7 +101,8 @@ outcome `Y`:
 #| fig-height: 3
 
 dag2 <- cgraph(U %-->% X + Y, X %-->% M %-->% Y)
-plot(dag2)
+pos2 <- list(U = c(1, 1), X = c(0, 0), M = c(1, 0), Y = c(2, 0))
+plot(dag2, layout = pos2)
 ```
 
 The mediator `M` is a descendant of `X`, so adjusting for it violates the
@@ -144,7 +145,8 @@ instrument, but there is no mediator on the path from `X` to `Y`:
 #| fig-height: 3
 
 dag3 <- cgraph(U %-->% X + Y, Z %-->% X %-->% Y)
-plot(dag3)
+pos3 <- list(Z = c(0, 0), X = c(1, 0), Y = c(2, 0), U = c(1.5, 1))
+plot(dag3, layout = pos3)
 ```
 
 Without a mediator, the frontdoor criterion cannot apply here:
@@ -170,11 +172,19 @@ An instrument may also only be valid conditionally on a set of variables. Here
 `W`:
 
 ```{r}
+#| label: conditional-iv-dag
+#| fig-height: 3
+
+dag4 <- cgraph(W %-->% Z + Y, Z %-->% X %-->% Y, U %-->% X + Y)
+pos4 <- list(W = c(1, 1), Z = c(0, 0), X = c(1, 0), Y = c(2, 0), U = c(1.5, -1))
+plot(dag4, layout = pos4)
+```
+
+```{r}
 #| label: conditional-iv
 
-dag5 <- cgraph(W %-->% Z + Y, Z %-->% X %-->% Y, U %-->% X + Y)
-is_valid_iv(dag5, "X", "Y", "Z")
-is_valid_iv(dag5, "X", "Y", "Z", given = "W")
+is_valid_iv(dag4, "X", "Y", "Z")
+is_valid_iv(dag4, "X", "Y", "Z", given = "W")
 ```
 
 `iv_set()` searches for an instrument together with a conditioning set that
@@ -183,8 +193,8 @@ makes it valid, and `restrict` limits both to the observed variables:
 ```{r}
 #| label: iv-set
 
-iv_set(dag5, "X", "Y")
-is.null(iv_set(dag5, "X", "Y", restrict = c("Z", "X", "Y")))
+iv_set(dag4, "X", "Y")
+is.null(iv_set(dag4, "X", "Y", restrict = c("Z", "X", "Y")))
 ```
 
 ## ADMG adjustment
@@ -196,9 +206,10 @@ a DAG with `latent_project()`. Let's project `U` out of `dag3`:
 
 ```{r}
 #| label: latent-project
+#| fig-height: 3
 
 admg <- latent_project(dag3, "U")
-admg
+plot(admg, layout = pos3)
 ```
 
 Removing `U` introduces `X <-> Y`, which captures its confounding effect. The
@@ -221,15 +232,23 @@ On a graph with an observed confounder, it recovers the familiar g-formula:
 ```{r}
 #| label: id-dag
 
-dag4 <- cgraph(Z %-->% X + Y, X %-->% Y)
-id(dag4, "X", "Y")
+dag5 <- cgraph(Z %-->% X + Y, X %-->% Y)
+id(dag5, "X", "Y")
 ```
 
 Unlike the criteria above, `id()` also works when no adjustment set exists at
 all. Recall the front-door graph from before, where `U` is an unobserved
-confounder of `X` and `Y`, and `M` mediates the effect of `X` on `Y`. Projecting
-`U` out gives an ADMG with no valid adjustment set, yet `id()` still identifies
-the effect through the mediator:
+confounder of `X` and `Y`, and `M` mediates the effect of `X` on `Y`:
+
+```{r}
+#| label: id-frontdoor-dag
+#| fig-height: 3
+
+plot(dag2, layout = pos2)
+```
+
+Projecting `U` out gives an ADMG with no valid adjustment set, yet `id()` still
+identifies the effect through the mediator:
 
 ```{r}
 #| label: id-frontdoor
@@ -242,8 +261,51 @@ which is the standard front-door adjustment formula. The primed `X'` is a
 summation index distinct from the intervened value of `X`, following the usual
 convention.
 
-`id()` can also detect non-identifiability. In the instrument graph from before,
-with `U` projected out, the causal effect cannot be identified:
+Another case without an adjustment set is a time-varying treatment. Here `A0`
+and `A1` are treatments at two time points, and `L1` is affected by `A0` and
+affects `A1`:
+
+```{r}
+#| label: time-varying-dag
+#| fig-height: 3
+
+dag6 <- cgraph(
+  L0 %-->% A0 + L1 + Y,
+  A0 %-->% L1 + A1 + Y,
+  L1 %-->% A1 + Y,
+  A1 %-->% Y
+)
+plot(dag6)
+```
+
+`L1` confounds the effect of `A1`, but is also a mediator of `A0`, so no
+adjustment set exists for the joint effect of `A0` and `A1`:
+
+```{r}
+#| label: time-varying-no-adjustment
+
+is.null(adjustment_set(dag6, c("A0", "A1"), "Y"))
+```
+
+`id()` returns the g-formula for time-varying treatments:
+
+```{r}
+#| label: time-varying-id
+
+id(dag6, c("A0", "A1"), "Y")
+```
+
+`id()` can also detect non-identifiability. Recall the instrument graph from
+before, with `U` projected out:
+
+```{r}
+#| label: id-not-identifiable-admg
+#| fig-height: 3
+
+plot(admg, layout = pos3)
+```
+
+Here the causal effect cannot be identified:
 
 ```{r}
 #| label: id-not-identifiable

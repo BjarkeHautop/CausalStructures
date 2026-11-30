@@ -36,7 +36,8 @@ Given a DAG, `dag_to_cpdag()` computes its CPDAG:
 
 dag <- cgraph(C %-->% X, A %-->% X + Y, Y %-->% Z)
 cpdag <- dag_to_cpdag(dag)
-plot(cpdag)
+pos <- list(C = c(0, 0), A = c(2, 0), X = c(1, -1), Y = c(3, -1), Z = c(4, -2))
+plot(cpdag, layout = pos)
 ```
 
 The v-structure `C --> X <-- A` appears in every DAG in the equivalence class
@@ -83,14 +84,23 @@ discovery, orienting some edges of a CPDAG.
 a PDAG to obtain an MPDAG:
 
 ```{r}
-#| label: meek-closure
+#| label: pdag
+#| fig-height: 3
 
 pdag <- cgraph(C %---% X, A %-->% X, A %---% Y, Y %-->% Z, class = "PDAG")
-mpdag <- meek_closure(pdag)
-mpdag
+plot(pdag, layout = pos)
 ```
 
-Here, `X --- C` was oriented to `X --> C` using Meek's rules.
+```{r}
+#| label: meek-closure
+#| fig-height: 3
+
+mpdag <- meek_closure(pdag)
+cgraph_plot(mpdag, layout = pos) |>
+  style_edges(col = "#DC143C", lwd = 3, from = "X", to = "C")
+```
+
+Here, `X --- C` was oriented to `X --> C` (in red) using Meek's rules.
 
 All the functions shown above work on any PDAG, CPDAG or MPDAG:
 
@@ -140,9 +150,10 @@ causes `B`, and `B` directly causes `D`:
 
 ```{r}
 #| label: mag
+#| fig-height: 3
 
 mag <- cgraph(A %<->% B, C %-->% B %-->% D, class = "MAG")
-mag
+plot(mag)
 ```
 
 `mag_to_pag()` computes the PAG representing the Markov equivalence class of
@@ -150,9 +161,10 @@ this MAG, so all MAGs that encode the same conditional independences:
 
 ```{r}
 #| label: mag-to-pag
+#| fig-height: 3
 
 pag <- mag_to_pag(mag)
-pag
+plot(pag)
 ```
 
 The arrowheads at `B` on the `A`-`B` and `C`-`B` edges are invariant: `A`, `B`,
