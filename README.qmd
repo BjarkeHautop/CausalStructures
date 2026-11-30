@@ -32,30 +32,28 @@ representing, validating, and reasoning about causal graphs
 
 ## Installation
 
-Install CausalStructures from GitHub:
+Install the latest release of CausalStructures, then download the pre-built
+library of CausalStructures.jl it calls (for Linux, macOS and Windows; no Julia
+needed):
 
 ```r
-pak::pak("BjarkeHautop/CausalStructures")
-```
-
-CausalStructures calls a compiled library of the Julia package
-CausalStructures.jl. Releases come with pre-built libraries for Linux, macOS and
-Windows, so you don't need Julia:
-
-```r
+pak::pak("BjarkeHautop/CausalStructures@*release")
 jlbind::install_library("CausalStructures", method = "download")
 ```
 
-Or, with [Julia](https://julialang.org/install/) (\>= 1.13), build it yourself,
-which takes a few minutes (and is needed for the development version):
+To build the library yourself instead, which takes a few minutes and is needed
+for the development version, install [Julia](https://julialang.org/install/)
+(\>= 1.13) and run:
 
 ```r
+pak::pak("BjarkeHautop/CausalStructures") # development version
 jlbind::install_library()
 ```
 
-Either way, run it again after updating CausalStructures. A built library uses
-the Julia that built it, so rerun `jlbind::install_library(force = TRUE)` if
-that Julia is removed (e.g. by a `juliaup` update).
+Either way, run `jlbind::install_library()` again (with the same arguments)
+after updating CausalStructures. A library you built uses the Julia that built
+it, so rerun `jlbind::install_library(force = TRUE)` if that Julia is removed
+(e.g. by a `juliaup` update).
 
 ## Graph types
 

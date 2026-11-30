@@ -1,6 +1,6 @@
 Package: CausalStructures
 Title: Representing and Reasoning About Causal Graphs
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R: c(
     person("Bjarke Hautop", "Kristensen", , "bjarke.hautop@gmail.com", role = c("aut", "cre", "cph")),
     person("Frederik", "Fabricius-Bjerre", role = "ctb",
