@@ -167,7 +167,7 @@ cgraph_plot(
 | `linestyle` | solid | border line style (any `lty`) |
 | `shape` | `"circle"` | node outline shape |
 | `radius` | `NULL` (text-fit) | size of each node (mm) |
-| `padding` | `2` | clearance (mm) around each label when `radius` is `NULL` |
+| `padding` | `2.65` | clearance (mm) around each label when `radius` is `NULL` |
 | `size` | `1` | multiplier on the computed node size |
 
 Combine color, border, and shape to highlight a node:
@@ -246,8 +246,8 @@ The notations are `"-->"`, `"<--"`, `"---"`, `"<->"`, `"o->"`, `"<-o"`, `"o--"`,
 | `gap` | `0` | gap (mm) at edge ends |
 | `curvature` | `NULL` | how far the edge bows |
 | `path` | `NULL` | explicit waypoints for an edge’s route |
-| `arrow_size` | `3` | length (mm) of arrowhead triangles |
-| `circle_size` | `1.5` | radius (mm) of open-circle (`o`) endpoints |
+| `arrow_size` | `NULL` | length (mm) of arrowhead triangles; `NULL` scales with the nodes |
+| `circle_size` | `NULL` | radius (mm) of open-circle (`o`) endpoints; `NULL` scales with the nodes |
 
 Let’s style some edges by type:
 
@@ -332,13 +332,13 @@ cgraph_plot(detour, layout = list(A = c(0, 0), X = c(1, 0), Y = c(2, 0))) |>
 
 ### Explicit edge paths
 
-Edges are normally drawn as straight lines unless automatic routing is needed. If you want to control the path yourself, you can set `path` and provide intermediate points for the edge, in the coordinates of the layout. For example, the edge `K --> Y` below is drawn through the point `(0.5, -0.25)`:
+Edges are normally drawn as straight lines unless automatic routing is needed. If you want to control the path yourself, you can set `path` and provide intermediate points for the edge, in the coordinates of the layout. For example, the edge `K --> Y` below is drawn through the point `(4, -1)`:
 
 ``` r
-positions <- cgraph_layout(dag, method = "stress")
+positions <- cgraph_layout(dag, method = "sugiyama")
 
 cgraph_plot(dag, layout = positions) |>
-  style_edges(path = c(0.5, -0.25), from = "K", to = "Y")
+  style_edges(path = c(4, -1), from = "K", to = "Y")
 ```
 
 ![](plot_files/figure-html/edge-path-1.png)
@@ -367,7 +367,7 @@ cgraph("A0 --> L1 --> A1 --> Y, A0 --> Y + A1") |>
 | Field        | Default   | Controls    |
 |--------------|-----------|-------------|
 | `col`        | `"black"` | text color  |
-| `fontsize`   | `10`      | font size   |
+| `fontsize`   | `10.5`    | font size   |
 | `fontface`   | `"plain"` | font face   |
 | `fontfamily` | `""`      | font family |
 
@@ -514,6 +514,8 @@ wrap_elements(full = cgraph_grob(cgraph_plot(dag))) + scatter
 ```
 
 ![](plot_files/figure-html/patchwork-1.png)
+
+![](plot_files/figure-html/patchwork-2.png)
 
 ## Combining options
 

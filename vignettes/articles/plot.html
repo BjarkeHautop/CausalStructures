@@ -705,7 +705,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 </tr>
 <tr class="odd">
 <td><code>padding</code></td>
-<td><code>2</code></td>
+<td><code>2.65</code></td>
 <td>clearance (mm) around each label when <code>radius</code> is <code>NULL</code>
 </td>
 </tr>
@@ -885,13 +885,13 @@ visitors who prefer it, before Quarto reads the stored choice.
 </tr>
 <tr class="even">
 <td><code>arrow_size</code></td>
-<td><code>3</code></td>
-<td>length (mm) of arrowhead triangles</td>
+<td><code>NULL</code></td>
+<td>length (mm) of arrowhead triangles; <code>NULL</code> scales with the nodes</td>
 </tr>
 <tr class="odd">
 <td><code>circle_size</code></td>
-<td><code>1.5</code></td>
-<td>radius (mm) of open-circle (<code>o</code>) endpoints</td>
+<td><code>NULL</code></td>
+<td>radius (mm) of open-circle (<code>o</code>) endpoints; <code>NULL</code> scales with the nodes</td>
 </tr>
 </tbody>
 </table>
@@ -1014,13 +1014,13 @@ visitors who prefer it, before Quarto reads the stored choice.
 </div>
 </div>
 </section><section id="explicit-edge-paths" class="level3"><h3 class="anchored" data-anchor-id="explicit-edge-paths">Explicit edge paths</h3>
-<p>Edges are normally drawn as straight lines unless automatic routing is needed. If you want to control the path yourself, you can set <code>path</code> and provide intermediate points for the edge, in the coordinates of the layout. For example, the edge <code>K --&gt; Y</code> below is drawn through the point <code>(0.5, -0.25)</code>:</p>
+<p>Edges are normally drawn as straight lines unless automatic routing is needed. If you want to control the path yourself, you can set <code>path</code> and provide intermediate points for the edge, in the coordinates of the layout. For example, the edge <code>K --&gt; Y</code> below is drawn through the point <code>(4, -1)</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>positions <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/cgraph_layout.html">cgraph_layout</a></span>(dag, <span class="at">method =</span> <span class="st">"stress"</span>)</span>
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>positions <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/cgraph_layout.html">cgraph_layout</a></span>(dag, <span class="at">method =</span> <span class="st">"sugiyama"</span>)</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/cgraph_plot.html">cgraph_plot</a></span>(dag, <span class="at">layout =</span> positions) <span class="sc">|&gt;</span></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/plot-styling.html">style_edges</a></span>(<span class="at">path =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="sc">-</span><span class="fl">0.25</span>), <span class="at">from =</span> <span class="st">"K"</span>, <span class="at">to =</span> <span class="st">"Y"</span>)</span></code></pre></div>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/plot-styling.html">style_edges</a></span>(<span class="at">path =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="sc">-</span><span class="dv">1</span>), <span class="at">from =</span> <span class="st">"K"</span>, <span class="at">to =</span> <span class="st">"Y"</span>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <div class="cell-output-display">
@@ -1066,7 +1066,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 </tr>
 <tr class="even">
 <td><code>fontsize</code></td>
-<td><code>10</code></td>
+<td><code>10.5</code></td>
 <td>font size</td>
 </tr>
 <tr class="odd">
@@ -1373,6 +1373,12 @@ Figure 1
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="plot_files/figure-html/patchwork-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="plot_files/figure-html/patchwork-2.png" class="img-fluid figure-img" width="768"></p>
 </figure>
 </div>
 </div>

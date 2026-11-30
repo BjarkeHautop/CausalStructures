@@ -54,7 +54,7 @@ The plot, a `cgraph_plot` object.
 
 - `fill`: arrowhead fill, by default the edge’s `col`; `NA` for hollow.
 
-- `arrow_size`, `circle_size`: arrowhead length and endpoint circle radius, in mm.
+- `arrow_size`, `circle_size`: arrowhead length and endpoint circle radius, in mm. Unset, they are 0.4 and 0.28 times the average node’s marker radius: its `radius` if set, otherwise the radius of a circle node fitting a one-character label at its font size and `padding`, times `size` (so long labels don’t enlarge them).
 
 - `gap`: space in mm between the edge ends and the nodes.
 

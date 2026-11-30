@@ -411,49 +411,51 @@ visitors who prefer it, before Quarto reads the stored choice.
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<a href="https://bjarkehautop.github.io/CausalStructures/">CausalStructures</a>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>dag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="reference/cgraph.html">cgraph</a></span>(<span class="st">"A --&gt; X + Y, X --&gt; M --&gt; Y"</span>, <span class="at">class =</span> <span class="st">"DAG"</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>dag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="reference/cgraph.html">cgraph</a></span>(<span class="st">"U --&gt; X + M, M --&gt; N, N --&gt; Y, X --&gt; Y"</span>, <span class="at">class =</span> <span class="st">"DAG"</span>)</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Alternatively, wrap the edges in %...%, and then not use a string:</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="reference/cgraph.html">cgraph</a></span>(A <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/edge-operators.html">%--&gt;%</a></span> X <span class="sc">+</span> Y, X <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/edge-operators.html">%--&gt;%</a></span> M <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/edge-operators.html">%--&gt;%</a></span> Y, <span class="at">class =</span> <span class="st">"DAG"</span>)</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; DAG with 4 nodes and 4 edges:</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: A, M, X, Y</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="reference/cgraph.html">cgraph</a></span>(U <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/edge-operators.html">%--&gt;%</a></span> X <span class="sc">+</span> M, M <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/edge-operators.html">%--&gt;%</a></span> N, N <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/edge-operators.html">%--&gt;%</a></span> Y, X <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/edge-operators.html">%--&gt;%</a></span> Y, <span class="at">class =</span> <span class="st">"DAG"</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; DAG with 5 nodes and 5 edges:</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: M, N, U, X, Y</span></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges:</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     A --&gt; X, A --&gt; Y, X --&gt; M, M --&gt; Y</span></span></code></pre></div>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     U --&gt; X, U --&gt; M, M --&gt; N, N --&gt; Y, X --&gt; Y</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
-<p>You can then run a number of queries and transformations on the causal graph:</p>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/adjustment_set.html">adjustment_set</a>()</code> finds a set of variables that identifies the causal effect of <code>X</code> on <code>Y</code>, here via the O-set, which minimizes the asymptotic variance of the effect estimator:</p>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/node-queries.html">parents</a></span>(dag, <span class="st">"Y"</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "A" "M"</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="reference/adjustment_set.html">adjustment_set</a></span>(dag, <span class="st">"X"</span>, <span class="st">"Y"</span>)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "A"</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>cpdag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="reference/dag_to_cpdag.html">dag_to_cpdag</a></span>(dag)</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>cpdag</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; CPDAG with 4 nodes and 4 edges:</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: A, M, X, Y</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges:</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     A --- X, M --- X, M --&gt; Y, A --&gt; Y</span></span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/adjustment_set.html">adjustment_set</a></span>(dag, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="at">type =</span> <span class="st">"optimal"</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "N"</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
-<p>and plot it, here highlighting the treatment, the outcome and the adjustment set:</p>
+<p>If <code>U</code> is unobserved, we can project it out to obtain an ADMG over the observed variables, replacing <code>U</code> with a bidirected edge <code>M &lt;-&gt; X</code> that captures its confounding effect. We can then enumerate all valid adjustment sets under the generalized adjustment criterion:</p>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="reference/cgraph_plot.html">cgraph_plot</a></span>(dag) <span class="sc">|&gt;</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="reference/plot-styling.html">style_nodes</a></span>(<span class="at">fill =</span> <span class="st">"lightskyblue"</span>, <span class="at">nodes =</span> <span class="fu">c</span>(<span class="st">"X"</span>, <span class="st">"Y"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="reference/plot-styling.html">style_nodes</a></span>(<span class="at">fill =</span> <span class="st">"gold"</span>, <span class="at">nodes =</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="reference/adjustment_set.html">adjustment_set</a></span>(dag, <span class="st">"X"</span>, <span class="st">"Y"</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>admg <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="reference/latent_project.html">latent_project</a></span>(dag, <span class="st">"U"</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="reference/all_adjustment_sets.html">all_adjustment_sets</a></span>(admg, <span class="st">"X"</span>, <span class="st">"Y"</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [[1]]</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "M"</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [[2]]</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "N"</span></span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+<p>Any graph class can be plotted, here placing the nodes by hand and drawing the DAG and the ADMG side by side:</p>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>pos <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">U =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">X =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">M =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>), <span class="at">N =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>), <span class="at">Y =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">0</span>))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="reference/cgraph_plot.html">cgraph_plot</a></span>(dag, <span class="at">layout =</span> pos, <span class="at">main =</span> <span class="st">"DAG"</span>) <span class="sc">|</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="reference/cgraph_plot.html">cgraph_plot</a></span>(admg, <span class="at">layout =</span> pos, <span class="at">main =</span> <span class="st">"ADMG after projecting out U"</span>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <!-- Linked by hand, as Quarto's GFM output drops the alt text of plots. -->
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure"><p><img src="man/figures/README-plot-1.png" class="img-fluid figure-img"></p>
-<figcaption>The DAG drawn left to right, with X and Y in blue and the adjustment set, A, in gold.</figcaption></figure>
+<figcaption>The DAG and the ADMG obtained by projecting out U, side by side.</figcaption></figure>
 </div>
 <p>See the <a href="https://bjarkehautop.github.io/CausalStructures/">documentation site</a> for the full documentation.</p>
 </section><section id="multi-threading" class="level2"><h2 class="anchored" data-anchor-id="multi-threading">Multi-threading</h2>
-<p>Some algorithms (<code><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="reference/all_backdoor_sets.html">all_backdoor_sets</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="reference/all_adjustment_sets.html">all_adjustment_sets</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="reference/all_frontdoor_sets.html">all_frontdoor_sets</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="reference/equivalence.html">enumerate_dags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="reference/equivalence.html">count_dags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="reference/enumerate_mags.html">enumerate_mags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="reference/pagcauses.html">pagcauses</a>()</code>) can use multiple threads. To do so, set the <code>JULIA_NUM_THREADS</code> environment variable (a number, or <code>"auto"</code> for one per core) <em>before</em> loading the package, for example in your <code>.Renviron</code> file or with</p>
+<p>Some algorithms (<code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="reference/all_backdoor_sets.html">all_backdoor_sets</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="reference/all_adjustment_sets.html">all_adjustment_sets</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="reference/all_frontdoor_sets.html">all_frontdoor_sets</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="reference/equivalence.html">enumerate_dags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="reference/equivalence.html">count_dags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="reference/enumerate_mags.html">enumerate_mags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="reference/pagcauses.html">pagcauses</a>()</code>) can use multiple threads. To do so, set the <code>JULIA_NUM_THREADS</code> environment variable (a number, or <code>"auto"</code> for one per core) <em>before</em> loading the package, for example in your <code>.Renviron</code> file or with</p>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Sys.setenv</span>(<span class="at">JULIA_NUM_THREADS =</span> <span class="st">"4"</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<a href="https://bjarkehautop.github.io/CausalStructures/">CausalStructures</a>)</span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Sys.setenv</span>(<span class="at">JULIA_NUM_THREADS =</span> <span class="st">"4"</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<a href="https://bjarkehautop.github.io/CausalStructures/">CausalStructures</a>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </section></section><div class="no-row-height column-margin column-container"><div class="">
@@ -1302,9 +1304,6 @@ visitors who prefer it, before Quarto reads the stored choice.
 <code class="quartodown-tip-sig">lhs <span class="sc">%--&gt;%</span> rhs</code><span class="quartodown-tip-brief">Edge specification operators</span>
 </div>
 <div data-for="t3">
-<code class="quartodown-tip-sig"><span class="fu">parents</span>(cg, node)</code><span class="quartodown-tip-brief">Node-set queries</span>
-</div>
-<div data-for="t4">
 <code class="quartodown-tip-sig"><span class="fu">adjustment_set</span>(
   cg,
   x,
@@ -1314,8 +1313,19 @@ visitors who prefer it, before Quarto reads the stored choice.
   <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>
 )</code><span class="quartodown-tip-brief">Find an adjustment set</span>
 </div>
+<div data-for="t4">
+<code class="quartodown-tip-sig"><span class="fu">latent_project</span>(cg, latents)</code><span class="quartodown-tip-brief">Project out latent variables</span>
+</div>
 <div data-for="t5">
-<code class="quartodown-tip-sig"><span class="fu">dag_to_cpdag</span>(cg)</code><span class="quartodown-tip-brief">Convert a DAG to its CPDAG</span>
+<code class="quartodown-tip-sig"><span class="fu">all_adjustment_sets</span>(
+  cg,
+  x,
+  y,
+  <span class="at">minimal</span> <span class="at">=</span> <span class="cn">TRUE</span>,
+  <span class="at">max_size</span> <span class="at">=</span> <span class="dv">3</span>,
+  <span class="at">include</span> <span class="at">=</span> <span class="fu">character</span>(),
+  <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>
+)</code><span class="quartodown-tip-brief">Enumerate all valid adjustment sets</span>
 </div>
 <div data-for="t6">
 <code class="quartodown-tip-sig"><span class="fu">cgraph_plot</span>(
@@ -1329,9 +1339,6 @@ visitors who prefer it, before Quarto reads the stored choice.
 )</code><span class="quartodown-tip-brief">Plot a causal graph</span>
 </div>
 <div data-for="t7">
-<code class="quartodown-tip-sig"><span class="fu">style_nodes</span>(p, ..., <span class="at">nodes</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Style the nodes, edges and labels of a plot</span>
-</div>
-<div data-for="t8">
 <code class="quartodown-tip-sig"><span class="fu">all_backdoor_sets</span>(
   cg,
   x,
@@ -1342,30 +1349,19 @@ visitors who prefer it, before Quarto reads the stored choice.
   <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>
 )</code><span class="quartodown-tip-brief">Enumerate backdoor adjustment sets</span>
 </div>
-<div data-for="t9">
-<code class="quartodown-tip-sig"><span class="fu">all_adjustment_sets</span>(
-  cg,
-  x,
-  y,
-  <span class="at">minimal</span> <span class="at">=</span> <span class="cn">TRUE</span>,
-  <span class="at">max_size</span> <span class="at">=</span> <span class="dv">3</span>,
-  <span class="at">include</span> <span class="at">=</span> <span class="fu">character</span>(),
-  <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>
-)</code><span class="quartodown-tip-brief">Enumerate all valid adjustment sets</span>
-</div>
-<div data-for="t10">
+<div data-for="t8">
 <code class="quartodown-tip-sig"><span class="fu">all_frontdoor_sets</span>(cg, x, y, <span class="at">include</span> <span class="at">=</span> <span class="fu">character</span>(), <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Enumerate frontdoor adjustment sets</span>
 </div>
-<div data-for="t11">
+<div data-for="t9">
 <code class="quartodown-tip-sig"><span class="fu">enumerate_dags</span>(cg)</code><span class="quartodown-tip-brief">Count and enumerate DAGs in a Markov equivalence class</span>
 </div>
-<div data-for="t12">
+<div data-for="t10">
 <code class="quartodown-tip-sig"><span class="fu">count_dags</span>(cg)</code><span class="quartodown-tip-brief">Count and enumerate DAGs in a Markov equivalence class</span>
 </div>
-<div data-for="t13">
+<div data-for="t11">
 <code class="quartodown-tip-sig"><span class="fu">enumerate_mags</span>(cg, <span class="at">selection_bias</span> <span class="at">=</span> <span class="cn">TRUE</span>)</code><span class="quartodown-tip-brief">Enumerate MAGs in a PAG equivalence class</span>
 </div>
-<div data-for="t14">
+<div data-for="t12">
 <code class="quartodown-tip-sig"><span class="fu">pagcauses</span>(cg, x, y)</code><span class="quartodown-tip-brief">Find every possible causal effect in a PAG (PAGcauses)</span>
 </div>
 </div>

@@ -515,7 +515,8 @@ window.Quarto = {
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>dag2 <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/cgraph.html">cgraph</a></span>(U <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> X <span class="sc">+</span> Y, X <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> M <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> Y)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(dag2)</span></code></pre></div>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>pos2 <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">U =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>), <span class="at">X =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">M =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">Y =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">0</span>))</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(dag2, <span class="at">layout =</span> pos2)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <div class="cell-output-display">
@@ -554,7 +555,8 @@ window.Quarto = {
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>dag3 <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/cgraph.html">cgraph</a></span>(U <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> X <span class="sc">+</span> Y, Z <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> X <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> Y)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(dag3)</span></code></pre></div>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>pos3 <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">Z =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">X =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">Y =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">0</span>), <span class="at">U =</span> <span class="fu">c</span>(<span class="fl">1.5</span>, <span class="dv">1</span>))</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(dag3, <span class="at">layout =</span> pos3)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <div class="cell-output-display">
@@ -583,25 +585,38 @@ window.Quarto = {
 <p>An instrument may also only be valid conditionally on a set of variables. Here <code>W</code> confounds <code>Z</code> and <code>Y</code>, so <code>Z</code> is an instrument only once we condition on <code>W</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>dag5 <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/cgraph.html">cgraph</a></span>(W <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> Z <span class="sc">+</span> Y, Z <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> X <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> Y, U <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> X <span class="sc">+</span> Y)</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/is_valid_iv.html">is_valid_iv</a></span>(dag5, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="st">"Z"</span>)</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] FALSE</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/is_valid_iv.html">is_valid_iv</a></span>(dag5, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="st">"Z"</span>, <span class="at">given =</span> <span class="st">"W"</span>)</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>dag4 <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/cgraph.html">cgraph</a></span>(W <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> Z <span class="sc">+</span> Y, Z <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> X <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> Y, U <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> X <span class="sc">+</span> Y)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>pos4 <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">W =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>), <span class="at">Z =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">X =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">Y =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">0</span>), <span class="at">U =</span> <span class="fu">c</span>(<span class="fl">1.5</span>, <span class="sc">-</span><span class="dv">1</span>))</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(dag4, <span class="at">layout =</span> pos4)</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="causal-identification_files/figure-html/conditional-iv-dag-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/is_valid_iv.html">is_valid_iv</a></span>(dag4, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="st">"Z"</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] FALSE</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/is_valid_iv.html">is_valid_iv</a></span>(dag4, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="st">"Z"</span>, <span class="at">given =</span> <span class="st">"W"</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
 <p><code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="../../reference/iv_set.html">iv_set</a>()</code> searches for an instrument together with a conditioning set that makes it valid, and <code>restrict</code> limits both to the observed variables:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="../../reference/iv_set.html">iv_set</a></span>(dag5, <span class="st">"X"</span>, <span class="st">"Y"</span>)</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $z</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Z"</span></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $given</span></span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "W"</span></span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="fu">is.null</span>(<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="../../reference/iv_set.html">iv_set</a></span>(dag5, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="at">restrict =</span> <span class="fu">c</span>(<span class="st">"Z"</span>, <span class="st">"X"</span>, <span class="st">"Y"</span>)))</span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="../../reference/iv_set.html">iv_set</a></span>(dag4, <span class="st">"X"</span>, <span class="st">"Y"</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $z</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Z"</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $given</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "W"</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="fu">is.null</span>(<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="../../reference/iv_set.html">iv_set</a></span>(dag4, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="at">restrict =</span> <span class="fu">c</span>(<span class="st">"Z"</span>, <span class="st">"X"</span>, <span class="st">"Y"</span>)))</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
@@ -609,20 +624,22 @@ window.Quarto = {
 <p>In an ADMG (acyclic directed mixed graph), bidirected edges <code>&lt;-&gt;</code> represent hidden common causes directly, without explicitly keeping the unobserved nodes in the graph. An ADMG arises naturally by projecting unobserved variables out of a DAG with <code><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="../../reference/latent_project.html">latent_project</a>()</code>. Let’s project <code>U</code> out of <code>dag3</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>admg <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="../../reference/latent_project.html">latent_project</a></span>(dag3, <span class="st">"U"</span>)</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>admg</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ADMG with 3 nodes and 3 edges:</span></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: X, Y, Z</span></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges:</span></span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     X --&gt; Y, X &lt;-&gt; Y, Z --&gt; X</span></span></code></pre></div>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>admg <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="../../reference/latent_project.html">latent_project</a></span>(dag3, <span class="st">"U"</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(admg, <span class="at">layout =</span> pos3)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="causal-identification_files/figure-html/latent-project-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
 </div>
 </div>
 <p>Removing <code>U</code> introduces <code>X &lt;-&gt; Y</code>, which captures its confounding effect. The functions discussed above also work on ADMGs, e.g.:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/is_valid_iv.html">is_valid_iv</a></span>(admg, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="st">"Z"</span>)</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/is_valid_iv.html">is_valid_iv</a></span>(admg, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="st">"Z"</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
@@ -631,35 +648,96 @@ window.Quarto = {
 <p>On a graph with an observed confounder, it recovers the familiar g-formula:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>dag4 <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/cgraph.html">cgraph</a></span>(Z <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> X <span class="sc">+</span> Y, X <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> Y)</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/id.html">id</a></span>(dag4, <span class="st">"X"</span>, <span class="st">"Y"</span>)</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Σ_{Z} P(Y | X, Z) P(Z)"</span></span></code></pre></div>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>dag5 <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/cgraph.html">cgraph</a></span>(Z <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> X <span class="sc">+</span> Y, X <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> Y)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/id.html">id</a></span>(dag5, <span class="st">"X"</span>, <span class="st">"Y"</span>)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Σ_{Z} P(Y | X, Z) P(Z)"</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
-<p>Unlike the criteria above, <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/id.html">id</a>()</code> also works when no adjustment set exists at all. Recall the front-door graph from before, where <code>U</code> is an unobserved confounder of <code>X</code> and <code>Y</code>, and <code>M</code> mediates the effect of <code>X</code> on <code>Y</code>. Projecting <code>U</code> out gives an ADMG with no valid adjustment set, yet <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/id.html">id</a>()</code> still identifies the effect through the mediator:</p>
+<p>Unlike the criteria above, <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/id.html">id</a>()</code> also works when no adjustment set exists at all. Recall the front-door graph from before, where <code>U</code> is an unobserved confounder of <code>X</code> and <code>Y</code>, and <code>M</code> mediates the effect of <code>X</code> on <code>Y</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>admg2 <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="../../reference/latent_project.html">latent_project</a></span>(dag2, <span class="st">"U"</span>)</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/id.html">id</a></span>(admg2, <span class="st">"X"</span>, <span class="st">"Y"</span>)</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Σ_{M} P(M | X) (Σ_{X'} P(X') P(Y | M, X'))"</span></span></code></pre></div>
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(dag2, <span class="at">layout =</span> pos2)</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="causal-identification_files/figure-html/id-frontdoor-dag-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Projecting <code>U</code> out gives an ADMG with no valid adjustment set, yet <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/id.html">id</a>()</code> still identifies the effect through the mediator:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>admg2 <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="../../reference/latent_project.html">latent_project</a></span>(dag2, <span class="st">"U"</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/id.html">id</a></span>(admg2, <span class="st">"X"</span>, <span class="st">"Y"</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Σ_{M} P(M | X) (Σ_{X'} P(X') P(Y | M, X'))"</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
 <p>which is the standard front-door adjustment formula. The primed <code>X'</code> is a summation index distinct from the intervened value of <code>X</code>, following the usual convention.</p>
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/id.html">id</a>()</code> can also detect non-identifiability. In the instrument graph from before, with <code>U</code> projected out, the causal effect cannot be identified:</p>
+<p>Another case without an adjustment set is a time-varying treatment. Here <code>A0</code> and <code>A1</code> are treatments at two time points, and <code>L1</code> is affected by <code>A0</code> and affects <code>A1</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.null</span>(<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/id.html">id</a></span>(admg, <span class="st">"X"</span>, <span class="st">"Y"</span>))</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>dag6 <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/cgraph.html">cgraph</a></span>(</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  L0 <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> A0 <span class="sc">+</span> L1 <span class="sc">+</span> Y,</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  A0 <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> L1 <span class="sc">+</span> A1 <span class="sc">+</span> Y,</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  L1 <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> A1 <span class="sc">+</span> Y,</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  A1 <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> Y</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(dag6)</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="causal-identification_files/figure-html/time-varying-dag-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><code>L1</code> confounds the effect of <code>A1</code>, but is also a mediator of <code>A0</code>, so no adjustment set exists for the joint effect of <code>A0</code> and <code>A1</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.null</span>(<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/adjustment_set.html">adjustment_set</a></span>(dag6, <span class="fu">c</span>(<span class="st">"A0"</span>, <span class="st">"A1"</span>), <span class="st">"Y"</span>))</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+</div>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/id.html">id</a>()</code> returns the g-formula for time-varying treatments:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/id.html">id</a></span>(dag6, <span class="fu">c</span>(<span class="st">"A0"</span>, <span class="st">"A1"</span>), <span class="st">"Y"</span>)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Σ_{L0, L1} P(L0) P(L1 | A0, L0) P(Y | A0, A1, L0, L1)"</span></span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+</div>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/id.html">id</a>()</code> can also detect non-identifiability. Recall the instrument graph from before, with <code>U</code> projected out:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(admg, <span class="at">layout =</span> pos3)</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="causal-identification_files/figure-html/id-not-identifiable-admg-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Here the causal effect cannot be identified:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.null</span>(<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/id.html">id</a></span>(admg, <span class="st">"X"</span>, <span class="st">"Y"</span>))</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
 <p><code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/id.html">idc</a>()</code> extends <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/id.html">id</a>()</code> to conditional effects <span class="math inline">\(P(y \mid do(x), z)\)</span>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/id.html">idc</a></span>(admg2, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="at">given =</span> <span class="st">"M"</span>)</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Σ_{X'} P(X') P(Y | M, X')"</span></span></code></pre></div>
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/id.html">idc</a></span>(admg2, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="at">given =</span> <span class="st">"M"</span>)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Σ_{X'} P(X') P(Y | M, X')"</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>

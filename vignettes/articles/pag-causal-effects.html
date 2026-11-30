@@ -563,22 +563,26 @@ window.Quarto = {
 <p><code>A</code> has one circle-marked neighbor, <code>B</code>, so there are two local structures: the empty set, corresponding to <code>A --&gt; B</code>, and <code>{B}</code>, corresponding to <code>A &lt;-&gt; B</code>. Pairing a local structure with <code><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="../../reference/maximal_local_mag.html">maximal_local_mag</a>()</code> resolves the edges around <code>A</code> implied by this local background knowledge:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="../../reference/maximal_local_mag.html">maximal_local_mag</a></span>(pag, <span class="st">"A"</span>, <span class="fu">character</span>())</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; UNKNOWN with 4 nodes and 4 edges:</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: A, B, C, D</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges:</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     A --&gt; B, A --&gt; D, C o-&gt; B, B --&gt; D</span></span></code></pre></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="../../reference/maximal_local_mag.html">maximal_local_mag</a></span>(pag, <span class="st">"A"</span>, <span class="fu">character</span>()))</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="pag-causal-effects_files/figure-html/maximal-local-mag-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
 </div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="../../reference/maximal_local_mag.html">maximal_local_mag</a></span>(pag, <span class="st">"A"</span>, <span class="st">"B"</span>)</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; UNKNOWN with 4 nodes and 4 edges:</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: A, B, C, D</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges:</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     A &lt;-&gt; B, A --&gt; D, C o-&gt; B, B --&gt; D</span></span></code></pre></div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="../../reference/maximal_local_mag.html">maximal_local_mag</a></span>(pag, <span class="st">"A"</span>, <span class="st">"B"</span>))</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="pag-causal-effects_files/figure-html/maximal-local-mag-b-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
 </div>
 </div>
 <p>These correspond to the two cases considered by <code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/pagcauses.html">pagcauses</a>(pag, "A", "D")</code>: the first gives <code>{}</code> as a valid adjustment set for <code>A</code> and <code>D</code>, while the second gives <code>{B}</code>. The result is returned as an <code>UNKNOWN</code> graph rather than a MAG, since local background knowledge about one node need not resolve every circle in the graph.</p>

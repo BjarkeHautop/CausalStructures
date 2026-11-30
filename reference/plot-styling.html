@@ -475,7 +475,7 @@ Character vector of edge notations to style, read from a node in <code>from</cod
 <p><code>fill</code>: arrowhead fill, by default the edge’s <code>col</code>; <code>NA</code> for hollow.</p>
 </li>
 <li>
-<p><code>arrow_size</code>, <code>circle_size</code>: arrowhead length and endpoint circle radius, in mm.</p>
+<p><code>arrow_size</code>, <code>circle_size</code>: arrowhead length and endpoint circle radius, in mm. Unset, they are 0.4 and 0.28 times the average node’s marker radius: its <code>radius</code> if set, otherwise the radius of a circle node fitting a one-character label at its font size and <code>padding</code>, times <code>size</code> (so long labels don’t enlarge them).</p>
 </li>
 <li>
 <p><code>gap</code>: space in mm between the edge ends and the nodes.</p>

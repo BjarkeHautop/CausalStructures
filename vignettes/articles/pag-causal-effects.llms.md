@@ -112,20 +112,16 @@ possible_local_structures(pag, "A")
 `A` has one circle-marked neighbor, `B`, so there are two local structures: the empty set, corresponding to `A --> B`, and `{B}`, corresponding to `A <-> B`. Pairing a local structure with `maximal_local_mag()` resolves the edges around `A` implied by this local background knowledge:
 
 ``` r
-maximal_local_mag(pag, "A", character())
-#> UNKNOWN with 4 nodes and 4 edges:
-#>   nodes: A, B, C, D
-#>   edges:
-#>     A --> B, A --> D, C o-> B, B --> D
+plot(maximal_local_mag(pag, "A", character()))
 ```
 
+![](pag-causal-effects_files/figure-html/maximal-local-mag-1.png)
+
 ``` r
-maximal_local_mag(pag, "A", "B")
-#> UNKNOWN with 4 nodes and 4 edges:
-#>   nodes: A, B, C, D
-#>   edges:
-#>     A <-> B, A --> D, C o-> B, B --> D
+plot(maximal_local_mag(pag, "A", "B"))
 ```
+
+![](pag-causal-effects_files/figure-html/maximal-local-mag-b-1.png)
 
 These correspond to the two cases considered by `pagcauses(pag, "A", "D")`: the first gives `{}` as a valid adjustment set for `A` and `D`, while the second gives `{B}`. The result is returned as an `UNKNOWN` graph rather than a MAG, since local background knowledge about one node need not resolve every circle in the graph.
 

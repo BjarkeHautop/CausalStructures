@@ -363,6 +363,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 <li><a href="#constructing-a-graph" id="toc-constructing-a-graph" class="nav-link active" data-scroll-target="#constructing-a-graph">Constructing a graph</a></li>
   <li><a href="#testing-conditional-independence" id="toc-testing-conditional-independence" class="nav-link" data-scroll-target="#testing-conditional-independence">Testing conditional independence</a></li>
   <li><a href="#finding-adjustment-sets" id="toc-finding-adjustment-sets" class="nav-link" data-scroll-target="#finding-adjustment-sets">Finding adjustment sets</a></li>
+  <li><a href="#collider-bias" id="toc-collider-bias" class="nav-link" data-scroll-target="#collider-bias">Collider bias</a></li>
   <li><a href="#next-steps" id="toc-next-steps" class="nav-link" data-scroll-target="#next-steps">Next steps</a></li>
   </ul></nav>
 </div>
@@ -431,7 +432,8 @@ visitors who prefer it, before Quarto reads the stored choice.
 <p>Since <a href="https://en.wikipedia.org/wiki/A_picture_is_worth_a_thousand_words">a picture is worth a thousand words</a><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, let’s plot our DAG:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(dag)</span></code></pre></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pos <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">A =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>), <span class="at">X =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">M =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">Y =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">0</span>))</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(dag, <span class="at">layout =</span> pos)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <div class="cell-output-display">
@@ -441,7 +443,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 </div>
 </div>
 </div>
-<p>For more plotting details and customization options, see <a href="../vignettes/articles/plot.html">Plotting Causal Graphs</a>.</p>
+<p>Here we placed the nodes by hand. You can also pass a layout algorithm, such as <code>layout = "stress"</code>; without <code>layout</code>, a DAG is drawn with a layered (Sugiyama) layout. See <a href="../vignettes/articles/plot.html#plot-layouts">Plotting Causal Graphs</a> for all options.</p>
 </section><section id="testing-conditional-independence" class="level2"><h2 class="anchored" data-anchor-id="testing-conditional-independence">Testing conditional independence</h2>
 <p>A central question in causal inference is whether two variables are conditionally independent. For DAGs, this is determined using <em>d-separation</em>.</p>
 <p>Are <code>X</code> and <code>Y</code> independent?</p>
@@ -499,6 +501,49 @@ visitors who prefer it, before Quarto reads the stored choice.
 </div>
 </div>
 <p>In this case, <code>{A}</code> is the only minimal set that blocks the confounding.</p>
+</section><section id="collider-bias" class="level2"><h2 class="anchored" data-anchor-id="collider-bias">Collider bias</h2>
+<p>Conditioning on a variable can also open a path. In the M-bias graph below, <code>M</code> is a collider on the path <code>X &lt;-- U1 --&gt; M &lt;-- U2 --&gt; Y</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>mbias <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../reference/cgraph.html">cgraph</a></span>(U1 <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../reference/edge-operators.html">%--&gt;%</a></span> X <span class="sc">+</span> M, U2 <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../reference/edge-operators.html">%--&gt;%</a></span> M <span class="sc">+</span> Y, X <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../reference/edge-operators.html">%--&gt;%</a></span> Y)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(mbias)</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="CausalStructures_files/figure-html/mbias-dag-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><code>U1</code> and <code>U2</code> are independent, but become dependent once we condition on <code>M</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../reference/d_separated.html">d_separated</a></span>(mbias, <span class="st">"U1"</span>, <span class="st">"U2"</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../reference/d_separated.html">d_separated</a></span>(mbias, <span class="st">"U1"</span>, <span class="st">"U2"</span>, <span class="at">given =</span> <span class="st">"M"</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] FALSE</span></span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+</div>
+<p>This means <code>{M}</code> is not a valid adjustment set, but the empty set is:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="../reference/is_valid_adjustment.html">is_valid_adjustment</a></span>(mbias, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="st">"M"</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] FALSE</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="../reference/is_valid_adjustment.html">is_valid_adjustment</a></span>(mbias, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="fu">character</span>())</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+</div>
+<p>If we also condition on <code>U1</code>, the path is blocked, so <code>{M, U1}</code> is also valid:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="../reference/is_valid_adjustment.html">is_valid_adjustment</a></span>(mbias, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="fu">c</span>(<span class="st">"M"</span>, <span class="st">"U1"</span>))</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+</div>
 </section><section id="next-steps" class="level2"><h2 class="anchored" data-anchor-id="next-steps">Next steps</h2>
 <p>This quick guide barely scratched the surface of what you can do with this package:</p>
 <ul>

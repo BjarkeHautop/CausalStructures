@@ -31,8 +31,13 @@ Other plotting: [`cgraph_layout()`](cgraph_layout.llms.md), [`cgraph_plot()`](cg
 ``` r
 p <- cgraph_plot(cgraph("A --> X + Y, X --> Y"))
 g <- cgraph_grob(p)
+```
+
+![](cgraph_grob_files/figure-html/unnamed-chunk-2-1.png)
+
+``` r
 grid::grid.newpage()
 grid::grid.draw(g)
 ```
 
-![](cgraph_grob_files/figure-html/unnamed-chunk-2-1.png)
+![](cgraph_grob_files/figure-html/unnamed-chunk-2-2.png)

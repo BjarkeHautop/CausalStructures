@@ -44,7 +44,7 @@ plot_options()
 #> [1] 1
 #> 
 #> $node_style$padding
-#> [1] 2
+#> [1] 2.65
 #> 
 #> $node_style$size
 #> [1] 1
@@ -59,12 +59,6 @@ plot_options()
 #> 
 #> $edge_style$lwd
 #> [1] 1
-#> 
-#> $edge_style$arrow_size
-#> [1] 3
-#> 
-#> $edge_style$circle_size
-#> [1] 1.5
 #> 
 #> $edge_style$gap
 #> [1] 0
@@ -84,7 +78,7 @@ plot_options()
 #> [1] "black"
 #> 
 #> $label_style$fontsize
-#> [1] 10
+#> [1] 10.5
 #> 
 #> 
 #> $title_style
@@ -113,7 +107,7 @@ plot_options("node_style")
 #> [1] 1
 #> 
 #> $padding
-#> [1] 2
+#> [1] 2.65
 #> 
 #> $size
 #> [1] 1

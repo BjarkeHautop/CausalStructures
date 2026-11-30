@@ -404,7 +404,8 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">On this page</h2>
    
   <ul>
-<li><a href="#queries-stay-fast-as-graphs-grow" id="toc-queries-stay-fast-as-graphs-grow" class="nav-link active" data-scroll-target="#queries-stay-fast-as-graphs-grow">Queries stay fast as graphs grow</a></li>
+<li><a href="#how-graphs-are-stored" id="toc-how-graphs-are-stored" class="nav-link active" data-scroll-target="#how-graphs-are-stored">How graphs are stored</a></li>
+  <li><a href="#queries-stay-fast-as-graphs-grow" id="toc-queries-stay-fast-as-graphs-grow" class="nav-link" data-scroll-target="#queries-stay-fast-as-graphs-grow">Queries stay fast as graphs grow</a></li>
   <li><a href="#searching-for-adjustment-sets" id="toc-searching-for-adjustment-sets" class="nav-link" data-scroll-target="#searching-for-adjustment-sets">Searching for adjustment sets</a></li>
   <li>
 <a href="#expensive-algorithms" id="toc-expensive-algorithms" class="nav-link" data-scroll-target="#expensive-algorithms">Expensive algorithms</a>
@@ -436,7 +437,10 @@ window.Quarto = {
 </header><p class="source-note">
 <small class="dont-index">Source: <a href="https://github.com/BjarkeHautop/CausalStructures/blob/HEAD/vignettes/articles/benchmarks.qmd"><code>vignettes/articles/benchmarks.qmd</code></a></small>
 </p>
+<section id="how-graphs-are-stored" class="level2"><h2 class="anchored" data-anchor-id="how-graphs-are-stored">How graphs are stored</h2>
 <p>Every graph in CausalStructures precomputes and stores each node’s parents, children, spouses, and neighbors directly, so <code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="../../reference/node-queries.html">parents</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/node-queries.html">children</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="../../reference/node-queries.html">spouses</a>()</code>, and <code><a class="quartodown-tip-ref" data-quartodown-tip="t16" href="../../reference/neighbors.html">neighbors</a>()</code> are effectively <span class="math inline">\(O(1)\)</span> lookups rather than scans over the whole edge set. Many higher-level algorithms, including <code><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/d_separated.html">d_separated</a>()</code>/<code><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/m_separated.html">m_separated</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="../../reference/minimal_separator.html">minimal_separator</a>()</code>, and adjustment-set search, are built on these primitive operations, so their performance depends directly on the efficiency of these basic queries.</p>
+<p>This is the same idea <a href="https://juliagraphs.org/Graphs.jl/stable/">Graphs.jl</a> uses for directed graphs. A <code>SimpleDiGraph</code> stores both the children and the parents of each node, so both can be looked up directly. CausalStructures extends it to every graph class by giving each node one <em>bucket</em> per kind of neighbor the class allows. A DAG has two buckets (parents and children), an ADMG three (parents, spouses, children), and a PAG nine, one for each pair of edge marks such as <code>o-&gt;</code> or <code>&lt;-o</code>. A query for “the spouses of <code>X</code>” then reads one bucket instead of filtering all of <code>X</code>’s edges by type.</p>
+<p>The buckets are stored in a packed compressed sparse row (CSR) format, i.e. a single vector holding the neighbors of every node, with offsets marking where each node’s buckets start. This uses less memory than storing a separate vector per node, and queries are equally fast. The downside is that a graph cannot be modified in place, so <code><a class="quartodown-tip-ref" data-quartodown-tip="t17" href="../../reference/edge-mutation.html">add_edges</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t18" href="../../reference/edge-mutation.html">remove_edges</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t19" href="../../reference/node-mutation.html">add_nodes</a>()</code>, and <code><a class="quartodown-tip-ref" data-quartodown-tip="t20" href="../../reference/node-mutation.html">remove_nodes</a>()</code> construct a new graph<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. When making several changes, pass them in one call, e.g. <code><a class="quartodown-tip-ref" data-quartodown-tip="t17" href="../../reference/edge-mutation.html">add_edges</a>(g, A %--&gt;% B, B %--&gt;% C)</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<a href="https://bjarkehautop.github.io/CausalStructures/">CausalStructures</a>)</span>
@@ -450,7 +454,7 @@ window.Quarto = {
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
-<section id="queries-stay-fast-as-graphs-grow" class="level2"><h2 class="anchored" data-anchor-id="queries-stay-fast-as-graphs-grow">Queries stay fast as graphs grow</h2>
+</section><section id="queries-stay-fast-as-graphs-grow" class="level2"><h2 class="anchored" data-anchor-id="queries-stay-fast-as-graphs-grow">Queries stay fast as graphs grow</h2>
 <p>Single-hop queries such as <code><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/node-queries.html">children</a>()</code> are just slice lookups, so their runtime is essentially unchanged whether the graph has 100 nodes or 10,000:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
@@ -463,9 +467,9 @@ window.Quarto = {
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"n = 10,000"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/node-queries.html">children</a></span>(graphs[[<span class="dv">3</span>]], <span class="st">"V5000"</span>)</span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   expression median</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1    n = 100 1.26µs</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2  n = 1,000 1.31µs</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 n = 10,000 1.33µs</span></span></code></pre></div>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1    n = 100 1.28µs</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2  n = 1,000 1.23µs</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 n = 10,000 1.36µs</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
@@ -484,17 +488,17 @@ window.Quarto = {
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"minimal_separator"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="../../reference/minimal_separator.html">minimal_separator</a></span>(dag, x, y),</span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"markov_blanket"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/markov_blanket.html">markov_blanket</a></span>(dag, x)</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          expression median</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 d_separated (DAG) 62.3µs</span></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 m_separated (MAG) 10.5µs</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3  topological_sort 34.9µs</span></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 minimal_separator 71.7µs</span></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5    markov_blanket 12.1µs</span></span></code></pre></div>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          expression  median</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 d_separated (DAG) 195.2µs</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 m_separated (MAG)  11.8µs</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3  topological_sort  38.7µs</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 minimal_separator 159.9µs</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5    markov_blanket  12.4µs</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
 </section><section id="searching-for-adjustment-sets" class="level2"><h2 class="anchored" data-anchor-id="searching-for-adjustment-sets">Searching for adjustment sets</h2>
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t17" href="../../reference/all_backdoor_sets.html">all_backdoor_sets</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/all_adjustment_sets.html">all_adjustment_sets</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t18" href="../../reference/all_iv_sets.html">all_iv_sets</a>()</code>, and <code><a class="quartodown-tip-ref" data-quartodown-tip="t19" href="../../reference/all_frontdoor_sets.html">all_frontdoor_sets</a>()</code> search subsets of the candidate universe up to <code>max_size</code>, checking each one against the relevant validity criterion. Consequently, the runtime grows exponentially with <code>max_size</code>:</p>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t21" href="../../reference/all_backdoor_sets.html">all_backdoor_sets</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/all_adjustment_sets.html">all_adjustment_sets</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t22" href="../../reference/all_iv_sets.html">all_iv_sets</a>()</code>, and <code><a class="quartodown-tip-ref" data-quartodown-tip="t23" href="../../reference/all_frontdoor_sets.html">all_frontdoor_sets</a>()</code> search subsets of the candidate universe up to <code>max_size</code>, checking each one against the relevant validity criterion. Consequently, the runtime grows exponentially with <code>max_size</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>admg <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/generate_graph.html">generate_graph</a></span>(<span class="dv">35</span>, <span class="at">p =</span> <span class="fl">0.15</span>, <span class="at">class =</span> <span class="st">"ADMG"</span>, <span class="at">latents =</span> <span class="dv">8</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
@@ -534,17 +538,17 @@ window.Quarto = {
 <span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>  ),</span>
 <span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">sets =</span> n_sets</span>
 <span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     expression   median sets</span></span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 max_size = 2   1.12ms   33</span></span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 max_size = 3  14.82ms  272</span></span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 max_size = 4 122.97ms 1537</span></span></code></pre></div>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     expression  median sets</span></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 max_size = 2   1.7ms   33</span></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 max_size = 3  20.7ms  272</span></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 max_size = 4   175ms 1537</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
 </section><section id="expensive-algorithms" class="level2"><h2 class="anchored" data-anchor-id="expensive-algorithms">Expensive algorithms</h2>
 <p>Here we will show the performance of some of the most expensive algorithms.</p>
 <section id="exact-uniform-dag-sampling" class="level3"><h3 class="anchored" data-anchor-id="exact-uniform-dag-sampling">Exact uniform DAG sampling</h3>
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/generate_graph.html">generate_graph</a>()</code> uses an Erdős–Rényi model: it samples each edge independently, which is cheap regardless of <code>n</code> but is not uniform over the space of DAGs. <code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="../../reference/uniform_dag.html">uniform_dag</a>()</code> instead draws exactly uniformly from all labeled DAGs on <code>n</code> nodes using the recursive enumeration algorithm of <span class="citation" data-cites="kuipers2015uniform">Kuipers and Moffa (<a href="#ref-kuipers2015uniform" role="doc-biblioref">2015</a>)</span>:<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/generate_graph.html">generate_graph</a>()</code> uses an Erdős–Rényi model: it samples each edge independently, which is cheap regardless of <code>n</code> but is not uniform over the space of DAGs. <code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="../../reference/uniform_dag.html">uniform_dag</a>()</code> instead draws exactly uniformly from all labeled DAGs on <code>n</code> nodes using the recursive enumeration algorithm of <span class="citation" data-cites="kuipers2015uniform">Kuipers and Moffa (<a href="#ref-kuipers2015uniform" role="doc-biblioref">2015</a>)</span>:<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">timings</span>(</span>
@@ -554,9 +558,9 @@ window.Quarto = {
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">iterations =</span> <span class="dv">20</span></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   expression   median</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     n = 10  72.06µs</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     n = 20 497.62µs</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3     n = 40   4.27ms</span></span></code></pre></div>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     n = 10  91.83µs</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     n = 20 649.87µs</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3     n = 40   5.79ms</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
@@ -586,12 +590,12 @@ window.Quarto = {
 <span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">iterations =</span> <span class="dv">5</span></span>
 <span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;              expression  median</span></span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     count_dags, k = 5   400µs</span></span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     count_dags, k = 7  29.4ms</span></span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3     count_dags, k = 8 224.8ms</span></span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 enumerate_dags, k = 5 473.7µs</span></span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 enumerate_dags, k = 7  33.2ms</span></span>
-<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 enumerate_dags, k = 8 466.6ms</span></span></code></pre></div>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     count_dags, k = 5   510µs</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     count_dags, k = 7  33.6ms</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3     count_dags, k = 8 262.9ms</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 enumerate_dags, k = 5 594.4µs</span></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 enumerate_dags, k = 7  34.1ms</span></span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 enumerate_dags, k = 8   581ms</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
@@ -618,8 +622,8 @@ window.Quarto = {
 <span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">iterations =</span> <span class="dv">5</span></span>
 <span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   expression   median</span></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1      k = 3   3.73ms</span></span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2      k = 4 355.82ms</span></span></code></pre></div>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1      k = 3   2.21ms</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2      k = 4 201.67ms</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
@@ -634,7 +638,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/equivalence.html">count_dags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/equivalence.html">enumerate_dags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/enumerate_mags.html">enumerate_mags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t20" href="../../reference/pagcauses.html">pagcauses</a>()</code>, and the whole <code>all_*_sets()</code> family<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> parallelize their search across the library’s threads automatically once the problem is large enough to benefit. The library runs with one thread unless the <code>JULIA_NUM_THREADS</code> environment variable (a number, or <code>"auto"</code> for one per core) is set before the package is loaded, e.g. in your <code>.Renviron</code>.</p>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/equivalence.html">count_dags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/equivalence.html">enumerate_dags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/enumerate_mags.html">enumerate_mags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t24" href="../../reference/pagcauses.html">pagcauses</a>()</code>, and the whole <code>all_*_sets()</code> family<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> parallelize their search across the library’s threads automatically once the problem is large enough to benefit. The library runs with one thread unless the <code>JULIA_NUM_THREADS</code> environment variable (a number, or <code>"auto"</code> for one per core) is set before the package is loaded, e.g. in your <code>.Renviron</code>.</p>
 </div>
 </div>
 </section></section><section id="references" class="level2"><h2 class="anchored" data-anchor-id="references">References</h2>
@@ -648,8 +652,9 @@ Kuipers, Jack, and Giusi Moffa. 2015. <span>“Uniform Random Generation of Larg
 </section><div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
 
 <ol>
-<li id="fn1"><p>Each call in this benchmark computes the counting table from scratch. In practice, when drawing several DAGs on <code>n</code> or fewer nodes, compute the table once with <code><a class="quartodown-tip-ref" data-quartodown-tip="t21" href="../../reference/uniform_dag.html">uniform_dag_counts</a>(n)</code> and pass it to every call as <code>counts</code>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>Except for <code><a class="quartodown-tip-ref" data-quartodown-tip="t18" href="../../reference/all_iv_sets.html">all_iv_sets</a>()</code>, since the candidate check for IV is a trivial lookup, and thus not worth it.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Adjacency lists would allow cheap in-place edits at the cost of more memory. Supporting several storage backends, so you can pick the one suited to your workload, may be added in the future.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Each call in this benchmark computes the counting table from scratch. In practice, when drawing several DAGs on <code>n</code> or fewer nodes, compute the table once with <code><a class="quartodown-tip-ref" data-quartodown-tip="t25" href="../../reference/uniform_dag.html">uniform_dag_counts</a>(n)</code> and pass it to every call as <code>counts</code>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Except for <code><a class="quartodown-tip-ref" data-quartodown-tip="t22" href="../../reference/all_iv_sets.html">all_iv_sets</a>()</code>, since the candidate check for IV is a trivial lookup, and thus not worth it.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol></section></div></main><!-- /main --><style>
 .quartodown-theme-switching * {
   transition: none !important;
@@ -1538,6 +1543,18 @@ Kuipers, Jack, and Giusi Moffa. 2015. <span>“Uniform Random Generation of Larg
 <code class="quartodown-tip-sig"><span class="fu">neighbors</span>(cg, node, <span class="at">mode</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"all"</span>, <span class="st">"in"</span>, <span class="st">"out"</span>, <span class="st">"undirected"</span>, <span class="st">"bidirected"</span>))</code><span class="quartodown-tip-brief">Neighbors of a node</span>
 </div>
 <div data-for="t17">
+<code class="quartodown-tip-sig"><span class="fu">add_edges</span>(cg, ..., <span class="at">spec</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Add or remove edges</span>
+</div>
+<div data-for="t18">
+<code class="quartodown-tip-sig"><span class="fu">remove_edges</span>(cg, ..., <span class="at">spec</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Add or remove edges</span>
+</div>
+<div data-for="t19">
+<code class="quartodown-tip-sig"><span class="fu">add_nodes</span>(cg, nodes)</code><span class="quartodown-tip-brief">Add or remove isolated nodes</span>
+</div>
+<div data-for="t20">
+<code class="quartodown-tip-sig"><span class="fu">remove_nodes</span>(cg, nodes)</code><span class="quartodown-tip-brief">Add or remove isolated nodes</span>
+</div>
+<div data-for="t21">
 <code class="quartodown-tip-sig"><span class="fu">all_backdoor_sets</span>(
   cg,
   x,
@@ -1548,7 +1565,7 @@ Kuipers, Jack, and Giusi Moffa. 2015. <span>“Uniform Random Generation of Larg
   <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>
 )</code><span class="quartodown-tip-brief">Enumerate backdoor adjustment sets</span>
 </div>
-<div data-for="t18">
+<div data-for="t22">
 <code class="quartodown-tip-sig"><span class="fu">all_iv_sets</span>(
   cg,
   x,
@@ -1560,13 +1577,13 @@ Kuipers, Jack, and Giusi Moffa. 2015. <span>“Uniform Random Generation of Larg
   <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>
 )</code><span class="quartodown-tip-brief">Enumerate all valid instrumental variable sets</span>
 </div>
-<div data-for="t19">
+<div data-for="t23">
 <code class="quartodown-tip-sig"><span class="fu">all_frontdoor_sets</span>(cg, x, y, <span class="at">include</span> <span class="at">=</span> <span class="fu">character</span>(), <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Enumerate frontdoor adjustment sets</span>
 </div>
-<div data-for="t20">
+<div data-for="t24">
 <code class="quartodown-tip-sig"><span class="fu">pagcauses</span>(cg, x, y)</code><span class="quartodown-tip-brief">Find every possible causal effect in a PAG (PAGcauses)</span>
 </div>
-<div data-for="t21">
+<div data-for="t25">
 <code class="quartodown-tip-sig"><span class="fu">uniform_dag_counts</span>(n)</code><span class="quartodown-tip-brief">Generate a uniformly random DAG</span>
 </div>
 </div>

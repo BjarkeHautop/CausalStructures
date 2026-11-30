@@ -19,7 +19,8 @@ Given a DAG, `dag_to_cpdag()` computes its CPDAG:
 ``` r
 dag <- cgraph(C %-->% X, A %-->% X + Y, Y %-->% Z)
 cpdag <- dag_to_cpdag(dag)
-plot(cpdag)
+pos <- list(C = c(0, 0), A = c(2, 0), X = c(1, -1), Y = c(3, -1), Z = c(4, -2))
+plot(cpdag, layout = pos)
 ```
 
 ![](equivalence-classes_files/figure-html/plot-cpdag-1.png)
@@ -81,15 +82,20 @@ An MPDAG (maximally oriented partially directed acyclic graph) can, for instance
 
 ``` r
 pdag <- cgraph(C %---% X, A %-->% X, A %---% Y, Y %-->% Z, class = "PDAG")
-mpdag <- meek_closure(pdag)
-mpdag
-#> MPDAG with 5 nodes and 4 edges:
-#>   nodes: A, C, X, Y, Z
-#>   edges:
-#>     A --- Y, X --> C, A --> X, Y --> Z
+plot(pdag, layout = pos)
 ```
 
-Here, `X --- C` was oriented to `X --> C` using Meek’s rules.
+![](equivalence-classes_files/figure-html/pdag-1.png)
+
+``` r
+mpdag <- meek_closure(pdag)
+cgraph_plot(mpdag, layout = pos) |>
+  style_edges(col = "#DC143C", lwd = 3, from = "X", to = "C")
+```
+
+![](equivalence-classes_files/figure-html/meek-closure-1.png)
+
+Here, `X --- C` was oriented to `X --> C` (in red) using Meek’s rules.
 
 All the functions shown above work on any PDAG, CPDAG or MPDAG:
 
@@ -131,23 +137,19 @@ Consider a MAG where `A` and `B` share a hidden common cause, `C` directly cause
 
 ``` r
 mag <- cgraph(A %<->% B, C %-->% B %-->% D, class = "MAG")
-mag
-#> MAG with 4 nodes and 3 edges:
-#>   nodes: A, B, C, D
-#>   edges:
-#>     A <-> B, C --> B, B --> D
+plot(mag)
 ```
+
+![](equivalence-classes_files/figure-html/mag-1.png)
 
 `mag_to_pag()` computes the PAG representing the Markov equivalence class of this MAG, so all MAGs that encode the same conditional independences:
 
 ``` r
 pag <- mag_to_pag(mag)
-pag
-#> PAG with 4 nodes and 3 edges:
-#>   nodes: A, B, C, D
-#>   edges:
-#>     A o-> B, C o-> B, B --> D
+plot(pag)
 ```
+
+![](equivalence-classes_files/figure-html/mag-to-pag-1.png)
 
 The arrowheads at `B` on the `A`-`B` and `C`-`B` edges are invariant: `A`, `B`, and `C` form an unshielded collider at `B` (since `A` and `C` are non-adjacent), so every MAG in the class has an edge pointing into `B` from both sides. The circle marks at `A` and `C` are not invariant; the `A`-`B` edge could be `A --> B` or `A <-> B`, and similarly for `C`. The `B --> D` edge is invariant via Zhang’s orientation rule R1: since `A` and `D` are non-adjacent and `A o-> B --> D`, the tail at `B` is forced in all MAGs.
 

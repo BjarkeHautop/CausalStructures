@@ -37,12 +37,13 @@ Each edge is written with an operator such as `%-->%`, `%<->%` or `%o-o%` (see [
 Since [a picture is worth a thousand words](https://en.wikipedia.org/wiki/A_picture_is_worth_a_thousand_words)[^1], let’s plot our DAG:
 
 ``` r
-plot(dag)
+pos <- list(A = c(1, 1), X = c(0, 0), M = c(1, 0), Y = c(2, 0))
+plot(dag, layout = pos)
 ```
 
 ![](CausalStructures_files/figure-html/plot-dag-1.png)
 
-For more plotting details and customization options, see [Plotting Causal Graphs](../vignettes/articles/plot.llms.md).
+Here we placed the nodes by hand. You can also pass a layout algorithm, such as `layout = "stress"`; without `layout`, a DAG is drawn with a layered (Sugiyama) layout. See [Plotting Causal Graphs](../vignettes/articles/plot.llms.md#plot-layouts) for all options.
 
 ## Testing conditional independence
 
@@ -102,6 +103,42 @@ all_adjustment_sets(dag, "X", "Y")
 ```
 
 In this case, `{A}` is the only minimal set that blocks the confounding.
+
+## Collider bias
+
+Conditioning on a variable can also open a path. In the M-bias graph below, `M` is a collider on the path `X <-- U1 --> M <-- U2 --> Y`:
+
+``` r
+mbias <- cgraph(U1 %-->% X + M, U2 %-->% M + Y, X %-->% Y)
+plot(mbias)
+```
+
+![](CausalStructures_files/figure-html/mbias-dag-1.png)
+
+`U1` and `U2` are independent, but become dependent once we condition on `M`:
+
+``` r
+d_separated(mbias, "U1", "U2")
+#> [1] TRUE
+d_separated(mbias, "U1", "U2", given = "M")
+#> [1] FALSE
+```
+
+This means `{M}` is not a valid adjustment set, but the empty set is:
+
+``` r
+is_valid_adjustment(mbias, "X", "Y", "M")
+#> [1] FALSE
+is_valid_adjustment(mbias, "X", "Y", character())
+#> [1] TRUE
+```
+
+If we also condition on `U1`, the path is blocked, so `{M, U1}` is also valid:
+
+``` r
+is_valid_adjustment(mbias, "X", "Y", c("M", "U1"))
+#> [1] TRUE
+```
 
 ## Next steps
 

@@ -398,7 +398,8 @@ visitors who prefer it, before Quarto reads the stored choice.
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>dag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/cgraph.html">cgraph</a></span>(C <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> X, A <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> X <span class="sc">+</span> Y, Y <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> Z)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>cpdag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/dag_to_cpdag.html">dag_to_cpdag</a></span>(dag)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(cpdag)</span></code></pre></div>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>pos <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">C =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">A =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">0</span>), <span class="at">X =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>), <span class="at">Y =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="sc">-</span><span class="dv">1</span>), <span class="at">Z =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="sc">-</span><span class="dv">2</span>))</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(cpdag, <span class="at">layout =</span> pos)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <div class="cell-output-display">
@@ -468,27 +469,42 @@ visitors who prefer it, before Quarto reads the stored choice.
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>pdag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/cgraph.html">cgraph</a></span>(C <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/edge-operators.html">%---%</a></span> X, A <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> X, A <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/edge-operators.html">%---%</a></span> Y, Y <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> Z, <span class="at">class =</span> <span class="st">"PDAG"</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>mpdag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="../../reference/meek_closure.html">meek_closure</a></span>(pdag)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>mpdag</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; MPDAG with 5 nodes and 4 edges:</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: A, C, X, Y, Z</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges:</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     A --- Y, X --&gt; C, A --&gt; X, Y --&gt; Z</span></span></code></pre></div>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pdag, <span class="at">layout =</span> pos)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="equivalence-classes_files/figure-html/pdag-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
 </div>
-<p>Here, <code>X --- C</code> was oriented to <code>X --&gt; C</code> using Meek’s rules.</p>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>mpdag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="../../reference/meek_closure.html">meek_closure</a></span>(pdag)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="../../reference/cgraph_plot.html">cgraph_plot</a></span>(mpdag, <span class="at">layout =</span> pos) <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/plot-styling.html">style_edges</a></span>(<span class="at">col =</span> <span class="st">"#DC143C"</span>, <span class="at">lwd =</span> <span class="dv">3</span>, <span class="at">from =</span> <span class="st">"X"</span>, <span class="at">to =</span> <span class="st">"C"</span>)</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="equivalence-classes_files/figure-html/meek-closure-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Here, <code>X --- C</code> was oriented to <code>X --&gt; C</code> (in red) using Meek’s rules.</p>
 <p>All the functions shown above work on any PDAG, CPDAG or MPDAG:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/equivalence.html">count_dags</a></span>(pdag)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 2</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/all_adjustment_sets.html">all_adjustment_sets</a></span>(mpdag, <span class="st">"X"</span>, <span class="st">"Z"</span>)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [[1]]</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "A"</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [[2]]</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Y"</span></span></code></pre></div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/equivalence.html">count_dags</a></span>(pdag)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 2</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/all_adjustment_sets.html">all_adjustment_sets</a></span>(mpdag, <span class="st">"X"</span>, <span class="st">"Z"</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [[1]]</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "A"</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [[2]]</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Y"</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
@@ -505,16 +521,16 @@ visitors who prefer it, before Quarto reads the stored choice.
 <p>Every CPDAG represents a non-empty Markov equivalence class, so it always admits at least one consistent DAG extension and <code><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="../../reference/dag_from_pdag.html">dag_from_pdag</a>()</code> is guaranteed to succeed. This is not true for a general PDAG or MPDAG: being acyclic (and, for an MPDAG, closed under Meek’s rules) is not sufficient to ensure a consistent extension exists. For example, a chordless undirected cycle is a valid PDAG and MPDAG, yet it cannot be oriented into a DAG without introducing a new v-structure:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>cg <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/cgraph.html">cgraph</a></span>(A <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/edge-operators.html">%---%</a></span> B <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/edge-operators.html">%---%</a></span> C <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/edge-operators.html">%---%</a></span> D <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/edge-operators.html">%---%</a></span> A, <span class="at">class =</span> <span class="st">"PDAG"</span>)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="../../reference/predicates.html">is_cpdag</a></span>(cg)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] FALSE</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/predicates.html">is_mpdag</a></span>(cg)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/has_consistent_extension.html">has_consistent_extension</a></span>(cg)</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] FALSE</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="../../reference/dag_from_pdag.html">dag_from_pdag</a></span>(cg)</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; <span class='fansi-color-003' style='font-weight: bold;'>Error</span><span style='font-weight: bold;'>:</span></span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; <span class='fansi-color-003'>!</span> PDAG cannot be extended to a DAG (Dor-Tarsi failed)</span></span></code></pre></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>cg <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/cgraph.html">cgraph</a></span>(A <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/edge-operators.html">%---%</a></span> B <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/edge-operators.html">%---%</a></span> C <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/edge-operators.html">%---%</a></span> D <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/edge-operators.html">%---%</a></span> A, <span class="at">class =</span> <span class="st">"PDAG"</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/predicates.html">is_cpdag</a></span>(cg)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] FALSE</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/predicates.html">is_mpdag</a></span>(cg)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="../../reference/has_consistent_extension.html">has_consistent_extension</a></span>(cg)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] FALSE</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="../../reference/dag_from_pdag.html">dag_from_pdag</a></span>(cg)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; <span class='fansi-color-003' style='font-weight: bold;'>Error</span><span style='font-weight: bold;'>:</span></span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; <span class='fansi-color-003'>!</span> PDAG cannot be extended to a DAG (Dor-Tarsi failed)</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
@@ -526,55 +542,59 @@ visitors who prefer it, before Quarto reads the stored choice.
 <p>Consider a MAG where <code>A</code> and <code>B</code> share a hidden common cause, <code>C</code> directly causes <code>B</code>, and <code>B</code> directly causes <code>D</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>mag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/cgraph.html">cgraph</a></span>(A <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/edge-operators.html">%&lt;-&gt;%</a></span> B, C <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> B <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> D, <span class="at">class =</span> <span class="st">"MAG"</span>)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>mag</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; MAG with 4 nodes and 3 edges:</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: A, B, C, D</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges:</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     A &lt;-&gt; B, C --&gt; B, B --&gt; D</span></span></code></pre></div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>mag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/cgraph.html">cgraph</a></span>(A <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="../../reference/edge-operators.html">%&lt;-&gt;%</a></span> B, C <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> B <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> D, <span class="at">class =</span> <span class="st">"MAG"</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(mag)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="equivalence-classes_files/figure-html/mag-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
 </div>
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="../../reference/mag_to_pag.html">mag_to_pag</a>()</code> computes the PAG representing the Markov equivalence class of this MAG, so all MAGs that encode the same conditional independences:</p>
+</div>
+</div>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t16" href="../../reference/mag_to_pag.html">mag_to_pag</a>()</code> computes the PAG representing the Markov equivalence class of this MAG, so all MAGs that encode the same conditional independences:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>pag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="../../reference/mag_to_pag.html">mag_to_pag</a></span>(mag)</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>pag</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; PAG with 4 nodes and 3 edges:</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: A, B, C, D</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges:</span></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     A o-&gt; B, C o-&gt; B, B --&gt; D</span></span></code></pre></div>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>pag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t16" href="../../reference/mag_to_pag.html">mag_to_pag</a></span>(mag)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pag)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="equivalence-classes_files/figure-html/mag-to-pag-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
 </div>
 </div>
 <p>The arrowheads at <code>B</code> on the <code>A</code>-<code>B</code> and <code>C</code>-<code>B</code> edges are invariant: <code>A</code>, <code>B</code>, and <code>C</code> form an unshielded collider at <code>B</code> (since <code>A</code> and <code>C</code> are non-adjacent), so every MAG in the class has an edge pointing into <code>B</code> from both sides. The circle marks at <code>A</code> and <code>C</code> are not invariant; the <code>A</code>-<code>B</code> edge could be <code>A --&gt; B</code> or <code>A &lt;-&gt; B</code>, and similarly for <code>C</code>. The <code>B --&gt; D</code> edge is invariant via Zhang’s orientation rule R1: since <code>A</code> and <code>D</code> are non-adjacent and <code>A o-&gt; B --&gt; D</code>, the tail at <code>B</code> is forced in all MAGs.</p>
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="../../reference/enumerate_mags.html">enumerate_mags</a>()</code> lets you explore the equivalence class:</p>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t17" href="../../reference/enumerate_mags.html">enumerate_mags</a>()</code> lets you explore the equivalence class:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="../../reference/enumerate_mags.html">enumerate_mags</a></span>(pag)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [[1]]</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; MAG with 4 nodes and 3 edges:</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: A, B, C, D</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges:</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     A --&gt; B, C --&gt; B, B --&gt; D</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [[2]]</span></span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; MAG with 4 nodes and 3 edges:</span></span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: A, B, C, D</span></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges:</span></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     A &lt;-&gt; B, C --&gt; B, B --&gt; D</span></span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [[3]]</span></span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; MAG with 4 nodes and 3 edges:</span></span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: A, B, C, D</span></span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges:</span></span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     A --&gt; B, B &lt;-&gt; C, B --&gt; D</span></span>
-<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [[4]]</span></span>
-<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; MAG with 4 nodes and 3 edges:</span></span>
-<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: A, B, C, D</span></span>
-<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges:</span></span>
-<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     A &lt;-&gt; B, B &lt;-&gt; C, B --&gt; D</span></span></code></pre></div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t17" href="../../reference/enumerate_mags.html">enumerate_mags</a></span>(pag)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [[1]]</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; MAG with 4 nodes and 3 edges:</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: A, B, C, D</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges:</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     A --&gt; B, C --&gt; B, B --&gt; D</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [[2]]</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; MAG with 4 nodes and 3 edges:</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: A, B, C, D</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges:</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     A &lt;-&gt; B, C --&gt; B, B --&gt; D</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [[3]]</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; MAG with 4 nodes and 3 edges:</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: A, B, C, D</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges:</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     A --&gt; B, B &lt;-&gt; C, B --&gt; D</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [[4]]</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; MAG with 4 nodes and 3 edges:</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: A, B, C, D</span></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges:</span></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     A &lt;-&gt; B, B &lt;-&gt; C, B --&gt; D</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
@@ -1441,21 +1461,35 @@ visitors who prefer it, before Quarto reads the stored choice.
 <code class="quartodown-tip-sig"><span class="fu">meek_closure</span>(cg, <span class="at">check_cycles</span> <span class="at">=</span> <span class="cn">TRUE</span>, <span class="at">r4</span> <span class="at">=</span> <span class="cn">TRUE</span>)</code><span class="quartodown-tip-brief">Apply Meek's orientation rules</span>
 </div>
 <div data-for="t10">
-<code class="quartodown-tip-sig"><span class="fu">is_cpdag</span>(cg)</code><span class="quartodown-tip-brief">Graph class predicates</span>
+<code class="quartodown-tip-sig"><span class="fu">cgraph_plot</span>(
+  x,
+  <span class="at">layout</span> <span class="at">=</span> <span class="cn">NULL</span>,
+  <span class="at">main</span> <span class="at">=</span> <span class="cn">NULL</span>,
+  <span class="at">asp</span> <span class="at">=</span> <span class="cn">NA</span>,
+  <span class="at">outer_margin</span> <span class="at">=</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="dv">2</span>, <span class="st">"mm"</span>),
+  <span class="at">title_gap</span> <span class="at">=</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="dv">1</span>, <span class="st">"lines"</span>),
+  ...
+)</code><span class="quartodown-tip-brief">Plot a causal graph</span>
 </div>
 <div data-for="t11">
-<code class="quartodown-tip-sig"><span class="fu">is_mpdag</span>(cg)</code><span class="quartodown-tip-brief">Graph class predicates</span>
+<code class="quartodown-tip-sig"><span class="fu">style_edges</span>(p, ..., <span class="at">from</span> <span class="at">=</span> <span class="cn">NULL</span>, <span class="at">to</span> <span class="at">=</span> <span class="cn">NULL</span>, <span class="at">type</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Style the nodes, edges and labels of a plot</span>
 </div>
 <div data-for="t12">
-<code class="quartodown-tip-sig"><span class="fu">has_consistent_extension</span>(cg)</code><span class="quartodown-tip-brief">Check whether a PDAG has a consistent DAG extension</span>
+<code class="quartodown-tip-sig"><span class="fu">is_cpdag</span>(cg)</code><span class="quartodown-tip-brief">Graph class predicates</span>
 </div>
 <div data-for="t13">
-<code class="quartodown-tip-sig">lhs <span class="sc">%&lt;-&gt;%</span> rhs</code><span class="quartodown-tip-brief">Edge specification operators</span>
+<code class="quartodown-tip-sig"><span class="fu">is_mpdag</span>(cg)</code><span class="quartodown-tip-brief">Graph class predicates</span>
 </div>
 <div data-for="t14">
-<code class="quartodown-tip-sig"><span class="fu">mag_to_pag</span>(cg)</code><span class="quartodown-tip-brief">Map a MAG to its PAG equivalence class</span>
+<code class="quartodown-tip-sig"><span class="fu">has_consistent_extension</span>(cg)</code><span class="quartodown-tip-brief">Check whether a PDAG has a consistent DAG extension</span>
 </div>
 <div data-for="t15">
+<code class="quartodown-tip-sig">lhs <span class="sc">%&lt;-&gt;%</span> rhs</code><span class="quartodown-tip-brief">Edge specification operators</span>
+</div>
+<div data-for="t16">
+<code class="quartodown-tip-sig"><span class="fu">mag_to_pag</span>(cg)</code><span class="quartodown-tip-brief">Map a MAG to its PAG equivalence class</span>
+</div>
+<div data-for="t17">
 <code class="quartodown-tip-sig"><span class="fu">enumerate_mags</span>(cg, <span class="at">selection_bias</span> <span class="at">=</span> <span class="cn">TRUE</span>)</code><span class="quartodown-tip-brief">Enumerate MAGs in a PAG equivalence class</span>
 </div>
 </div>
