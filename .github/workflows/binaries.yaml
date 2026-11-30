@@ -64,7 +64,10 @@ jobs:
           prune <- "tools/prune-binary.R"
           jlbind::build_binary(
             out = "binary",
-            prune = if (file.exists(prune)) prune
+            prune = if (file.exists(prune)) prune,
+            # Graph algorithms, not numeric code: a smaller library at about
+            # the same speed (jlbind's build-options vignette, "CPU target").
+            cpu_target = "generic"
           )
 
       - uses: actions/upload-artifact@v7

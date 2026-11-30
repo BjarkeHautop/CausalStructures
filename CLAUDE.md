@@ -76,9 +76,11 @@ jlbind does the work, see its `build-options` vignette.
 
 1. Set the release version in DESCRIPTION and push it.
 2. `gh workflow run binaries.yaml` (jlbind's template; regenerate with
-   `jlbind::use_jlbind_binaries(overwrite = TRUE)` rather than editing it). It
-   builds, prunes with `tools/prune-binary.R` and tests the library on each OS,
-   into a draft release `v<Version>`.
+   `jlbind::use_jlbind_binaries(overwrite = TRUE)` rather than editing it, then
+   restore its one edit, `cpu_target = "generic"` in the `build_binary()` call,
+   since the package's code is graph algorithms, not numeric). It builds, prunes
+   with `tools/prune-binary.R` and tests the library on each OS, into a draft
+   release `v<Version>`.
 3. `jlbind::record_binaries()` writes `inst/jlbind/binaries`; commit and push.
 4. Publish the release on that commit
    (`gh release edit v<Version> --draft=false --target main`) and submit to
