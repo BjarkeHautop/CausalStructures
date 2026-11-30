@@ -6,8 +6,12 @@
 
 .onAttach <- function(libname, pkgname) {
   if (!julia_ready()) {
-    # Released versions list pre-built libraries (inst/jlbind/binaries).
-    prebuilt <- nzchar(system.file("jlbind", "binaries", package = pkgname))
+    # Released versions list their pre-built libraries (inst/jlbind/binaries);
+    # a development version lists only the last release's.
+    binaries <- system.file("jlbind", "binaries", package = pkgname)
+    prebuilt <- nzchar(binaries) &&
+      as.character(utils::packageVersion(pkgname)) %in%
+        read.dcf(binaries, "Version")
     packageStartupMessage(
       "The compiled CausalStructures.jl library is not available. Run ",
       "jlbind::install_library() to build it (with Julia >= 1.13)",
