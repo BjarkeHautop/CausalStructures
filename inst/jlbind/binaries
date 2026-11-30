@@ -1,0 +1,17 @@
+Version: 0.1.0
+OS: Darwin
+Arch: aarch64
+URL: https://github.com/BjarkeHautop/CausalStructures/releases/download/v0.1.0/CausalStructures_0.1.0_Darwin-aarch64.tar.gz
+SHA256: 82ee311522ec0ce316a6254425a8827b0449747ff775828a27ac1bfcfd8c4256
+
+Version: 0.1.0
+OS: Linux
+Arch: x86_64
+URL: https://github.com/BjarkeHautop/CausalStructures/releases/download/v0.1.0/CausalStructures_0.1.0_Linux-x86_64.tar.gz
+SHA256: 765c200a1849b8dadb5ee3776e0ada31d59b62c15ccec5bf8a032f7b727cf388
+
+Version: 0.1.0
+OS: Windows
+Arch: x86_64
+URL: https://github.com/BjarkeHautop/CausalStructures/releases/download/v0.1.0/CausalStructures_0.1.0_Windows-x86_64.tar.gz
+SHA256: 9c8393f86342194d85830d9e072bc10b856df28b4a12ae5eb265090ad57cc3db
