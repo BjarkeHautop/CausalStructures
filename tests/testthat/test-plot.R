@@ -73,7 +73,7 @@ test_that("styled plots draw without error", {
       style_nodes(fill = "lightblue") |>
       style_nodes(fill = "red", nodes = "A") |>
       style_edges(col = "darkgray") |>
-      style_edges(col = "blue", from = "A", to = "X") |>
+      style_edges(col = "blue", edges = A %-->% X) |>
       style_labels(fontsize = 8) |>
       style_title(col = "blue")
   ))
@@ -254,19 +254,19 @@ test_that("curvature draws globally and per-edge without error", {
 
   expect_no_error(print(style_edges(test_dag(), curvature = 0.3)))
   expect_no_error(print(
-    style_edges(test_dag(), curvature = -0.2, from = "A", to = "X")
+    style_edges(test_dag(), curvature = -0.2, edges = A %-->% X)
   ))
 })
 
-test_that("type disambiguates parallel edges of different types", {
+test_that("`edges` disambiguates parallel edges of different types", {
   skip_if_no_julia()
   grDevices::pdf(NULL)
   on.exit(grDevices::dev.off(), add = TRUE)
 
   admg <- cgraph("X --> Y, X <-> Y", class = "UNKNOWN")
   p <- cgraph_plot(admg) |>
-    style_edges(col = "red", from = "X", to = "Y", type = "-->") |>
-    style_edges(col = "blue", from = "X", to = "Y", type = "<->")
+    style_edges(col = "red", edges = X %-->% Y) |>
+    style_edges(col = "blue", edges = X %<->% Y)
   expect_no_error(print(p))
 
   styles <- .plot_make_styles(edge_overrides = p$edge_overrides)
@@ -365,7 +365,7 @@ test_that("edge labels are drawn on the edges they are set for", {
   print(
     cgraph_plot(g) |>
       style_edges(label_col = "navy") |>
-      style_edges(label = "hello", label_shift = 0.25, from = "A", to = "B")
+      style_edges(label = "hello", label_shift = 0.25, edges = A %-->% B)
   )
   texts <- drawn_edge_texts(1)
   expect_length(texts, 1)
@@ -443,12 +443,12 @@ test_that(".plot_waypoints accepts matrices, data.frames, and point lists", {
   expect_error(.plot_waypoints("a"), "two-column matrix")
 })
 
-test_that("a path given from the edge's second node is flipped", {
+test_that("a path runs in the edge's own direction however it is selected", {
   skip_if_no_julia()
-  g <- cgraph("A --> B")
+  g <- cgraph("A --- B", class = "UG")
   path <- list(c(0, 1), c(2, 3))
-  forward <- style_edges(g, path = path, from = "A", to = "B")
-  reversed <- style_edges(g, path = rev(path), from = "B", to = "A")
+  forward <- style_edges(g, path = path, edges = A %---% B)
+  reversed <- style_edges(g, path = path, edges = B %---% A)
   expect_identical(forward$edge_overrides, reversed$edge_overrides)
   expect_identical(
     forward$edge_overrides[[1]]$path,
@@ -493,7 +493,7 @@ test_that("explicit edge paths draw and widen the plotted range", {
     cgraph("A --> B"),
     layout = list(A = c(0, 0), B = c(1, 0))
   ) |>
-    style_edges(path = c(0.5, 2), from = "A", to = "B")
+    style_edges(path = c(0.5, 2), edges = A %-->% B)
   expect_no_error(print(p))
   expect_identical(cgraph_grob(p)$children$cs.graph$cs_y_range, c(0, 2))
 })

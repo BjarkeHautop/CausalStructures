@@ -17,77 +17,52 @@ style_title(p, ...)
 
 label_nodes(p, ...)
 
-style_edges(p, ..., from = NULL, to = NULL, type = NULL)
+style_edges(p, ..., edges = NULL, type = NULL)
 }
 \arguments{
 \item{p}{A plot from \code{\link[=cgraph_plot]{cgraph_plot()}}, or a graph created with \code{\link[=cgraph]{cgraph()}}.}
 
-\item{...}{Named style fields (see the sections below), or for
-\code{label_nodes()} the text to draw in each node, named by node, e.g.
-\code{X = "Exposure"}; \verb{\\n} starts a new line. Other nodes show their name.}
+\item{...}{Named style fields (see below). For \code{label_nodes()}, the text of
+each node, e.g. \code{X = "Exposure"}.}
 
-\item{nodes}{Character vector of the nodes to style. \code{NULL} (default) styles
-every node.}
+\item{nodes}{Nodes to style, e.g. \code{parents(dag, "Y")}. \code{NULL} (default)
+styles every node.}
 
-\item{from, to}{Character vectors of nodes. An edge is styled if it joins a
-node in \code{from} to a node in \code{to}, in either direction unless \code{type} fixes
-it. \code{NULL} (default) allows any node.}
+\item{edges}{Edges to style, written as in \code{\link[=cgraph]{cgraph()}}: e.g. \code{K \%-->\% Y} or
+\code{"K --> Y, X <-> Y"}. \code{NULL} (default) styles every edge.}
 
-\item{type}{Character vector of edge notations to style, read from a node in
-\code{from} to a node in \code{to}: \code{"-->"}, \code{"<--"}, \code{"---"}, \code{"<->"}, \code{"o->"},
-\code{"<-o"}, \code{"o--"}, \code{"--o"}, or \code{"o-o"}. \code{NULL} (default) allows every type.
-For example, \verb{from = "X", type = "-->"} styles the edges out of \code{X}, and
-\code{type = "<->"} every bidirected edge.}
+\item{type}{Edge types to style, as in \code{\link[=edges]{edges()}}, e.g. \code{"<->"}. \code{NULL}
+(default) styles edges of any type.}
 }
 \value{
 The plot, a \code{cgraph_plot} object.
 }
 \description{
-Style a plot built with \code{\link[=cgraph_plot]{cgraph_plot()}} one step at a time. Each function
-returns the plot, so the steps chain with \verb{|>}, and the plot is drawn when
-it is printed. Passing a graph instead of a plot starts one with
-\code{\link[=cgraph_plot]{cgraph_plot()}}'s defaults.
-}
-\details{
-Each call styles only the nodes or edges it selects. A later call wins over
-an earlier one for the fields both set, and anything left unset uses the
-defaults of \code{\link[=plot_options]{plot_options()}}. The selectors take node sets, so the results
-of query functions such as \code{\link[=parents]{parents()}} or \code{\link[=adjustment_set]{adjustment_set()}} can be passed
-straight in.
+Each function adds styling to a plot from \code{\link[=cgraph_plot]{cgraph_plot()}} and returns it,
+so calls chain with \verb{|>}. A later call wins over an earlier one, and unset
+fields use \code{\link[=plot_options]{plot_options()}}. A graph is plotted with the defaults first.
+The
+\href{https://bjarkehautop.github.io/CausalStructures/vignettes/articles/plot.html}{plotting article}
+covers every field with examples.
 }
 \section{Node fields (\code{style_nodes()})}{
 
 \itemize{
-\item \code{fill}, \code{col}: fill and border color.
-\item \code{lwd}, \code{linestyle}: border width and line type (any \code{lty}).
+\item \code{fill}, \code{col}, \code{lwd}, \code{linestyle}: fill and border.
 \item \code{shape}: \code{"circle"}, \code{"square"}, \code{"ellipse"}, or \code{"rect"}.
-\item \code{radius}: node size in mm. Unset, nodes fit their labels, with \code{padding}
-mm around the text, times \code{size}.
+\item \code{radius} (mm), or \code{padding} (mm) and \code{size} to fit the label.
 }
 }
 
 \section{Edge fields (\code{style_edges()})}{
 
 \itemize{
-\item \code{col}, \code{lwd}, \code{lty}: line color, width and type.
-\item \code{fill}: arrowhead fill, by default the edge's \code{col}; \code{NA} for hollow.
-\item \code{arrow_size}, \code{circle_size}: arrowhead length and endpoint circle radius,
-in mm. Unset, they are 0.4 and 0.28 times the average node's marker
-radius: its \code{radius} if set, otherwise the radius of a circle node fitting
-a one-character label at its font size and \code{padding}, times \code{size} (so
-long labels don't enlarge them).
-\item \code{gap}: space in mm between the edge ends and the nodes.
-\item \code{curvature}: how far the edge bows; positive to the left travelling from
-its first node to its second, as listed by \code{\link[=edges]{edges()}}. \code{0} turns off the
-automatic routing around nodes in the way.
-\item \code{path}: waypoints the edge passes through, in layout coordinates, from
-the node in \code{from} to the node in \code{to}: a \code{c(x, y)} point, a two-column
-matrix, a \code{data.frame} with \code{x} and \code{y} columns, or a list of points.
-\item \code{label}: text drawn along the edge, styled with \code{label_col},
-\code{label_fontsize}, \code{label_fontface} and \code{label_fontfamily}, and placed with
-\code{label_shift} (0 at the edge's first node to 1 at its second),
-\code{label_distance} (mm from the edge) and \code{label_rotation} (degrees; unset,
-it follows the edge).
+\item \code{col}, \code{lwd}, \code{lty}: the line; \code{fill}: arrowhead fill (\code{NA} for hollow).
+\item \code{arrow_size}, \code{circle_size}, \code{gap}: endpoint markers and spacing, in mm.
+\item \code{curvature}: how far the edge bows; \code{0} turns off automatic routing.
+\item \code{path}: waypoints, in layout coordinates.
+\item \code{label}, with \code{label_col}, \code{label_fontsize}, \code{label_fontface},
+\code{label_fontfamily}, \code{label_shift}, \code{label_distance} and \code{label_rotation}.
 }
 }
 
@@ -104,7 +79,7 @@ cgraph_plot(dag, main = "Mediation") |>
   style_nodes(fill = "lightblue", nodes = parents(dag, "Y")) |>
   style_nodes(shape = "square", nodes = "A") |>
   style_edges(col = "gray60") |>
-  style_edges(col = "#DC143C", lwd = 2, from = "X", type = "-->") |>
+  style_edges(col = "#DC143C", lwd = 2, edges = X \%-->\% M \%-->\% Y) |>
   style_labels(fontface = "bold", nodes = c("X", "Y")) |>
   label_nodes(X = "Exposure", Y = "Outcome") |>
   style_title(col = "navy")

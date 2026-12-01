@@ -68,7 +68,7 @@ test_that("plots pick up global plot_options() defaults", {
   expect_equal(styles$edge_style$global$col, "gray40")
 
   # A style verb still overrides the global default.
-  p <- style_edges(test_dag(), col = "gold", from = "A", to = "X")
+  p <- style_edges(test_dag(), col = "gold", edges = A %-->% X)
   styles <- .plot_make_styles(edge_overrides = p$edge_overrides)
   i <- which(p$edges$from == "A" & p$edges$to == "X")
   expect_equal(.plot_edge_style(p$edges, i, styles$edge_style)$col, "gold")

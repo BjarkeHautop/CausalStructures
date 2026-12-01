@@ -1262,7 +1262,7 @@ makeContent.cs_graph_grob <- function(x) {
 #'   style_nodes(fill = "lightblue", col = "navy") |>
 #'   style_nodes(fill = "gold", nodes = "Y") |>
 #'   style_edges(col = "gray40", lwd = 2) |>
-#'   style_edges(col = "red", lwd = 3, from = "X", to = "M")
+#'   style_edges(col = "red", lwd = 3, edges = X %-->% M)
 #' @seealso [plot-styling] for the style verbs, [plot_options()] to change the
 #'   style defaults for every plot.
 #' @family plotting

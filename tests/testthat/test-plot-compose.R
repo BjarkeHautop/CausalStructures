@@ -51,8 +51,12 @@ test_that("verbs validate fields and node names", {
   expect_error(style_nodes(p, colour = "red"), "Unknown style field")
   expect_error(style_nodes(p, "red"), "must be named")
   expect_error(style_nodes(p, fill = "red", nodes = "Z"), "not in the graph")
-  expect_error(style_edges(p, col = "red", from = "Z"), "not in the graph")
+  expect_error(
+    style_edges(p, col = "red", edges = Z %-->% X),
+    "not in the graph"
+  )
   expect_error(style_edges(p, col = "red", type = "->"), "Unknown edge type")
+  expect_error(style_edges(p, col = "red", type = "<--"), "Unknown edge type")
   expect_error(style_labels(p, fill = "red"), "Unknown style field")
   expect_error(label_nodes(p, Z = "z"), "not in the graph")
   expect_error(label_nodes(p, "z"), "must be named")
@@ -60,57 +64,73 @@ test_that("verbs validate fields and node names", {
   expect_error(style_title(p, shape = "square"), "Unknown style field")
 })
 
-test_that("style_edges() selects by endpoints in either direction", {
+test_that("style_edges() selects the edges written in `edges`", {
   skip_if_no_julia()
   p <- cgraph_plot(compose_dag())
-  q <- style_edges(p, col = "red", from = "Y", to = "X")
-  expect_equal(sum(!vapply(q$edge_overrides, is.null, logical(1))), 0)
+  styled <- function(q) which(!vapply(q$edge_overrides, is.null, logical(1)))
 
-  q <- style_edges(p, col = "red", from = "M", to = "X")
+  q <- style_edges(p, col = "red", edges = X %-->% M)
   expect_identical(
     q$edge_overrides[[edge_index(p, "X", "M")]],
     list(col = "red")
   )
-  expect_equal(sum(!vapply(q$edge_overrides, is.null, logical(1))), 1)
+  expect_length(styled(q), 1)
 
-  # type fixes the direction
-  expect_null(
-    style_edges(
-      p,
-      col = "red",
-      from = "M",
-      to = "X",
-      type = "-->"
-    )$edge_overrides[[
-      edge_index(p, "X", "M")
-    ]]
-  )
-  expect_identical(
-    style_edges(
-      p,
-      col = "red",
-      from = "M",
-      to = "X",
-      type = "<--"
-    )$edge_overrides[[
-      edge_index(p, "X", "M")
-    ]],
-    list(col = "red")
-  )
+  # written either way round, as operators or as a spec string
+  expect_identical(style_edges(p, col = "red", edges = M %<--% X), q)
+  expect_identical(style_edges(p, col = "red", edges = "X --> M"), q)
 
-  # out-edges of X
-  q <- style_edges(p, lwd = 2, from = "X", type = "-->")
-  styled <- which(!vapply(q$edge_overrides, is.null, logical(1)))
-  expect_setequal(styled, c(edge_index(p, "X", "M"), edge_index(p, "X", "Y")))
+  # paths, fan-out and several statements
+  path <- c(edge_index(p, "X", "M"), edge_index(p, "M", "Y"))
+  expect_setequal(
+    styled(style_edges(p, lwd = 2, edges = X %-->% M %-->% Y)),
+    path
+  )
+  fan <- c(edge_index(p, "A", "X"), edge_index(p, "A", "Y"))
+  expect_setequal(styled(style_edges(p, lwd = 2, edges = A %-->% X + Y)), fan)
+  both <- c(edge_index(p, "A", "X"), edge_index(p, "M", "Y"))
+  expect_setequal(
+    styled(style_edges(p, lwd = 2, edges = c(A %-->% X, M %-->% Y))),
+    both
+  )
+  expect_setequal(
+    styled(style_edges(p, lwd = 2, edges = c("A --> X", "M --> Y"))),
+    both
+  )
+  spec <- "A --> X, M --> Y"
+  expect_setequal(styled(style_edges(p, lwd = 2, edges = spec)), both)
+})
+
+test_that("style_edges() errors on edges not in the graph", {
+  skip_if_no_julia()
+  p <- cgraph_plot(compose_dag())
+  expect_error(
+    style_edges(p, col = "red", edges = X %-->% Z),
+    "not in the graph"
+  )
+  # the edge's type must match too
+  expect_error(
+    style_edges(p, col = "red", edges = M %-->% X),
+    "not in the graph"
+  )
+  expect_error(
+    style_edges(p, col = "red", edges = X %<->% M),
+    "not in the graph"
+  )
+  expect_error(
+    style_edges(p, col = "red", edges = A %-->% M),
+    "not in the graph"
+  )
+  expect_error(style_edges(p, col = "red", edges = 1), "spec string")
 })
 
 test_that("style_edges() selects by type, later calls winning", {
   skip_if_no_julia()
   admg <- cgraph("X --> Y, X <-> Y, Y <-> Z", class = "ADMG")
   p <- cgraph_plot(admg) |>
-    style_edges(col = "blue", from = "X", to = "Y") |>
+    style_edges(col = "blue", edges = "X --> Y, X <-> Y") |>
     style_edges(lty = "dashed", type = "<->") |>
-    style_edges(col = "red", from = "X", to = "Y", type = "<->")
+    style_edges(col = "red", edges = X %<->% Y)
   styles <- .plot_make_styles(edge_overrides = p$edge_overrides)
   for (i in seq_len(nrow(p$edges))) {
     s <- .plot_edge_style(p$edges, i, styles$edge_style)

@@ -97,7 +97,7 @@ plot(pdag, layout = pos)
 
 mpdag <- meek_closure(pdag)
 cgraph_plot(mpdag, layout = pos) |>
-  style_edges(col = "#DC143C", lwd = 3, from = "X", to = "C")
+  style_edges(col = "#DC143C", lwd = 3, edges = X %-->% C)
 ```
 
 Here, `X --- C` was oriented to `X --> C` (in red) using Meek's rules.
