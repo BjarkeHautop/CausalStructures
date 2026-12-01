@@ -462,34 +462,140 @@ makeContent.cs_edge_grob <- function(x) {
   x1_unit <- grid::unit(x$x1, "native")
   y1_unit <- grid::unit(x$y1, "native")
 
-  dx_mm <- grid::convertWidth(x1_unit - x0_unit, "mm", valueOnly = TRUE)
-  dy_mm <- grid::convertHeight(y1_unit - y0_unit, "mm", valueOnly = TRUE)
+  # Node centers (mm). All edge geometry is in mm, since the layout's native
+  # [0, 1] space is aspect-distorted.
+  c0x <- grid::convertX(x0_unit, "mm", valueOnly = TRUE)
+  c0y <- grid::convertY(y0_unit, "mm", valueOnly = TRUE)
+  c1x <- grid::convertX(x1_unit, "mm", valueOnly = TRUE)
+  c1y <- grid::convertY(y1_unit, "mm", valueOnly = TRUE)
+  dx_mm <- c1x - c0x
+  dy_mm <- c1y - c0y
   length_mm <- sqrt(dx_mm^2 + dy_mm^2)
+  if (length_mm <= 0) {
+    return(grid::setChildren(x, grid::gList()))
+  }
+  ux_mm <- dx_mm / length_mm
+  uy_mm <- dy_mm / length_mm
 
-  if (length_mm > 0) {
-    ux_mm <- dx_mm / length_mm
-    uy_mm <- dy_mm / length_mm
+  # The node geometry already adds half the *node's* stroke width as
+  # clearance (see .plot_make_nodes), but not half the *edge's* own stroke
+  # width. With the round linejoin used throughout, the arrowhead's tip
+  # vertex renders as a small rounded cap extending roughly half the
+  # edge's lwd past the mathematical tip coordinate - back toward the
+  # node - so without this, the tip's rendered ink oversteps the trimmed
+  # endpoint and visibly overlaps the node's shape.
+  edge_lwd <- x$gp$lwd %||% 1
+  half_edge_lwd_mm <- edge_lwd / 192 * 25.4
+  # The user's `gap` (mm) is added on top, at both ends.
+  gap_mm <- x$gap %||% 0
+  hw_from <- x$geom_from$hw + half_edge_lwd_mm + gap_mm
+  hh_from <- x$geom_from$hh + half_edge_lwd_mm + gap_mm
+  hw_to <- x$geom_to$hw + half_edge_lwd_mm + gap_mm
+  hh_to <- x$geom_to$hh + half_edge_lwd_mm + gap_mm
 
-    # The node geometry already adds half the *node's* stroke width as
-    # clearance (see .plot_make_nodes), but not half the *edge's* own stroke
-    # width. With the round linejoin used throughout, the arrowhead's tip
-    # vertex renders as a small rounded cap extending roughly half the
-    # edge's lwd past the mathematical tip coordinate - back toward the
-    # node - so without this, the tip's rendered ink oversteps the trimmed
-    # endpoint and visibly overlaps the node's shape.
-    edge_lwd <- x$gp$lwd %||% 1
-    half_edge_lwd_mm <- grid::convertWidth(
-      grid::unit(edge_lwd / 192, "inches"),
+  # Route the edge around any non-incident nodes it would otherwise cross, or
+  # bow it into a manually specified arc. An explicit non-zero curvature
+  # takes precedence and skips obstacle-avoidance routing entirely.
+  path <- NULL
+
+  # Explicit waypoints (in layout coordinates) take precedence over every
+  # automatic route: a polyline from node center to node center through
+  # them, clipped to the two node boundaries.
+  if (!is.null(x$path)) {
+    waypoints_mm <- if (nrow(x$path) > 0) {
+      list(
+        x = grid::convertX(grid::unit(x$path[, 1], "native"), "mm", TRUE),
+        y = grid::convertY(grid::unit(x$path[, 2], "native"), "mm", TRUE)
+      )
+    } else {
+      list(x = numeric(0), y = numeric(0))
+    }
+    path <- .plot_clip_polyline(
+      c(c0x, waypoints_mm$x, c1x),
+      c(c0y, waypoints_mm$y, c1y),
+      x$geom_from$shape,
+      hw_from,
+      hh_from,
+      x$geom_to$shape,
+      hw_to,
+      hh_to
+    )
+  }
+
+  curvature <- x$curvature
+  if (is.null(path) && !is.null(curvature)) {
+    path <- bow_edge_path(
+      c0x,
+      c0y,
+      c1x,
+      c1y,
+      x$geom_from$shape,
+      hw_from,
+      hh_from,
+      x$geom_to$shape,
+      hw_to,
+      hh_to,
+      curvature * length_mm
+    )
+  }
+
+  if (is.null(path) && length(x$obstacle_x) > 0) {
+    ox <- grid::convertX(
+      grid::unit(x$obstacle_x, "native"),
       "mm",
       valueOnly = TRUE
     )
-    # The user's `gap` (mm) is added on top, at both ends.
-    gap_mm <- x$gap %||% 0
-    hw_from <- x$geom_from$hw + half_edge_lwd_mm + gap_mm
-    hh_from <- x$geom_from$hh + half_edge_lwd_mm + gap_mm
-    hw_to <- x$geom_to$hw + half_edge_lwd_mm + gap_mm
-    hh_to <- x$geom_to$hh + half_edge_lwd_mm + gap_mm
+    oy <- grid::convertY(
+      grid::unit(x$obstacle_y, "native"),
+      "mm",
+      valueOnly = TRUE
+    )
+    or <- x$obstacle_r
 
+    lwd_pt <- x$gp$lwd %||% 1
+    line_hw_mm <- (lwd_pt / 72.27 * 25.4) / 2
+    clearance <- line_hw_mm + 1.0
+
+    path <- route_edge_path(
+      c0x,
+      c0y,
+      c1x,
+      c1y,
+      x$geom_from$shape,
+      hw_from,
+      hh_from,
+      x$geom_to$shape,
+      hw_to,
+      hh_to,
+      ox,
+      oy,
+      or,
+      clearance
+    )
+  }
+
+  # No explicit curvature and no obstacle to route around: fan parallel
+  # edges between the same node pair (e.g. an ADMG's X-->Y/X<->Y) apart so
+  # they don't draw as overlapping lines - see .plot_edge_fan_slots().
+  fan_slot <- x$fan_slot %||% 0
+  if (is.null(path) && fan_slot != 0) {
+    path <- bow_edge_path(
+      c0x,
+      c0y,
+      c1x,
+      c1y,
+      x$geom_from$shape,
+      hw_from,
+      hh_from,
+      x$geom_to$shape,
+      hw_to,
+      hh_to,
+      fan_slot * 0.3 * length_mm
+    )
+  }
+
+  # Otherwise a straight line between the two node boundaries.
+  if (is.null(path)) {
     r_from_mm <- .shape_boundary_distance(
       x$geom_from$shape,
       hw_from,
@@ -504,321 +610,261 @@ makeContent.cs_edge_grob <- function(x) {
       -ux_mm,
       -uy_mm
     )
-
-    x0_adj <- x0_unit +
-      grid::convertWidth(grid::unit(ux_mm * r_from_mm, "mm"), "native")
-    y0_adj <- y0_unit +
-      grid::convertHeight(grid::unit(uy_mm * r_from_mm, "mm"), "native")
-    x1_adj <- x1_unit -
-      grid::convertWidth(grid::unit(ux_mm * r_to_mm, "mm"), "native")
-    y1_adj <- y1_unit -
-      grid::convertHeight(grid::unit(uy_mm * r_to_mm, "mm"), "native")
-  } else {
-    x0_adj <- x0_unit
-    y0_adj <- y0_unit
-    x1_adj <- x1_unit
-    y1_adj <- y1_unit
+    path <- list(
+      x = c(c0x + ux_mm * r_from_mm, c1x - ux_mm * r_to_mm),
+      y = c(c0y + uy_mm * r_from_mm, c1y - uy_mm * r_to_mm)
+    )
   }
 
-  # Route the edge around any non-incident nodes it would otherwise cross, or
-  # bow it into a manually specified arc. Detection and curve construction
-  # happen in mm, since the layout's native [0, 1] space is aspect-distorted.
-  # An explicit non-zero curvature takes precedence and skips
-  # obstacle-avoidance routing entirely.
-  path <- NULL
-  # Endpoint tangents (mm): default to the straight-line direction.
+  # Endpoint tangents (mm), from the first and last segments.
+  m <- length(path$x)
   t0 <- c(ux_mm, uy_mm)
   t1 <- c(ux_mm, uy_mm)
+  d0 <- c(path$x[2] - path$x[1], path$y[2] - path$y[1])
+  d1 <- c(path$x[m] - path$x[m - 1], path$y[m] - path$y[m - 1])
+  n0 <- sqrt(sum(d0^2))
+  n1 <- sqrt(sum(d1^2))
+  if (n0 > 0) {
+    t0 <- d0 / n0
+  }
+  if (n1 > 0) {
+    t1 <- d1 / n1
+  }
 
-  if (length_mm > 0) {
-    c0x <- grid::convertX(x0_unit, "mm", valueOnly = TRUE)
-    c0y <- grid::convertY(y0_unit, "mm", valueOnly = TRUE)
-    c1x <- grid::convertX(x1_unit, "mm", valueOnly = TRUE)
-    c1y <- grid::convertY(y1_unit, "mm", valueOnly = TRUE)
+  # Arrowheads and circles have solid outlines: a dashed edge's lty would
+  # otherwise dash their borders, leaving ragged, broken marks.
+  mark_gp <- x$gp
+  mark_gp$lty <- "solid"
 
-    # Explicit waypoints (in layout coordinates) take precedence over every
-    # automatic route: a polyline from node center to node center through
-    # them, clipped to the two node boundaries.
-    if (!is.null(x$path)) {
-      waypoints_mm <- if (nrow(x$path) > 0) {
-        list(
-          x = grid::convertX(grid::unit(x$path[, 1], "native"), "mm", TRUE),
-          y = grid::convertY(grid::unit(x$path[, 2], "native"), "mm", TRUE)
-        )
-      } else {
-        list(x = numeric(0), y = numeric(0))
-      }
-      path <- .plot_clip_polyline(
-        c(c0x, waypoints_mm$x, c1x),
-        c(c0y, waypoints_mm$y, c1y),
+  # "Circle" marks (PAG-style unknown endpoints, e.g. o->, o-o): a small
+  # open circle placed along the edge just clear of the node (see
+  # .plot_circle_mark_center()), filled white.
+  circle_r <- x$circle_size
+  circle_center <- function(end) {
+    if (end == "src") {
+      .plot_circle_mark_center(
+        path$x[1],
+        path$y[1],
+        t0,
+        circle_r,
+        c0x,
+        c0y,
         x$geom_from$shape,
         hw_from,
-        hh_from,
+        hh_from
+      )
+    } else {
+      .plot_circle_mark_center(
+        path$x[m],
+        path$y[m],
+        -t1,
+        circle_r,
+        c1x,
+        c1y,
         x$geom_to$shape,
         hw_to,
         hh_to
       )
     }
-
-    curvature <- x$curvature
-    if (is.null(path) && !is.null(curvature)) {
-      path <- bow_edge_path(
-        c0x,
-        c0y,
-        c1x,
-        c1y,
-        x$geom_from$shape,
-        hw_from,
-        hh_from,
-        x$geom_to$shape,
-        hw_to,
-        hh_to,
-        curvature * length_mm
-      )
-    }
-
-    if (is.null(path) && length(x$obstacle_x) > 0) {
-      ox <- grid::convertX(
-        grid::unit(x$obstacle_x, "native"),
-        "mm",
-        valueOnly = TRUE
-      )
-      oy <- grid::convertY(
-        grid::unit(x$obstacle_y, "native"),
-        "mm",
-        valueOnly = TRUE
-      )
-      or <- x$obstacle_r
-
-      lwd_pt <- x$gp$lwd %||% 1
-      line_hw_mm <- (lwd_pt / 72.27 * 25.4) / 2
-      clearance <- line_hw_mm + 1.0
-
-      path <- route_edge_path(
-        c0x,
-        c0y,
-        c1x,
-        c1y,
-        x$geom_from$shape,
-        hw_from,
-        hh_from,
-        x$geom_to$shape,
-        hw_to,
-        hh_to,
-        ox,
-        oy,
-        or,
-        clearance
-      )
-    }
-
-    # No explicit curvature and no obstacle to route around: fan parallel
-    # edges between the same node pair (e.g. an ADMG's X-->Y/X<->Y) apart so
-    # they don't draw as overlapping lines - see .plot_edge_fan_slots().
-    fan_slot <- x$fan_slot %||% 0
-    if (is.null(path) && fan_slot != 0) {
-      path <- bow_edge_path(
-        c0x,
-        c0y,
-        c1x,
-        c1y,
-        x$geom_from$shape,
-        hw_from,
-        hh_from,
-        x$geom_to$shape,
-        hw_to,
-        hh_to,
-        fan_slot * 0.3 * length_mm
-      )
-    }
   }
-
-  # Endpoint tangents from the first/last sampled segments, computed before
-  # any arrowhead trimming below (so endpoint circles, which aren't
-  # trimmed, still sit tangent to the curve).
-  if (!is.null(path)) {
-    m <- length(path$x)
-    d0 <- c(path$x[2] - path$x[1], path$y[2] - path$y[1])
-    d1 <- c(path$x[m] - path$x[m - 1], path$y[m] - path$y[m - 1])
-    n0 <- sqrt(sum(d0^2))
-    n1 <- sqrt(sum(d1^2))
-    if (n0 > 0) {
-      t0 <- d0 / n0
-    }
-    if (n1 > 0) {
-      t1 <- d1 / n1
-    }
-  }
+  c_src <- if (x$src_mark == "Circle") circle_center("src")
+  c_dst <- if (x$dst_mark == "Circle") circle_center("dst")
 
   # "Arrow" marks are drawn as separate closed polygons rather than via
   # linesGrob(arrow=): that always draws the connecting line all the way to
   # the tip, which is invisible for a filled arrowhead but leaves a visible
-  # stroke down the middle of ours, which is unfilled. The shaft is trimmed
-  # back to each arrowhead's base (trim_start_mm/trim_end_mm) to match.
-  arrow_grobs <- grid::gList()
-  trim_start_mm <- 0
-  trim_end_mm <- 0
-
-  # The arrowhead's outline is always solid: a dashed edge's lty would
-  # otherwise dash the polygon's border, leaving a ragged, broken head.
-  head_gp <- x$gp
-  head_gp$lty <- "solid"
-
-  .arrowhead_grob <- function(tip_x, tip_y, into) {
+  # stroke down the middle of ours, which is unfilled.
+  .arrowhead <- function(tip_x, tip_y, into) {
     geo <- .plot_arrowhead_geometry(into[1], into[2], x$arrow)
-    if (is.null(path)) {
-      c1x <- tip_x -
-        grid::convertWidth(grid::unit(geo$corner1[1], "mm"), "native")
-      c1y <- tip_y -
-        grid::convertHeight(grid::unit(geo$corner1[2], "mm"), "native")
-      c2x <- tip_x -
-        grid::convertWidth(grid::unit(geo$corner2[1], "mm"), "native")
-      c2y <- tip_y -
-        grid::convertHeight(grid::unit(geo$corner2[2], "mm"), "native")
-      grob <- grid::polygonGrob(
-        x = grid::unit.c(c1x, tip_x, c2x),
-        y = grid::unit.c(c1y, tip_y, c2y),
-        gp = head_gp
-      )
-    } else {
-      grob <- grid::polygonGrob(
-        x = grid::unit(
-          c(tip_x - geo$corner1[1], tip_x, tip_x - geo$corner2[1]),
-          "mm"
-        ),
-        y = grid::unit(
-          c(tip_y - geo$corner1[2], tip_y, tip_y - geo$corner2[2]),
-          "mm"
-        ),
-        gp = head_gp
-      )
-    }
+    grob <- grid::polygonGrob(
+      x = grid::unit(
+        c(tip_x - geo$corner1[1], tip_x, tip_x - geo$corner2[1]),
+        "mm"
+      ),
+      y = grid::unit(
+        c(tip_y - geo$corner1[2], tip_y, tip_y - geo$corner2[2]),
+        "mm"
+      ),
+      gp = mark_gp
+    )
     list(grob = grob, base_offset_mm = geo$base_offset_mm)
   }
 
+  # The shaft runs between the marks: pulled back along the path (by arc
+  # length) to an arrowhead's base, or to a circle's far side, so none of it
+  # shows between a mark and its node.
+  mark_grobs <- grid::gList()
+  trim_start_mm <- 0
+  trim_end_mm <- 0
   if (!is.null(x$arrow) && x$src_mark == "Arrow") {
-    tip <- if (is.null(path)) {
-      list(x0_adj, y0_adj)
-    } else {
-      list(path$x[1], path$y[1])
-    }
-    res <- .arrowhead_grob(tip[[1]], tip[[2]], -t0)
-    arrow_grobs <- grid::gList(arrow_grobs, res$grob)
+    res <- .arrowhead(path$x[1], path$y[1], -t0)
+    mark_grobs <- grid::gList(mark_grobs, res$grob)
     trim_start_mm <- res$base_offset_mm
   }
   if (!is.null(x$arrow) && x$dst_mark == "Arrow") {
-    tip <- if (is.null(path)) {
-      list(x1_adj, y1_adj)
-    } else {
-      list(path$x[m], path$y[m])
-    }
-    res <- .arrowhead_grob(tip[[1]], tip[[2]], t1)
-    arrow_grobs <- grid::gList(arrow_grobs, res$grob)
+    res <- .arrowhead(path$x[m], path$y[m], t1)
+    mark_grobs <- grid::gList(mark_grobs, res$grob)
     trim_end_mm <- res$base_offset_mm
   }
-
-  # Line grob: curved polyline if routed, straight line otherwise; shaft
-  # stopped short of any arrowhead's tip at its base.
-  if (is.null(path)) {
-    x0_line <- x0_adj +
-      grid::convertWidth(grid::unit(ux_mm * trim_start_mm, "mm"), "native")
-    y0_line <- y0_adj +
-      grid::convertHeight(grid::unit(uy_mm * trim_start_mm, "mm"), "native")
-    x1_line <- x1_adj -
-      grid::convertWidth(grid::unit(ux_mm * trim_end_mm, "mm"), "native")
-    y1_line <- y1_adj -
-      grid::convertHeight(grid::unit(uy_mm * trim_end_mm, "mm"), "native")
-    line_grob <- grid::linesGrob(
-      x = grid::unit.c(x0_line, x1_line),
-      y = grid::unit.c(y0_line, y1_line),
-      gp = x$gp
-    )
-  } else {
-    trimmed <- .plot_trim_polyline(path$x, path$y, trim_start_mm, trim_end_mm)
-    line_grob <- grid::linesGrob(
-      x = grid::unit(trimmed$x, "mm"),
-      y = grid::unit(trimmed$y, "mm"),
-      gp = x$gp
-    )
-  }
-
-  grob_list <- grid::gList(line_grob, arrow_grobs)
-
-  # "Circle" marks (PAG-style unknown endpoints, e.g. o->, o-o) get a small
-  # open circle drawn just outside the node boundary, in the gap left by the
-  # radius trim above (or, for a routed edge, tangent to the curve); filled
-  # white so it visually breaks the line beneath it.
-  if (length_mm > 0 && (x$src_mark == "Circle" || x$dst_mark == "Circle")) {
-    circle_radius <- grid::unit(x$circle_size, "mm")
-    circle_radius_mm <- grid::convertWidth(
-      circle_radius,
-      "mm",
-      valueOnly = TRUE
-    )
-    circle_gp <- grid::gpar(col = x$gp$col, fill = "white", lwd = x$gp$lwd)
-
-    if (!is.null(path)) {
-      circle_x0 <- grid::unit(path$x[1] + t0[1] * circle_radius_mm, "mm")
-      circle_y0 <- grid::unit(path$y[1] + t0[2] * circle_radius_mm, "mm")
-      circle_x1 <- grid::unit(path$x[m] - t1[1] * circle_radius_mm, "mm")
-      circle_y1 <- grid::unit(path$y[m] - t1[2] * circle_radius_mm, "mm")
-    } else {
-      circle_x0 <- x0_adj +
-        grid::convertWidth(grid::unit(t0[1] * circle_radius_mm, "mm"), "native")
-      circle_y0 <- y0_adj +
-        grid::convertHeight(
-          grid::unit(t0[2] * circle_radius_mm, "mm"),
-          "native"
-        )
-      circle_x1 <- x1_adj -
-        grid::convertWidth(grid::unit(t1[1] * circle_radius_mm, "mm"), "native")
-      circle_y1 <- y1_adj -
-        grid::convertHeight(
-          grid::unit(t1[2] * circle_radius_mm, "mm"),
-          "native"
-        )
-    }
-
-    if (x$src_mark == "Circle") {
-      grob_list <- grid::gList(
-        grob_list,
+  circle_gp <- mark_gp
+  circle_gp$fill <- "white"
+  for (cc in list(c_src, c_dst)) {
+    if (!is.null(cc)) {
+      mark_grobs <- grid::gList(
+        mark_grobs,
         grid::circleGrob(
-          x = circle_x0,
-          y = circle_y0,
-          r = circle_radius,
-          gp = circle_gp
-        )
-      )
-    }
-    if (x$dst_mark == "Circle") {
-      grob_list <- grid::gList(
-        grob_list,
-        grid::circleGrob(
-          x = circle_x1,
-          y = circle_y1,
-          r = circle_radius,
+          x = grid::unit(cc[1], "mm"),
+          y = grid::unit(cc[2], "mm"),
+          r = grid::unit(circle_r, "mm"),
           gp = circle_gp
         )
       )
     }
   }
+  if (!is.null(c_src)) {
+    trim_start_mm <- sqrt(sum((c_src - c(path$x[1], path$y[1]))^2)) + circle_r
+  }
+  if (!is.null(c_dst)) {
+    trim_end_mm <- sqrt(sum((c_dst - c(path$x[m], path$y[m]))^2)) + circle_r
+  }
 
-  if (length_mm > 0 && !is.null(x$label)) {
-    label_path <- if (is.null(path)) {
-      list(
-        x = grid::convertX(grid::unit.c(x0_adj, x1_adj), "mm", TRUE),
-        y = grid::convertY(grid::unit.c(y0_adj, y1_adj), "mm", TRUE)
-      )
-    } else {
-      path
-    }
+  shaft <- .plot_trim_polyline(path$x, path$y, trim_start_mm, trim_end_mm)
+  grob_list <- grid::gList(.plot_shaft_grob(shaft, x$gp), mark_grobs)
+
+  if (!is.null(x$label)) {
     grob_list <- grid::gList(
       grob_list,
-      .plot_edge_label_grob(label_path, x$label, x$label_style)
+      .plot_edge_label_grob(path, x$label, x$label_style)
     )
   }
 
   grid::setChildren(x, grob_list)
+}
+
+# The open circle of radius `r` marking an edge end that leaves a node's
+# (clearance-inflated) shape at `tip` (on its boundary, mm) in unit
+# direction `dir`: its center is the nearest point along `dir` whose circle
+# clears the shape. Head-on into a circle node that is `r` past the tip, but
+# where the edge meets a flat side at a slant, or ends near a corner, the
+# circle has to sit further out.
+.plot_circle_mark_center <- function(
+  tip_x,
+  tip_y,
+  dir,
+  r,
+  cx,
+  cy,
+  shape,
+  hw,
+  hh
+) {
+  clears <- function(t) {
+    .shape_distance(
+      tip_x + t * dir[1],
+      tip_y + t * dir[2],
+      cx,
+      cy,
+      shape,
+      hw,
+      hh
+    ) >=
+      r
+  }
+  # The distance to the convex shape only grows along `dir` and is at most
+  # t, so the answer is in [r, hi]: double `hi` until it clears, capped for
+  # an edge that runs nearly along the boundary.
+  lo <- 0
+  hi <- r
+  while (!clears(hi) && hi < 16 * r) {
+    lo <- hi
+    hi <- 2 * hi
+  }
+  for (k in seq_len(20)) {
+    mid <- (lo + hi) / 2
+    if (clears(mid)) hi <- mid else lo <- mid
+  }
+  c(tip_x + hi * dir[1], tip_y + hi * dir[2])
+}
+
+# Dash patterns of R's named line types, as hex strings (see ?par).
+.plot_lty_hex <- c(
+  dashed = "44",
+  dotted = "13",
+  dotdash = "1343",
+  longdash = "73",
+  twodash = "2262"
+)
+
+# A line type's on/off dash pattern, in line widths, or NULL for one that
+# isn't dashed (solid, blank, or not recognized).
+.plot_lty_pattern <- function(lty) {
+  if (length(lty) != 1 || is.na(lty)) {
+    return(NULL)
+  }
+  if (is.numeric(lty)) {
+    lty <- c("blank", "solid", names(.plot_lty_hex))[lty + 1]
+    if (is.na(lty)) {
+      return(NULL)
+    }
+  }
+  hex <- if (lty %in% names(.plot_lty_hex)) .plot_lty_hex[[lty]] else lty
+  if (!grepl("^[1-9a-fA-F]+$", hex) || nchar(hex) %% 2 != 0) {
+    return(NULL)
+  }
+  strtoi(strsplit(hex, "", fixed = TRUE)[[1]], 16L)
+}
+
+# The dashes (a list of x, y, id, in mm) of the polyline (px, py) drawn with
+# dash pattern `pattern` (in units of `unit_mm`), stretched or squeezed so
+# the line starts and ends on a whole dash rather than ending on a gap or a
+# dash cut short. At least one period, so a short edge is squeezed to
+# dash-gap-dash rather than drawn as one solid dash.
+.plot_fit_dashes <- function(px, py, pattern, unit_mm) {
+  len <- sum(sqrt(diff(px)^2 + diff(py)^2))
+  dash <- pattern[1] * unit_mm
+  period <- sum(pattern) * unit_mm
+  n <- max(round((len - dash) / period), 1)
+  scale <- len / (n * period + dash)
+  odd <- seq(1, length(pattern), by = 2)
+  on_start <- (cumsum(c(0, pattern))[odd]) * unit_mm
+  on_len <- pattern[odd] * unit_mm
+  starts <- c(outer(on_start, (seq_len(n) - 1) * period, "+"), n * period)
+  ends <- starts + c(rep(on_len, n), dash)
+  starts <- starts * scale
+  ends <- ends * scale
+  out_x <- out_y <- out_id <- vector("list", length(starts))
+  for (k in seq_along(starts)) {
+    piece <- .plot_trim_polyline(px, py, starts[k], len - ends[k])
+    out_x[[k]] <- piece$x
+    out_y[[k]] <- piece$y
+    out_id[[k]] <- rep(k, length(piece$x))
+  }
+  list(x = unlist(out_x), y = unlist(out_y), id = unlist(out_id))
+}
+
+# An edge's shaft along the mm polyline `shaft`. A dashed one is drawn as
+# its fitted dashes (see .plot_fit_dashes()), each a solid line.
+.plot_shaft_grob <- function(shaft, gp) {
+  pattern <- .plot_lty_pattern(gp$lty)
+  len <- sum(sqrt(diff(shaft$x)^2 + diff(shaft$y)^2))
+  if (is.null(pattern) || len <= 0) {
+    return(grid::linesGrob(
+      x = grid::unit(shaft$x, "mm"),
+      y = grid::unit(shaft$y, "mm"),
+      gp = gp
+    ))
+  }
+  # Dash lengths are in line widths of 1/96 inch, at least one line width.
+  lwd <- (gp$lwd %||% 1) * (gp$lex %||% 1)
+  unit_mm <- max(lwd, 1) / 96 * 25.4
+  dashes <- .plot_fit_dashes(shaft$x, shaft$y, pattern, unit_mm)
+  gp$lty <- "solid"
+  grid::polylineGrob(
+    x = grid::unit(dashes$x, "mm"),
+    y = grid::unit(dashes$y, "mm"),
+    id = dashes$id,
+    gp = gp
+  )
 }
 
 # Point (mm) at arc-length fraction `f` along a polyline.

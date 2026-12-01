@@ -599,3 +599,84 @@ test_that("a thick node border stays clear of edge ends", {
   geom <- grid::getGrob(g, "edge.1")$geom_to
   expect_equal(geom$hw, r_drawn + stroke_half_mm)
 })
+
+test_that("open circles clear square and ellipse nodes at a slant", {
+  # Leaving the right side of a square of half-width 5 at 60 degrees: one
+  # radius out along the edge would put the circle 0.5 into the square.
+  dir <- c(cos(pi / 3), sin(pi / 3))
+  cc <- .plot_circle_mark_center(5, 2, dir, 1, 0, 0, "square", 5, 5)
+  expect_equal(
+    .shape_distance(cc[1], cc[2], 0, 0, "square", 5, 5),
+    1,
+    tolerance = 1e-4
+  )
+  expect_equal(cc, c(5, 2) + 2 * dir, tolerance = 1e-4)
+
+  # Head-on into a circle node it sits one radius out.
+  expect_equal(
+    .plot_circle_mark_center(5, 0, c(1, 0), 1, 0, 0, "circle", 5, 5),
+    c(6, 0),
+    tolerance = 1e-4
+  )
+
+  # A point on a wide ellipse's boundary, leaving at a slant.
+  th <- 0.3
+  tip <- c(6 * cos(th), 3 * sin(th))
+  cc <- .plot_circle_mark_center(
+    tip[1],
+    tip[2],
+    c(1, 0),
+    1,
+    0,
+    0,
+    "ellipse",
+    6,
+    3
+  )
+  expect_equal(
+    .shape_distance(cc[1], cc[2], 0, 0, "ellipse", 6, 3),
+    1,
+    tolerance = 1e-3
+  )
+})
+
+test_that("dashes are fitted to start and end on a whole dash", {
+  expect_identical(.plot_lty_pattern("dashed"), c(4L, 4L))
+  expect_identical(.plot_lty_pattern(4), c(1L, 3L, 4L, 3L))
+  expect_identical(.plot_lty_pattern("1F"), c(1L, 15L))
+  expect_null(.plot_lty_pattern("solid"))
+  expect_null(.plot_lty_pattern(0))
+
+  d <- .plot_fit_dashes(c(0, 4, 4), c(0, 0, 6), c(4, 4), 0.3)
+  ends <- split(data.frame(x = d$x, y = d$y), d$id)
+  first <- ends[[1]]
+  last <- ends[[length(ends)]]
+  expect_equal(c(first$x[1], first$y[1]), c(0, 0))
+  expect_equal(c(last$x[nrow(last)], last$y[nrow(last)]), c(4, 6))
+  # Every dash has the same arc length, as does every gap.
+  arc <- function(p) sum(sqrt(diff(p$x)^2 + diff(p$y)^2))
+  k <- length(ends)
+  expect_equal(unname(vapply(ends, arc, numeric(1))), rep(10 / (2 * k - 1), k))
+
+  # A short edge still gets dash-gap-dash.
+  expect_length(unique(.plot_fit_dashes(c(0, 1), c(0, 0), c(4, 4), 0.3)$id), 2)
+})
+
+test_that("dashed edges draw as solid dashes with solid marks", {
+  skip_if_no_julia()
+  grDevices::pdf(NULL)
+  on.exit(grDevices::dev.off(), add = TRUE)
+
+  g <- cgraph("A o-> B", class = "UNKNOWN")
+  print(style_edges(g, lty = "dashed"))
+  grid::grid.force()
+  e <- grid::grid.get("edge.1", grep = TRUE, global = TRUE)
+  if (is.list(e) && !inherits(e, "grob")) {
+    e <- e[[1L]]
+  }
+  kinds <- vapply(e$children, function(k) class(k)[1], character(1))
+  expect_true(all(c("polyline", "polygon", "circle") %in% kinds))
+  for (k in e$children) {
+    expect_identical(k$gp$lty, "solid")
+  }
+})

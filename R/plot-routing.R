@@ -82,6 +82,32 @@
   dist / .shape_boundary_distance(shape, hw, hh, dx / dist, dy / dist)
 }
 
+# Distance from point (px, py) to a node's shape (as in
+# .shape_boundary_distance(), centered at (cx, cy)), 0 inside it. A
+# non-circular ellipse is measured against a 60-gon.
+.shape_distance <- function(px, py, cx, cy, shape, hw, hh) {
+  if (.radial_fraction(px, py, cx, cy, shape, hw, hh) <= 1) {
+    return(0)
+  }
+  if (.plot_is_boxy(shape)) {
+    dx <- max(abs(px - cx) - hw, 0)
+    dy <- max(abs(py - cy) - hh, 0)
+    return(sqrt(dx^2 + dy^2))
+  }
+  if (hw == hh) {
+    return(sqrt((px - cx)^2 + (py - cy)^2) - hw)
+  }
+  theta <- seq(0, 2 * pi, length.out = 61)
+  ax <- cx + hw * cos(theta[-61])
+  ay <- cy + hh * sin(theta[-61])
+  bx <- cx + hw * cos(theta[-1])
+  by <- cy + hh * sin(theta[-1])
+  sx <- bx - ax
+  sy <- by - ay
+  t <- pmax(0, pmin(1, ((px - ax) * sx + (py - ay) * sy) / (sx^2 + sy^2)))
+  min(sqrt((px - ax - t * sx)^2 + (py - ay - t * sy)^2))
+}
+
 # Shared tail end of both bow_edge_path() and route_edge_path(): given a
 # cubic Bezier's four control points, clip it to each endpoint node's shape
 # boundary (by bisecting .radial_fraction() to 1 - see above) and sample it
