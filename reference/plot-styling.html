@@ -66,9 +66,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script><link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c5789e479ce70d6bb277a4391c016ca6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-660c0ccd00ad031bda6988d0de631030.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c5789e479ce70d6bb277a4391c016ca6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -363,7 +363,6 @@ visitors who prefer it, before Quarto reads the stored choice.
 <li><a href="#description" id="toc-description" class="nav-link active" data-scroll-target="#description">Description</a></li>
   <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Usage</a></li>
   <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Arguments</a></li>
-  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Details</a></li>
   <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Value</a></li>
   <li><a href="#node-fields-style_nodes" id="toc-node-fields-style_nodes" class="nav-link" data-scroll-target="#node-fields-style_nodes">Node fields (<code>style_nodes()</code>)</a></li>
   <li><a href="#edge-fields-style_edges" id="toc-edge-fields-style_edges" class="nav-link" data-scroll-target="#edge-fields-style_edges">Edge fields (<code>style_edges()</code>)</a></li>
@@ -392,7 +391,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 <small class="dont-index">Source: <a href="https://github.com/BjarkeHautop/CausalStructures/blob/HEAD/R/plot-compose.R"><code>R/plot-compose.R</code></a></small>
 </p>
 <section id="description" class="level2"><h2 class="anchored" data-anchor-id="description">Description</h2>
-<p>Style a plot built with <code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="./cgraph_plot.html">cgraph_plot</a>()</code> one step at a time. Each function returns the plot, so the steps chain with <code>|&gt;</code>, and the plot is drawn when it is printed. Passing a graph instead of a plot starts one with <code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="./cgraph_plot.html">cgraph_plot</a>()</code>’s defaults.</p>
+<p>Each function adds styling to a plot from <code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="./cgraph_plot.html">cgraph_plot</a>()</code> and returns it, so calls chain with <code>|&gt;</code>. A later call wins over an earlier one, and unset fields use <code><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="./plot_options.html">plot_options</a>()</code>. A graph is plotted with the defaults first. The <a href="https://bjarkehautop.github.io/CausalStructures/vignettes/articles/plot.html">plotting article</a> covers every field with examples.</p>
 </section><section id="usage" class="level2"><h2 class="anchored" data-anchor-id="usage">Usage</h2>
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./plot-styling.html">style_nodes</a></span>(p, ..., <span class="at">nodes =</span> <span class="cn">NULL</span>)</span>
@@ -403,7 +402,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./plot-styling.html">label_nodes</a></span>(p, ...)</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./plot-styling.html">style_edges</a></span>(p, ..., <span class="at">from =</span> <span class="cn">NULL</span>, <span class="at">to =</span> <span class="cn">NULL</span>, <span class="at">type =</span> <span class="cn">NULL</span>)</span></code></pre></div>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./plot-styling.html">style_edges</a></span>(p, ..., <span class="at">edges =</span> <span class="cn">NULL</span>, <span class="at">type =</span> <span class="cn">NULL</span>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </section><section id="arguments" class="level2"><h2 class="anchored" data-anchor-id="arguments">Arguments</h2>
@@ -421,7 +420,7 @@ A plot from <code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href=".
 <code>...</code>
 </td>
 <td>
-Named style fields (see the sections below), or for <code><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./plot-styling.html">label_nodes</a>()</code> the text to draw in each node, named by node, e.g. <code>X = "Exposure"</code>; <code>\n</code> starts a new line. Other nodes show their name.
+Named style fields (see below). For <code><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./plot-styling.html">label_nodes</a>()</code>, the text of each node, e.g. <code>X = "Exposure"</code>.
 </td>
 </tr>
 <tr>
@@ -429,15 +428,15 @@ Named style fields (see the sections below), or for <code><a class="quartodown-t
 <code>nodes</code>
 </td>
 <td>
-Character vector of the nodes to style. <code>NULL</code> (default) styles every node.
+Nodes to style, e.g. <code><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="./node-queries.html">parents</a>(dag, "Y")</code>. <code>NULL</code> (default) styles every node.
 </td>
 </tr>
 <tr>
 <td>
-<code>from</code>, <code>to</code>
+<code>edges</code>
 </td>
 <td>
-Character vectors of nodes. An edge is styled if it joins a node in <code>from</code> to a node in <code>to</code>, in either direction unless <code>type</code> fixes it. <code>NULL</code> (default) allows any node.
+Edges to style, written as in <code><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="./cgraph.html">cgraph</a>()</code>: e.g. <code>K %--&gt;% Y</code> or <code>"K --&gt; Y, X &lt;-&gt; Y"</code>. <code>NULL</code> (default) styles every edge.
 </td>
 </tr>
 <tr>
@@ -445,55 +444,44 @@ Character vectors of nodes. An edge is styled if it joins a node in <code>from</
 <code>type</code>
 </td>
 <td>
-Character vector of edge notations to style, read from a node in <code>from</code> to a node in <code>to</code>: <code>"--&gt;"</code>, <code>"&lt;--"</code>, <code>"---"</code>, <code>"&lt;-&gt;"</code>, <code>"o-&gt;"</code>, <code>"&lt;-o"</code>, <code>"o--"</code>, <code>"--o"</code>, or <code>"o-o"</code>. <code>NULL</code> (default) allows every type. For example, <code>from = "X", type = "--&gt;"</code> styles the edges out of <code>X</code>, and <code>type = "&lt;-&gt;"</code> every bidirected edge.
+Edge types to style, as in <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="./edges.html">edges</a>()</code>, e.g. <code>"&lt;-&gt;"</code>. <code>NULL</code> (default) styles edges of any type.
 </td>
 </tr>
-</tbody></table></section><section id="details" class="level2"><h2 class="anchored" data-anchor-id="details">Details</h2>
-<p>Each call styles only the nodes or edges it selects. A later call wins over an earlier one for the fields both set, and anything left unset uses the defaults of <code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="./plot_options.html">plot_options</a>()</code>. The selectors take node sets, so the results of query functions such as <code><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="./node-queries.html">parents</a>()</code> or <code><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="./adjustment_set.html">adjustment_set</a>()</code> can be passed straight in.</p>
-</section><section id="value" class="level2"><h2 class="anchored" data-anchor-id="value">Value</h2>
+</tbody></table></section><section id="value" class="level2"><h2 class="anchored" data-anchor-id="value">Value</h2>
 <p>The plot, a <code>cgraph_plot</code> object.</p>
 </section><section id="node-fields-style_nodes" class="level2"><h2 class="anchored" data-anchor-id="node-fields-style_nodes">Node fields (<code>style_nodes()</code>)</h2>
 <ul>
 <li>
-<p><code>fill</code>, <code>col</code>: fill and border color.</p>
-</li>
-<li>
-<p><code>lwd</code>, <code>linestyle</code>: border width and line type (any <code>lty</code>).</p>
+<p><code>fill</code>, <code>col</code>, <code>lwd</code>, <code>linestyle</code>: fill and border.</p>
 </li>
 <li>
 <p><code>shape</code>: <code>"circle"</code>, <code>"square"</code>, <code>"ellipse"</code>, or <code>"rect"</code>.</p>
 </li>
 <li>
-<p><code>radius</code>: node size in mm. Unset, nodes fit their labels, with <code>padding</code> mm around the text, times <code>size</code>.</p>
+<p><code>radius</code> (mm), or <code>padding</code> (mm) and <code>size</code> to fit the label.</p>
 </li>
 </ul></section><section id="edge-fields-style_edges" class="level2"><h2 class="anchored" data-anchor-id="edge-fields-style_edges">Edge fields (<code>style_edges()</code>)</h2>
 <ul>
 <li>
-<p><code>col</code>, <code>lwd</code>, <code>lty</code>: line color, width and type.</p>
+<p><code>col</code>, <code>lwd</code>, <code>lty</code>: the line; <code>fill</code>: arrowhead fill (<code>NA</code> for hollow).</p>
 </li>
 <li>
-<p><code>fill</code>: arrowhead fill, by default the edge’s <code>col</code>; <code>NA</code> for hollow.</p>
+<p><code>arrow_size</code>, <code>circle_size</code>, <code>gap</code>: endpoint markers and spacing, in mm.</p>
 </li>
 <li>
-<p><code>arrow_size</code>, <code>circle_size</code>: arrowhead length and endpoint circle radius, in mm. Unset, they are 0.4 and 0.28 times the average node’s marker radius: its <code>radius</code> if set, otherwise the radius of a circle node fitting a one-character label at its font size and <code>padding</code>, times <code>size</code> (so long labels don’t enlarge them).</p>
+<p><code>curvature</code>: how far the edge bows; <code>0</code> turns off automatic routing.</p>
 </li>
 <li>
-<p><code>gap</code>: space in mm between the edge ends and the nodes.</p>
+<p><code>path</code>: waypoints, in layout coordinates.</p>
 </li>
 <li>
-<p><code>curvature</code>: how far the edge bows; positive to the left travelling from its first node to its second, as listed by <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="./edges.html">edges</a>()</code>. <code>0</code> turns off the automatic routing around nodes in the way.</p>
-</li>
-<li>
-<p><code>path</code>: waypoints the edge passes through, in layout coordinates, from the node in <code>from</code> to the node in <code>to</code>: a <code>c(x, y)</code> point, a two-column matrix, a <code>data.frame</code> with <code>x</code> and <code>y</code> columns, or a list of points.</p>
-</li>
-<li>
-<p><code>label</code>: text drawn along the edge, styled with <code>label_col</code>, <code>label_fontsize</code>, <code>label_fontface</code> and <code>label_fontfamily</code>, and placed with <code>label_shift</code> (0 at the edge’s first node to 1 at its second), <code>label_distance</code> (mm from the edge) and <code>label_rotation</code> (degrees; unset, it follows the edge).</p>
+<p><code>label</code>, with <code>label_col</code>, <code>label_fontsize</code>, <code>label_fontface</code>, <code>label_fontfamily</code>, <code>label_shift</code>, <code>label_distance</code> and <code>label_rotation</code>.</p>
 </li>
 </ul></section><section id="text-fields-style_labels-style_title" class="level2"><h2 class="anchored" data-anchor-id="text-fields-style_labels-style_title">Text fields (<code>style_labels()</code>, <code>style_title()</code>)</h2>
 <p><code>col</code>, <code>fontsize</code>, <code>fontface</code>, <code>fontfamily</code>, and <code>cex</code>.</p>
 </section><section id="see-also" class="level2"><h2 class="anchored" data-anchor-id="see-also">See Also</h2>
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="./cgraph_plot.html">cgraph_plot</a>()</code> for the layout and title, <code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="./plot_options.html">plot_options</a>()</code> for the defaults.</p>
-<p>Other plotting: <code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="./cgraph_grob.html">cgraph_grob</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="./cgraph_layout.html">cgraph_layout</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="./cgraph_plot.html">cgraph_plot</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="./cgraph_plot_grid.html">cgraph_plot_grid</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="./plot_default_options.html">plot_default_options</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="./plot_options.html">plot_options</a>()</code></p>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="./cgraph_plot.html">cgraph_plot</a>()</code> for the layout and title, <code><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="./plot_options.html">plot_options</a>()</code> for the defaults.</p>
+<p>Other plotting: <code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="./cgraph_grob.html">cgraph_grob</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="./cgraph_layout.html">cgraph_layout</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="./cgraph_plot.html">cgraph_plot</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="./cgraph_plot_grid.html">cgraph_plot_grid</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="./plot_default_options.html">plot_default_options</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="./plot_options.html">plot_options</a>()</code></p>
 </section><section id="examples" class="level2"><h2 class="anchored" data-anchor-id="examples">Examples</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
@@ -503,7 +491,7 @@ Character vector of edge notations to style, read from a node in <code>from</cod
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./plot-styling.html">style_nodes</a></span>(<span class="at">fill =</span> <span class="st">"lightblue"</span>, <span class="at">nodes =</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="./node-queries.html">parents</a></span>(dag, <span class="st">"Y"</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./plot-styling.html">style_nodes</a></span>(<span class="at">shape =</span> <span class="st">"square"</span>, <span class="at">nodes =</span> <span class="st">"A"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./plot-styling.html">style_edges</a></span>(<span class="at">col =</span> <span class="st">"gray60"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./plot-styling.html">style_edges</a></span>(<span class="at">col =</span> <span class="st">"#DC143C"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">from =</span> <span class="st">"X"</span>, <span class="at">type =</span> <span class="st">"--&gt;"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./plot-styling.html">style_edges</a></span>(<span class="at">col =</span> <span class="st">"#DC143C"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">edges =</span> X <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="./edge-operators.html">%--&gt;%</a></span> M <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="./edge-operators.html">%--&gt;%</a></span> Y) <span class="sc">|&gt;</span></span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./plot-styling.html">style_labels</a></span>(<span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">nodes =</span> <span class="fu">c</span>(<span class="st">"X"</span>, <span class="st">"Y"</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./plot-styling.html">label_nodes</a></span>(<span class="at">X =</span> <span class="st">"Exposure"</span>, <span class="at">Y =</span> <span class="st">"Outcome"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./plot-styling.html">style_title</a></span>(<span class="at">col =</span> <span class="st">"navy"</span>)</span></code></pre></div>
@@ -1364,7 +1352,7 @@ Character vector of edge notations to style, read from a node in <code>from</cod
 <code class="quartodown-tip-sig"><span class="fu">label_nodes</span>(p, ...)</code><span class="quartodown-tip-brief">Style the nodes, edges and labels of a plot</span>
 </div>
 <div data-for="t5">
-<code class="quartodown-tip-sig"><span class="fu">style_edges</span>(p, ..., <span class="at">from</span> <span class="at">=</span> <span class="cn">NULL</span>, <span class="at">to</span> <span class="at">=</span> <span class="cn">NULL</span>, <span class="at">type</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Style the nodes, edges and labels of a plot</span>
+<code class="quartodown-tip-sig"><span class="fu">style_edges</span>(p, ..., <span class="at">edges</span> <span class="at">=</span> <span class="cn">NULL</span>, <span class="at">type</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Style the nodes, edges and labels of a plot</span>
 </div>
 <div data-for="t6">
 <code class="quartodown-tip-sig"><span class="fu">cgraph</span>(
@@ -1388,17 +1376,10 @@ Character vector of edge notations to style, read from a node in <code>from</cod
 <code class="quartodown-tip-sig"><span class="fu">parents</span>(cg, node)</code><span class="quartodown-tip-brief">Node-set queries</span>
 </div>
 <div data-for="t9">
-<code class="quartodown-tip-sig"><span class="fu">plot_options</span>(...)</code><span class="quartodown-tip-brief">Get or set global default plot styles</span>
+<code class="quartodown-tip-sig">lhs <span class="sc">%--&gt;%</span> rhs</code><span class="quartodown-tip-brief">Edge specification operators</span>
 </div>
 <div data-for="t10">
-<code class="quartodown-tip-sig"><span class="fu">adjustment_set</span>(
-  cg,
-  x,
-  y,
-  <span class="at">type</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"optimal"</span>, <span class="st">"parents"</span>, <span class="st">"backdoor"</span>),
-  <span class="at">include</span> <span class="at">=</span> <span class="fu">character</span>(),
-  <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>
-)</code><span class="quartodown-tip-brief">Find an adjustment set</span>
+<code class="quartodown-tip-sig"><span class="fu">plot_options</span>(...)</code><span class="quartodown-tip-brief">Get or set global default plot styles</span>
 </div>
 <div data-for="t11">
 <code class="quartodown-tip-sig"><span class="fu">edges</span>(cg)</code><span class="quartodown-tip-brief">Get all edges in a graph</span>

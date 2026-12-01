@@ -34,10 +34,10 @@ timings(
   "n = 1,000" = children(graphs[[2]], "V500"),
   "n = 10,000" = children(graphs[[3]], "V5000")
 )
-#>   expression median
-#> 1    n = 100 1.25µs
-#> 2  n = 1,000 1.32µs
-#> 3 n = 10,000 1.27µs
+#>   expression   median
+#> 1    n = 100 988.54ns
+#> 2  n = 1,000   1.02µs
+#> 3 n = 10,000 889.06ns
 ```
 
 These primitives keep more involved queries fast too, on graphs with hundreds of nodes and across graph classes:
@@ -55,12 +55,12 @@ timings(
   "minimal_separator" = minimal_separator(dag, x, y),
   "markov_blanket" = markov_blanket(dag, x)
 )
-#>          expression  median
-#> 1 d_separated (DAG) 64.69µs
-#> 2 m_separated (MAG)  9.72µs
-#> 3  topological_sort 34.52µs
-#> 4 minimal_separator 71.85µs
-#> 5    markov_blanket  8.32µs
+#>          expression   median
+#> 1 d_separated (DAG) 175.06µs
+#> 2 m_separated (MAG)   7.82µs
+#> 3  topological_sort  34.45µs
+#> 4 minimal_separator 154.57µs
+#> 5    markov_blanket   7.18µs
 ```
 
 ## Searching for adjustment sets
@@ -106,9 +106,9 @@ cbind(
   sets = n_sets
 )
 #>     expression   median sets
-#> 1 max_size = 2   1.13ms   33
-#> 2 max_size = 3  14.22ms  272
-#> 3 max_size = 4 125.25ms 1537
+#> 1 max_size = 2   1.26ms   33
+#> 2 max_size = 3  15.55ms  272
+#> 3 max_size = 4  129.5ms 1537
 ```
 
 ## Expensive algorithms
@@ -127,9 +127,9 @@ timings(
   iterations = 20
 )
 #>   expression   median
-#> 1     n = 10  66.34µs
-#> 2     n = 20 470.79µs
-#> 3     n = 40   3.91ms
+#> 1     n = 10  65.68µs
+#> 2     n = 20 460.78µs
+#> 3     n = 40   4.02ms
 ```
 
 ### Markov equivalence class enumeration
@@ -159,12 +159,12 @@ timings(
   iterations = 5
 )
 #>              expression  median
-#> 1     count_dags, k = 5 407.9µs
-#> 2     count_dags, k = 7  25.5ms
-#> 3     count_dags, k = 8 199.5ms
-#> 4 enumerate_dags, k = 5 466.2µs
-#> 5 enumerate_dags, k = 7  28.1ms
-#> 6 enumerate_dags, k = 8 386.8ms
+#> 1     count_dags, k = 5 362.6µs
+#> 2     count_dags, k = 7  23.1ms
+#> 3     count_dags, k = 8 186.6ms
+#> 4 enumerate_dags, k = 5 459.6µs
+#> 5 enumerate_dags, k = 7  23.4ms
+#> 6 enumerate_dags, k = 8 417.1ms
 ```
 
 `enumerate_dags()` must materialize every DAG rather than simply count them, so it is slower and uses more memory than `count_dags()`, as the numbers above show. In R, every DAG it returns is also a `cgraph`, so keep the class small, or use `count_dags()` first to check its size.
@@ -192,8 +192,8 @@ timings(
   iterations = 5
 )
 #>   expression   median
-#> 1      k = 3   3.98ms
-#> 2      k = 4 362.81ms
+#> 1      k = 3   1.54ms
+#> 2      k = 4 140.44ms
 ```
 
 With one more node, `k = 5`, the class has 4,457 MAGs among $2^{20}$ candidates, and `enumerate_mags()` takes tens of seconds.

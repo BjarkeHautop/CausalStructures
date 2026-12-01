@@ -66,9 +66,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script><link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c5789e479ce70d6bb277a4391c016ca6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-660c0ccd00ad031bda6988d0de631030.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-c5789e479ce70d6bb277a4391c016ca6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -483,7 +483,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>mpdag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="../../reference/meek_closure.html">meek_closure</a></span>(pdag)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="../../reference/cgraph_plot.html">cgraph_plot</a></span>(mpdag, <span class="at">layout =</span> pos) <span class="sc">|&gt;</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/plot-styling.html">style_edges</a></span>(<span class="at">col =</span> <span class="st">"#DC143C"</span>, <span class="at">lwd =</span> <span class="dv">3</span>, <span class="at">from =</span> <span class="st">"X"</span>, <span class="at">to =</span> <span class="st">"C"</span>)</span></code></pre></div>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/plot-styling.html">style_edges</a></span>(<span class="at">col =</span> <span class="st">"#DC143C"</span>, <span class="at">lwd =</span> <span class="dv">3</span>, <span class="at">edges =</span> X <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> C)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <div class="cell-output-display">
@@ -1472,7 +1472,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 )</code><span class="quartodown-tip-brief">Plot a causal graph</span>
 </div>
 <div data-for="t11">
-<code class="quartodown-tip-sig"><span class="fu">style_edges</span>(p, ..., <span class="at">from</span> <span class="at">=</span> <span class="cn">NULL</span>, <span class="at">to</span> <span class="at">=</span> <span class="cn">NULL</span>, <span class="at">type</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Style the nodes, edges and labels of a plot</span>
+<code class="quartodown-tip-sig"><span class="fu">style_edges</span>(p, ..., <span class="at">edges</span> <span class="at">=</span> <span class="cn">NULL</span>, <span class="at">type</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Style the nodes, edges and labels of a plot</span>
 </div>
 <div data-for="t12">
 <code class="quartodown-tip-sig"><span class="fu">is_cpdag</span>(cg)</code><span class="quartodown-tip-brief">Graph class predicates</span>

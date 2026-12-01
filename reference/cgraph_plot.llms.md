@@ -69,7 +69,7 @@ cgraph_plot(dag, main = "Styled DAG") |>
   style_nodes(fill = "lightblue", col = "navy") |>
   style_nodes(fill = "gold", nodes = "Y") |>
   style_edges(col = "gray40", lwd = 2) |>
-  style_edges(col = "red", lwd = 3, from = "X", to = "M")
+  style_edges(col = "red", lwd = 3, edges = X %-->% M)
 ```
 
 ![](cgraph_plot_files/figure-html/unnamed-chunk-2-4.png)

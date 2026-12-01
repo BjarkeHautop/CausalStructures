@@ -46,7 +46,7 @@ Before a plot is drawn, you can add styling to it step by step, chained with `|>
 cgraph_plot(dag) |>
   style_edges(col = "gray60") |>
   style_nodes(fill = "lightskyblue", nodes = "Y") |>
-  style_edges(col = "#DC143C", lwd = 2, from = "K", to = "Y")
+  style_edges(col = "#DC143C", lwd = 2, edges = K %-->% Y)
 ```
 
 ![](plot_files/figure-html/compose-1.png)
@@ -54,18 +54,19 @@ cgraph_plot(dag) |>
 There are five style functions:
 
 - **[`style_nodes()`](#styling-nodes)** styles the nodes in `nodes`.
-- **[`style_edges()`](#styling-edges)** styles the edges joining a node in `from` to a node in `to`, optionally of a given `type`.
+- **[`style_edges()`](#styling-edges)** styles the edges in `edges`, written as in `cgraph()`, or the edges of a given `type`.
 - **[`style_labels()`](#labels)** styles the node labels in `nodes`, and **`label_nodes()`** sets their text.
 - **[`style_title()`](#titles)** styles the title.
 
 Each call styles only the nodes or edges it selects; leaving out a selector selects everything. If two calls set the same field, the later one wins, so you can start with a style for all edges, as above, and then single some out.
 
-Since the selectors are node sets, you can pass the results of query functions straight in. For example, to highlight the parents of `Y` and dash the edges into it:
+Since `nodes` is a node set, you can pass the results of query functions straight in. `edges` also takes a spec string, which you can build from them. For example, to highlight the parents of `Y` and dash the edges into it:
 
 ``` r
+pa <- parents(dag, "Y")
 cgraph_plot(dag) |>
-  style_nodes(fill = "lightskyblue", nodes = parents(dag, "Y")) |>
-  style_edges(lty = "dashed", to = "Y", type = "-->")
+  style_nodes(fill = "lightskyblue", nodes = pa) |>
+  style_edges(lty = "dashed", edges = paste(pa, "--> Y"))
 ```
 
 ![](plot_files/figure-html/compose-queries-1.png)
@@ -224,18 +225,18 @@ dag |> style_nodes(radius = 6)
 
 ## Styling edges
 
-`style_edges()` selects the edges joining a node in `from` to a node in `to`, in either direction. `type` keeps only the edges with the given notation, read from `from` to `to`, so it also fixes the direction:
+`style_edges()` selects edges written the same way as in `cgraph()`: with the edge operators, or as a spec string. Each edge must be in the graph. `type` selects every edge of the given types, as in the `type` column of `edges()`:
 
 | Call | Styles |
 |----|----|
 | `style_edges(p, ...)` | every edge |
-| `style_edges(p, ..., from = "X")` | every edge touching `X` |
-| `style_edges(p, ..., from = "X", type = "-->")` | the edges out of `X` |
-| `style_edges(p, ..., to = "X", type = "-->")` | the edges into `X` |
-| `style_edges(p, ..., from = "A", to = "X")` | the edges between `A` and `X` |
+| `style_edges(p, ..., edges = A %-->% X)` | the edge `A --> X` |
+| `style_edges(p, ..., edges = A %-->% X %-->% F)` | the edges along the path |
+| `style_edges(p, ..., edges = A %-->% X + K)` | the edges `A --> X` and `A --> K` |
+| `style_edges(p, ..., edges = "A --> X, K --> Y")` | the edges in a spec string |
 | `style_edges(p, ..., type = "<->")` | every bidirected edge |
 
-The notations are `"-->"`, `"<--"`, `"---"`, `"<->"`, `"o->"`, `"<-o"`, `"o--"`, `"--o"`, and `"o-o"`. `style_edges()` takes these fields:
+The types are `"-->"`, `"---"`, `"<->"`, `"o->"`, `"o--"`, and `"o-o"`. `style_edges()` takes these fields:
 
 | Field | Default | Controls |
 |----|----|----|
@@ -287,14 +288,14 @@ dag |> style_edges(gap = 1)
 
 ### Parallel edges
 
-If an `ADMG` has both `X --> Y` and `X <-> Y`, `from = "X", to = "Y"` selects both edges. If you need to distinguish them, add `type`:
+An edge in `edges` is matched with its type, so if an `ADMG` has both `X --> Y` and `X <-> Y`, `X %<->% Y` selects only the bidirected one:
 
 ``` r
 shared <- cgraph("X --> Y, X <-> Y", class = "ADMG")
 
 cgraph_plot(shared) |>
   style_edges(col = "steelblue") |>
-  style_edges(col = "#DC143C", from = "X", to = "Y", type = "<->")
+  style_edges(col = "#DC143C", edges = X %<->% Y)
 ```
 
 ![](plot_files/figure-html/edge-by-type-1.png)
@@ -325,7 +326,7 @@ If you want to disable this automatic routing for a particular edge, you can set
 
 ``` r
 cgraph_plot(detour, layout = list(A = c(0, 0), X = c(1, 0), Y = c(2, 0))) |>
-  style_edges(curvature = 0, from = "A", to = "Y")
+  style_edges(curvature = 0, edges = A %-->% Y)
 ```
 
 ![](plot_files/figure-html/no-routing-1.png)
@@ -338,12 +339,12 @@ Edges are normally drawn as straight lines unless automatic routing is needed. I
 positions <- cgraph_layout(dag, method = "sugiyama")
 
 cgraph_plot(dag, layout = positions) |>
-  style_edges(path = c(4, -1), from = "K", to = "Y")
+  style_edges(path = c(4, -1), edges = K %-->% Y)
 ```
 
 ![](plot_files/figure-html/edge-path-1.png)
 
-For several points, `path` can also be a two-column matrix, a `data.frame` with `x` and `y` columns, or a list of `c(x, y)` points, listed from the node in `from` to the node in `to`.
+For several points, `path` can also be a two-column matrix, a `data.frame` with `x` and `y` columns, or a list of `c(x, y)` points, listed from the edge’s first node to its second (as listed by `edges()`).
 
 ## Labels and titles
 
@@ -397,7 +398,7 @@ Edge labels are set with `style_edges()`, so they select edges in the same way a
 Let’s add a label to the edge `K --> Y`:
 
 ``` r
-dag |> style_edges(label = "hello", from = "K", to = "Y")
+dag |> style_edges(label = "hello", edges = K %-->% Y)
 ```
 
 ![](plot_files/figure-html/edge-label-1.png)
@@ -407,7 +408,7 @@ By default, the label follows the edge’s angle. You can use `label_shift` and 
 ``` r
 cgraph_plot(dag) |>
   style_edges(label_shift = 0.75, label_distance = 4) |>
-  style_edges(label = "hi", from = "K", to = "Y")
+  style_edges(label = "hi", edges = K %-->% Y)
 ```
 
 ![](plot_files/figure-html/edge-label-shift-1.png)
@@ -421,10 +422,9 @@ cgraph_plot(dag) |>
     label_rotation = 0,
     label_distance = 6,
     label_col = "#DC143C",
-    from = "A",
-    to = "X"
+    edges = A %-->% X
   ) |>
-  style_edges(label = "follows", from = "K", to = "Y")
+  style_edges(label = "follows", edges = K %-->% Y)
 ```
 
 ![](plot_files/figure-html/edge-label-rotation-1.png)
@@ -533,9 +533,9 @@ cgraph_plot(pag, layout = "stress", main = "A cool PAG") |>
   style_nodes(fill = "gold", col = "darkorange", nodes = "Y") |>
   style_nodes(shape = "square", linestyle = "dashed", nodes = "K") |>
   style_edges(col = "darkslategray") |>
-  style_edges(col = "royalblue", lty = "dashed", type = c("o->", "<-o")) |>
-  style_edges(curvature = 0.3, from = "K", to = "Y") |>
-  style_edges(label = "cool", from = "K", to = "X") |>
+  style_edges(col = "royalblue", lty = "dashed", type = "o->") |>
+  style_edges(curvature = 0.3, edges = K %-->% Y) |>
+  style_edges(label = "cool", edges = K %o->% X) |>
   style_labels(col = "navy", nodes = "X") |>
   style_labels(col = "saddlebrown", nodes = "Y") |>
   style_title(fontsize = 18, col = "navy")

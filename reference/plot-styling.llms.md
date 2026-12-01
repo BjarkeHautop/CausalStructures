@@ -4,7 +4,7 @@ Source: [`R/plot-compose.R`](https://github.com/BjarkeHautop/CausalStructures/bl
 
 ## Description
 
-Style a plot built with [`cgraph_plot()`](cgraph_plot.llms.md) one step at a time. Each function returns the plot, so the steps chain with `|>`, and the plot is drawn when it is printed. Passing a graph instead of a plot starts one with [`cgraph_plot()`](cgraph_plot.llms.md)’s defaults.
+Each function adds styling to a plot from [`cgraph_plot()`](cgraph_plot.llms.md) and returns it, so calls chain with `|>`. A later call wins over an earlier one, and unset fields use [`plot_options()`](plot_options.llms.md). A graph is plotted with the defaults first. The [plotting article](https://bjarkehautop.github.io/CausalStructures/vignettes/articles/plot.html) covers every field with examples.
 
 ## Usage
 
@@ -17,7 +17,7 @@ style_title(p, ...)
 
 label_nodes(p, ...)
 
-style_edges(p, ..., from = NULL, to = NULL, type = NULL)
+style_edges(p, ..., edges = NULL, type = NULL)
 ```
 
 ## Arguments
@@ -25,14 +25,10 @@ style_edges(p, ..., from = NULL, to = NULL, type = NULL)
 |  |  |
 |----|----|
 | `p` | A plot from [`cgraph_plot()`](cgraph_plot.llms.md), or a graph created with [`cgraph()`](cgraph.llms.md). |
-| `...` | Named style fields (see the sections below), or for `label_nodes()` the text to draw in each node, named by node, e.g. `X = "Exposure"`; `\n` starts a new line. Other nodes show their name. |
-| `nodes` | Character vector of the nodes to style. `NULL` (default) styles every node. |
-| `from`, `to` | Character vectors of nodes. An edge is styled if it joins a node in `from` to a node in `to`, in either direction unless `type` fixes it. `NULL` (default) allows any node. |
-| `type` | Character vector of edge notations to style, read from a node in `from` to a node in `to`: `"-->"`, `"<--"`, `"---"`, `"<->"`, `"o->"`, `"<-o"`, `"o--"`, `"--o"`, or `"o-o"`. `NULL` (default) allows every type. For example, `from = "X", type = "-->"` styles the edges out of `X`, and `type = "<->"` every bidirected edge. |
-
-## Details
-
-Each call styles only the nodes or edges it selects. A later call wins over an earlier one for the fields both set, and anything left unset uses the defaults of [`plot_options()`](plot_options.llms.md). The selectors take node sets, so the results of query functions such as [`parents()`](node-queries.llms.md) or [`adjustment_set()`](adjustment_set.llms.md) can be passed straight in.
+| `...` | Named style fields (see below). For `label_nodes()`, the text of each node, e.g. `X = "Exposure"`. |
+| `nodes` | Nodes to style, e.g. `parents(dag, "Y")`. `NULL` (default) styles every node. |
+| `edges` | Edges to style, written as in [`cgraph()`](cgraph.llms.md): e.g. `K %-->% Y` or `"K --> Y, X <-> Y"`. `NULL` (default) styles every edge. |
+| `type` | Edge types to style, as in [`edges()`](edges.llms.md), e.g. `"<->"`. `NULL` (default) styles edges of any type. |
 
 ## Value
 
@@ -40,29 +36,23 @@ The plot, a `cgraph_plot` object.
 
 ## Node fields (`style_nodes()`)
 
-- `fill`, `col`: fill and border color.
-
-- `lwd`, `linestyle`: border width and line type (any `lty`).
+- `fill`, `col`, `lwd`, `linestyle`: fill and border.
 
 - `shape`: `"circle"`, `"square"`, `"ellipse"`, or `"rect"`.
 
-- `radius`: node size in mm. Unset, nodes fit their labels, with `padding` mm around the text, times `size`.
+- `radius` (mm), or `padding` (mm) and `size` to fit the label.
 
 ## Edge fields (`style_edges()`)
 
-- `col`, `lwd`, `lty`: line color, width and type.
+- `col`, `lwd`, `lty`: the line; `fill`: arrowhead fill (`NA` for hollow).
 
-- `fill`: arrowhead fill, by default the edge’s `col`; `NA` for hollow.
+- `arrow_size`, `circle_size`, `gap`: endpoint markers and spacing, in mm.
 
-- `arrow_size`, `circle_size`: arrowhead length and endpoint circle radius, in mm. Unset, they are 0.4 and 0.28 times the average node’s marker radius: its `radius` if set, otherwise the radius of a circle node fitting a one-character label at its font size and `padding`, times `size` (so long labels don’t enlarge them).
+- `curvature`: how far the edge bows; `0` turns off automatic routing.
 
-- `gap`: space in mm between the edge ends and the nodes.
+- `path`: waypoints, in layout coordinates.
 
-- `curvature`: how far the edge bows; positive to the left travelling from its first node to its second, as listed by [`edges()`](edges.llms.md). `0` turns off the automatic routing around nodes in the way.
-
-- `path`: waypoints the edge passes through, in layout coordinates, from the node in `from` to the node in `to`: a `c(x, y)` point, a two-column matrix, a `data.frame` with `x` and `y` columns, or a list of points.
-
-- `label`: text drawn along the edge, styled with `label_col`, `label_fontsize`, `label_fontface` and `label_fontfamily`, and placed with `label_shift` (0 at the edge’s first node to 1 at its second), `label_distance` (mm from the edge) and `label_rotation` (degrees; unset, it follows the edge).
+- `label`, with `label_col`, `label_fontsize`, `label_fontface`, `label_fontfamily`, `label_shift`, `label_distance` and `label_rotation`.
 
 ## Text fields (`style_labels()`, `style_title()`)
 
@@ -83,7 +73,7 @@ cgraph_plot(dag, main = "Mediation") |>
   style_nodes(fill = "lightblue", nodes = parents(dag, "Y")) |>
   style_nodes(shape = "square", nodes = "A") |>
   style_edges(col = "gray60") |>
-  style_edges(col = "#DC143C", lwd = 2, from = "X", type = "-->") |>
+  style_edges(col = "#DC143C", lwd = 2, edges = X %-->% M %-->% Y) |>
   style_labels(fontface = "bold", nodes = c("X", "Y")) |>
   label_nodes(X = "Exposure", Y = "Outcome") |>
   style_title(col = "navy")

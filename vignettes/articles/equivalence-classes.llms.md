@@ -90,7 +90,7 @@ plot(pdag, layout = pos)
 ``` r
 mpdag <- meek_closure(pdag)
 cgraph_plot(mpdag, layout = pos) |>
-  style_edges(col = "#DC143C", lwd = 3, from = "X", to = "C")
+  style_edges(col = "#DC143C", lwd = 3, edges = X %-->% C)
 ```
 
 ![](equivalence-classes_files/figure-html/meek-closure-1.png)
