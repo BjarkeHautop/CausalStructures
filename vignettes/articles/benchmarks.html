@@ -85,9 +85,9 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script><link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c5789e479ce70d6bb277a4391c016ca6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-660c0ccd00ad031bda6988d0de631030.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-c5789e479ce70d6bb277a4391c016ca6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -361,7 +361,14 @@ window.Quarto = {
  <span class="menu-text">Articles</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-articles">
-<li>
+<li class="dropdown-header">Tutorials</li>
+        <li>
+    <a class="dropdown-item" href="../../vignettes/articles/why-causal-graphs.html">
+ <span class="dropdown-text">Why Causal Graphs?</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Guides</li>
+        <li>
     <a class="dropdown-item" href="../../vignettes/articles/graph-classes.html">
  <span class="dropdown-text">Graph Classes</span></a>
   </li>  
@@ -377,18 +384,26 @@ window.Quarto = {
     <a class="dropdown-item" href="../../vignettes/articles/pag-causal-effects.html">
  <span class="dropdown-text">PAG Causal Effects</span></a>
   </li>  
-        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../../vignettes/articles/plot.html">
  <span class="dropdown-text">Plotting Causal Graphs</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Explanations</li>
         <li>
     <a class="dropdown-item" href="../../vignettes/articles/benchmarks.html">
  <span class="dropdown-text">Benchmarks</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../vignettes/articles/design.html">
+ <span class="dropdown-text">Design</span></a>
+  </li>  
     </ul>
 </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../NEWS.html"> 
+<span class="menu-text">Changelog</span></a>
+  </li>  
 </ul>
 </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -404,7 +419,7 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">On this page</h2>
    
   <ul>
-<li><a href="#how-graphs-are-stored" id="toc-how-graphs-are-stored" class="nav-link active" data-scroll-target="#how-graphs-are-stored">How graphs are stored</a></li>
+<li><a href="#constructing-graphs" id="toc-constructing-graphs" class="nav-link active" data-scroll-target="#constructing-graphs">Constructing graphs</a></li>
   <li><a href="#queries-stay-fast-as-graphs-grow" id="toc-queries-stay-fast-as-graphs-grow" class="nav-link" data-scroll-target="#queries-stay-fast-as-graphs-grow">Queries stay fast as graphs grow</a></li>
   <li><a href="#searching-for-adjustment-sets" id="toc-searching-for-adjustment-sets" class="nav-link" data-scroll-target="#searching-for-adjustment-sets">Searching for adjustment sets</a></li>
   <li>
@@ -437,10 +452,7 @@ window.Quarto = {
 </header><p class="source-note">
 <small class="dont-index">Source: <a href="https://github.com/BjarkeHautop/CausalStructures/blob/HEAD/vignettes/articles/benchmarks.qmd"><code>vignettes/articles/benchmarks.qmd</code></a></small>
 </p>
-<section id="how-graphs-are-stored" class="level2"><h2 class="anchored" data-anchor-id="how-graphs-are-stored">How graphs are stored</h2>
-<p>Every graph in CausalStructures precomputes and stores each node’s parents, children, spouses, and neighbors directly, so <code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="../../reference/node-queries.html">parents</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/node-queries.html">children</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="../../reference/node-queries.html">spouses</a>()</code>, and <code><a class="quartodown-tip-ref" data-quartodown-tip="t16" href="../../reference/neighbors.html">neighbors</a>()</code> are effectively <span class="math inline">\(O(1)\)</span> lookups rather than scans over the whole edge set. Many higher-level algorithms, including <code><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/d_separated.html">d_separated</a>()</code>/<code><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/m_separated.html">m_separated</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="../../reference/minimal_separator.html">minimal_separator</a>()</code>, and adjustment-set search, are built on these primitive operations, so their performance depends directly on the efficiency of these basic queries.</p>
-<p>This is the same idea <a href="https://juliagraphs.org/Graphs.jl/stable/">Graphs.jl</a> uses for directed graphs. A <code>SimpleDiGraph</code> stores both the children and the parents of each node, so both can be looked up directly. CausalStructures extends it to every graph class by giving each node one <em>bucket</em> per kind of neighbor the class allows. A DAG has two buckets (parents and children), an ADMG three (parents, spouses, children), and a PAG nine, one for each pair of edge marks such as <code>o-&gt;</code> or <code>&lt;-o</code>. A query for “the spouses of <code>X</code>” then reads one bucket instead of filtering all of <code>X</code>’s edges by type.</p>
-<p>The buckets are stored in a packed compressed sparse row (CSR) format, i.e. a single vector holding the neighbors of every node, with offsets marking where each node’s buckets start. This uses less memory than storing a separate vector per node, and queries are equally fast. The downside is that a graph cannot be modified in place, so <code><a class="quartodown-tip-ref" data-quartodown-tip="t17" href="../../reference/edge-mutation.html">add_edges</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t18" href="../../reference/edge-mutation.html">remove_edges</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t19" href="../../reference/node-mutation.html">add_nodes</a>()</code>, and <code><a class="quartodown-tip-ref" data-quartodown-tip="t20" href="../../reference/node-mutation.html">remove_nodes</a>()</code> construct a new graph<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. When making several changes, pass them in one call, e.g. <code><a class="quartodown-tip-ref" data-quartodown-tip="t17" href="../../reference/edge-mutation.html">add_edges</a>(g, A %--&gt;% B, B %--&gt;% C)</code>.</p>
+<p>This page shows how long some common operations take. Queries such as <code><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="../../reference/node-queries.html">children</a>()</code> or <code><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="../../reference/d_separated.html">d_separated</a>()</code> stay fast as graphs grow. Functions that search over many candidate sets or many graphs, such as <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/all_adjustment_sets.html">all_adjustment_sets</a>()</code> or <code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="../../reference/equivalence.html">enumerate_dags</a>()</code>, get slower quickly as the problem grows. For how graphs are stored, and why that makes queries fast, see <a href="../../vignettes/articles/design.html#how-graphs-are-stored">How CausalStructures.jl stores graphs</a>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<a href="https://bjarkehautop.github.io/CausalStructures/">CausalStructures</a>)</span>
@@ -454,180 +466,210 @@ window.Quarto = {
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
-</section><section id="queries-stay-fast-as-graphs-grow" class="level2"><h2 class="anchored" data-anchor-id="queries-stay-fast-as-graphs-grow">Queries stay fast as graphs grow</h2>
-<p>Single-hop queries such as <code><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/node-queries.html">children</a>()</code> are just slice lookups, so their runtime is essentially unchanged whether the graph has 100 nodes or 10,000:</p>
+<section id="constructing-graphs" class="level2"><h2 class="anchored" data-anchor-id="constructing-graphs">Constructing graphs</h2>
+<p>Every graph is validated when it is constructed, and how long that takes depends a lot on the class. Here we build a 100-node DAG and a 100-node PAG from a string, each with and without validation (<code>validate = FALSE</code>):</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>graphs <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">10000</span>), \(n) {</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/generate_graph.html">generate_graph</a></span>(n, <span class="at">p =</span> <span class="dv">5</span> <span class="sc">/</span> n, <span class="at">seed =</span> <span class="dv">1</span>)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">timings</span>(</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"n = 100"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/node-queries.html">children</a></span>(graphs[[<span class="dv">1</span>]], <span class="st">"V50"</span>),</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"n = 1,000"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/node-queries.html">children</a></span>(graphs[[<span class="dv">2</span>]], <span class="st">"V500"</span>),</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"n = 10,000"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/node-queries.html">children</a></span>(graphs[[<span class="dv">3</span>]], <span class="st">"V5000"</span>)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   expression   median</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1    n = 100 988.54ns</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2  n = 1,000   1.02µs</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 n = 10,000 889.06ns</span></span></code></pre></div>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The edges of a graph as a spec string, with every node listed</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>spec_of <span class="ot">&lt;-</span> <span class="cf">function</span>(g) {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  e <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/edges.html">edges</a></span>(g)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste</span>(<span class="fu">c</span>(<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/graph-queries.html">nodes</a></span>(g), <span class="fu">paste</span>(e<span class="sc">$</span>from, e<span class="sc">$</span>type, e<span class="sc">$</span>to)), <span class="at">collapse =</span> <span class="st">", "</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>dag_spec <span class="ot">&lt;-</span> <span class="fu">spec_of</span>(<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/generate_graph.html">generate_graph</a></span>(<span class="dv">100</span>, <span class="at">p =</span> <span class="fl">0.05</span>, <span class="at">seed =</span> <span class="dv">1</span>))</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>pag_spec <span class="ot">&lt;-</span> <span class="fu">spec_of</span>(</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/generate_graph.html">generate_graph</a></span>(<span class="dv">100</span>, <span class="at">p =</span> <span class="fl">0.05</span>, <span class="at">class =</span> <span class="st">"PAG"</span>, <span class="at">latents =</span> <span class="dv">10</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="fu">timings</span>(</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">"DAG"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/cgraph.html">cgraph</a></span>(<span class="at">spec =</span> dag_spec),</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="st">"DAG, validate = FALSE"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/cgraph.html">cgraph</a></span>(<span class="at">spec =</span> dag_spec, <span class="at">validate =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">"PAG"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/cgraph.html">cgraph</a></span>(<span class="at">spec =</span> pag_spec, <span class="at">class =</span> <span class="st">"PAG"</span>),</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="st">"PAG, validate = FALSE"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/cgraph.html">cgraph</a></span>(<span class="at">spec =</span> pag_spec, <span class="at">class =</span> <span class="st">"PAG"</span>, <span class="at">validate =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">iterations =</span> <span class="dv">20</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;              expression  median</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1                   DAG 386.4µs</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 DAG, validate = FALSE 341.5µs</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3                   PAG  18.4ms</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 PAG, validate = FALSE 227.9µs</span></span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+</div>
+<p>Checking that a DAG has no cycles is cheap. Checking a PAG is much more work: it builds a MAG from the PAG and checks that converting that MAG back gives the same PAG. This dominates the construction time. Without validation, both graphs are built in about the time it takes to read the string. Only skip validation for graphs you know are valid, see <code><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/cgraph.html">cgraph</a>()</code>.</p>
+</section><section id="queries-stay-fast-as-graphs-grow" class="level2"><h2 class="anchored" data-anchor-id="queries-stay-fast-as-graphs-grow">Queries stay fast as graphs grow</h2>
+<p>Single-hop queries such as <code><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="../../reference/node-queries.html">children</a>()</code> are just slice lookups, so their runtime is essentially unchanged whether the graph has 100 nodes or 10,000:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>graphs <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">10000</span>), \(n) {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/generate_graph.html">generate_graph</a></span>(n, <span class="at">p =</span> <span class="dv">5</span> <span class="sc">/</span> n, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">timings</span>(</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"n = 100"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="../../reference/node-queries.html">children</a></span>(graphs[[<span class="dv">1</span>]], <span class="st">"V50"</span>),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"n = 1,000"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="../../reference/node-queries.html">children</a></span>(graphs[[<span class="dv">2</span>]], <span class="st">"V500"</span>),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"n = 10,000"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="../../reference/node-queries.html">children</a></span>(graphs[[<span class="dv">3</span>]], <span class="st">"V5000"</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   expression median</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1    n = 100 1.35µs</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2  n = 1,000 1.38µs</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 n = 10,000 1.51µs</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
 <p>These primitives keep more involved queries fast too, on graphs with hundreds of nodes and across graph classes:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>dag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/generate_graph.html">generate_graph</a></span>(<span class="dv">500</span>, <span class="at">p =</span> <span class="fl">0.1</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>mag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/generate_graph.html">generate_graph</a></span>(<span class="dv">500</span>, <span class="at">p =</span> <span class="fl">0.01</span>, <span class="at">class =</span> <span class="st">"MAG"</span>, <span class="at">latents =</span> <span class="dv">20</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">"V10"</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="st">"V290"</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">timings</span>(</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"d_separated (DAG)"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/d_separated.html">d_separated</a></span>(dag, x, y),</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"m_separated (MAG)"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/m_separated.html">m_separated</a></span>(mag, x, y),</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"topological_sort"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="../../reference/graph-queries.html">topological_sort</a></span>(dag),</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"minimal_separator"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="../../reference/minimal_separator.html">minimal_separator</a></span>(dag, x, y),</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"markov_blanket"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/markov_blanket.html">markov_blanket</a></span>(dag, x)</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          expression   median</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 d_separated (DAG) 175.06µs</span></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 m_separated (MAG)   7.82µs</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3  topological_sort  34.45µs</span></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 minimal_separator 154.57µs</span></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5    markov_blanket   7.18µs</span></span></code></pre></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>dag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/generate_graph.html">generate_graph</a></span>(<span class="dv">500</span>, <span class="at">p =</span> <span class="fl">0.1</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>mag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/generate_graph.html">generate_graph</a></span>(<span class="dv">500</span>, <span class="at">p =</span> <span class="fl">0.01</span>, <span class="at">class =</span> <span class="st">"MAG"</span>, <span class="at">latents =</span> <span class="dv">20</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">"V10"</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="st">"V290"</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">timings</span>(</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"d_separated (DAG)"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="../../reference/d_separated.html">d_separated</a></span>(dag, x, y),</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"m_separated (MAG)"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/m_separated.html">m_separated</a></span>(mag, x, y),</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"topological_sort"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/graph-queries.html">topological_sort</a></span>(dag),</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"minimal_separator"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="../../reference/minimal_separator.html">minimal_separator</a></span>(dag, x, y),</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"markov_blanket"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="../../reference/markov_blanket.html">markov_blanket</a></span>(dag, x)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          expression median</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 d_separated (DAG) 74.3µs</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 m_separated (MAG) 13.3µs</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3  topological_sort 34.4µs</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 minimal_separator 70.8µs</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5    markov_blanket 12.3µs</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
 </section><section id="searching-for-adjustment-sets" class="level2"><h2 class="anchored" data-anchor-id="searching-for-adjustment-sets">Searching for adjustment sets</h2>
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t21" href="../../reference/all_backdoor_sets.html">all_backdoor_sets</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/all_adjustment_sets.html">all_adjustment_sets</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t22" href="../../reference/all_iv_sets.html">all_iv_sets</a>()</code>, and <code><a class="quartodown-tip-ref" data-quartodown-tip="t23" href="../../reference/all_frontdoor_sets.html">all_frontdoor_sets</a>()</code> search subsets of the candidate universe up to <code>max_size</code>, checking each one against the relevant validity criterion. Consequently, the runtime grows exponentially with <code>max_size</code>:</p>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t16" href="../../reference/all_backdoor_sets.html">all_backdoor_sets</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/all_adjustment_sets.html">all_adjustment_sets</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t17" href="../../reference/all_iv_sets.html">all_iv_sets</a>()</code>, and <code><a class="quartodown-tip-ref" data-quartodown-tip="t18" href="../../reference/all_frontdoor_sets.html">all_frontdoor_sets</a>()</code> search subsets of the candidate universe up to <code>max_size</code>, checking each one against the relevant validity criterion. Consequently, the runtime grows exponentially with <code>max_size</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>admg <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/generate_graph.html">generate_graph</a></span>(<span class="dv">35</span>, <span class="at">p =</span> <span class="fl">0.15</span>, <span class="at">class =</span> <span class="st">"ADMG"</span>, <span class="at">latents =</span> <span class="dv">8</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">"V3"</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="st">"V33"</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>sizes <span class="ot">&lt;-</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">4</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>n_sets <span class="ot">&lt;-</span> <span class="fu">vapply</span>(</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  sizes,</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  \(ms) <span class="fu">length</span>(<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/all_adjustment_sets.html">all_adjustment_sets</a></span>(admg, x, y, <span class="at">minimal =</span> <span class="cn">FALSE</span>, <span class="at">max_size =</span> ms)),</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">integer</span>(<span class="dv">1</span>)</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="fu">cbind</span>(</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">timings</span>(</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"max_size = 2"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/all_adjustment_sets.html">all_adjustment_sets</a></span>(</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>      admg,</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>      x,</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>      y,</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>      <span class="at">minimal =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">max_size =</span> <span class="dv">2</span></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"max_size = 3"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/all_adjustment_sets.html">all_adjustment_sets</a></span>(</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>      admg,</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>      x,</span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>      y,</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>      <span class="at">minimal =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>      <span class="at">max_size =</span> <span class="dv">3</span></span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">"max_size = 4"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="../../reference/all_adjustment_sets.html">all_adjustment_sets</a></span>(</span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>      admg,</span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>      x,</span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>      y,</span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>      <span class="at">minimal =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>      <span class="at">max_size =</span> <span class="dv">4</span></span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">iterations =</span> <span class="dv">20</span></span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">sets =</span> n_sets</span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     expression   median sets</span></span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 max_size = 2   1.26ms   33</span></span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 max_size = 3  15.55ms  272</span></span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 max_size = 4  129.5ms 1537</span></span></code></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>admg <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/generate_graph.html">generate_graph</a></span>(<span class="dv">35</span>, <span class="at">p =</span> <span class="fl">0.15</span>, <span class="at">class =</span> <span class="st">"ADMG"</span>, <span class="at">latents =</span> <span class="dv">8</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">"V3"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="st">"V33"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>sizes <span class="ot">&lt;-</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">4</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>n_sets <span class="ot">&lt;-</span> <span class="fu">vapply</span>(</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  sizes,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  \(ms) <span class="fu">length</span>(<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/all_adjustment_sets.html">all_adjustment_sets</a></span>(admg, x, y, <span class="at">minimal =</span> <span class="cn">FALSE</span>, <span class="at">max_size =</span> ms)),</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">integer</span>(<span class="dv">1</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="fu">cbind</span>(</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">timings</span>(</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"max_size = 2"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/all_adjustment_sets.html">all_adjustment_sets</a></span>(</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>      admg,</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>      x,</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>      y,</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>      <span class="at">minimal =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">max_size =</span> <span class="dv">2</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"max_size = 3"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/all_adjustment_sets.html">all_adjustment_sets</a></span>(</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>      admg,</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>      x,</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>      y,</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>      <span class="at">minimal =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>      <span class="at">max_size =</span> <span class="dv">3</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">"max_size = 4"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/all_adjustment_sets.html">all_adjustment_sets</a></span>(</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>      admg,</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>      x,</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>      y,</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>      <span class="at">minimal =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>      <span class="at">max_size =</span> <span class="dv">4</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">iterations =</span> <span class="dv">20</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">sets =</span> n_sets</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     expression   median sets</span></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 max_size = 2   1.08ms   33</span></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 max_size = 3  13.61ms  272</span></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 max_size = 4  117.9ms 1537</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
 </section><section id="expensive-algorithms" class="level2"><h2 class="anchored" data-anchor-id="expensive-algorithms">Expensive algorithms</h2>
-<p>Here we will show the performance of some of the most expensive algorithms.</p>
+<p>Here we show the runtime of some of the most expensive algorithms, and how it grows with the size of the problem.</p>
 <section id="exact-uniform-dag-sampling" class="level3"><h3 class="anchored" data-anchor-id="exact-uniform-dag-sampling">Exact uniform DAG sampling</h3>
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/generate_graph.html">generate_graph</a>()</code> uses an Erdős–Rényi model: it samples each edge independently, which is cheap regardless of <code>n</code> but is not uniform over the space of DAGs. <code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="../../reference/uniform_dag.html">uniform_dag</a>()</code> instead draws exactly uniformly from all labeled DAGs on <code>n</code> nodes using the recursive enumeration algorithm of <span class="citation" data-cites="kuipers2015uniform">Kuipers and Moffa (<a href="#ref-kuipers2015uniform" role="doc-biblioref">2015</a>)</span>:<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/generate_graph.html">generate_graph</a>()</code> uses an Erdős–Rényi model: it samples each edge independently, which is cheap regardless of <code>n</code> but is not uniform over the space of DAGs. <code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/uniform_dag.html">uniform_dag</a>()</code> instead draws exactly uniformly from all labeled DAGs on <code>n</code> nodes using the recursive enumeration algorithm of <span class="citation" data-cites="kuipers2015uniform">Kuipers and Moffa (<a href="#ref-kuipers2015uniform" role="doc-biblioref">2015</a>)</span>:<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">timings</span>(</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"n = 10"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="../../reference/uniform_dag.html">uniform_dag</a></span>(<span class="dv">10</span>, <span class="at">seed =</span> <span class="dv">1</span>),</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"n = 20"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="../../reference/uniform_dag.html">uniform_dag</a></span>(<span class="dv">20</span>, <span class="at">seed =</span> <span class="dv">1</span>),</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"n = 40"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="../../reference/uniform_dag.html">uniform_dag</a></span>(<span class="dv">40</span>, <span class="at">seed =</span> <span class="dv">1</span>),</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">iterations =</span> <span class="dv">20</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   expression   median</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     n = 10  65.68µs</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     n = 20 460.78µs</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3     n = 40   4.02ms</span></span></code></pre></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">timings</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"n = 10"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/uniform_dag.html">uniform_dag</a></span>(<span class="dv">10</span>, <span class="at">seed =</span> <span class="dv">1</span>),</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"n = 20"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/uniform_dag.html">uniform_dag</a></span>(<span class="dv">20</span>, <span class="at">seed =</span> <span class="dv">1</span>),</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"n = 40"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/uniform_dag.html">uniform_dag</a></span>(<span class="dv">40</span>, <span class="at">seed =</span> <span class="dv">1</span>),</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">iterations =</span> <span class="dv">20</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   expression   median</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     n = 10  64.05µs</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     n = 20 442.18µs</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3     n = 40   3.91ms</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
 </section><section id="markov-equivalence-class-enumeration" class="level3"><h3 class="anchored" data-anchor-id="markov-equivalence-class-enumeration">Markov equivalence class enumeration</h3>
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/equivalence.html">count_dags</a>()</code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/equivalence.html">enumerate_dags</a>()</code> operate on a CPDAG, PDAG, or MPDAG by considering every DAG in its Markov equivalence class. The size of that class grows combinatorially with the number of undirected edges. For example, a clique on <span class="math inline">\(k\)</span> nodes has <span class="math inline">\(k!\)</span> consistent orientations, so the class can grow very large very quickly:</p>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/equivalence.html">count_dags</a>()</code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="../../reference/equivalence.html">enumerate_dags</a>()</code> operate on a CPDAG, PDAG, or MPDAG by considering every DAG in its Markov equivalence class. The size of that class grows combinatorially with the number of undirected edges. For example, a clique on <span class="math inline">\(k\)</span> nodes has <span class="math inline">\(k!\)</span> consistent orientations, so the class can grow very large very quickly:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A PDAG whose k nodes are all joined by undirected edges</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>clique <span class="ot">&lt;-</span> <span class="cf">function</span>(k) {</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  pairs <span class="ot">&lt;-</span> utils<span class="sc">::</span><span class="fu">combn</span>(<span class="fu">paste0</span>(<span class="st">"V"</span>, <span class="fu">seq_len</span>(k)), <span class="dv">2</span>)</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="../../reference/cgraph.html">cgraph</a></span>(</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">spec =</span> <span class="fu">paste</span>(pairs[<span class="dv">1</span>, ], <span class="st">"---"</span>, pairs[<span class="dv">2</span>, ], <span class="at">collapse =</span> <span class="st">", "</span>),</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">class =</span> <span class="st">"PDAG"</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>cliques <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">8</span>), clique)</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="fu">vapply</span>(cliques, count_dags, <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]   120  5040 40320</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="fu">timings</span>(</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">"count_dags, k = 5"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/equivalence.html">count_dags</a></span>(cliques[[<span class="dv">1</span>]]),</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="st">"count_dags, k = 7"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/equivalence.html">count_dags</a></span>(cliques[[<span class="dv">2</span>]]),</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="st">"count_dags, k = 8"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/equivalence.html">count_dags</a></span>(cliques[[<span class="dv">3</span>]]),</span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  <span class="st">"enumerate_dags, k = 5"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/equivalence.html">enumerate_dags</a></span>(cliques[[<span class="dv">1</span>]]),</span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  <span class="st">"enumerate_dags, k = 7"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/equivalence.html">enumerate_dags</a></span>(cliques[[<span class="dv">2</span>]]),</span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  <span class="st">"enumerate_dags, k = 8"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/equivalence.html">enumerate_dags</a></span>(cliques[[<span class="dv">3</span>]]),</span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">iterations =</span> <span class="dv">5</span></span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;              expression  median</span></span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     count_dags, k = 5 362.6µs</span></span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     count_dags, k = 7  23.1ms</span></span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3     count_dags, k = 8 186.6ms</span></span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 enumerate_dags, k = 5 459.6µs</span></span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 enumerate_dags, k = 7  23.4ms</span></span>
-<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 enumerate_dags, k = 8 417.1ms</span></span></code></pre></div>
-<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
-</div>
-</div>
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/equivalence.html">enumerate_dags</a>()</code> must materialize every DAG rather than simply count them, so it is slower and uses more memory than <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/equivalence.html">count_dags</a>()</code>, as the numbers above show. In R, every DAG it returns is also a <code>cgraph</code>, so keep the class small, or use <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/equivalence.html">count_dags</a>()</code> first to check its size.</p>
-</section><section id="mag-equivalence-class-enumeration" class="level3"><h3 class="anchored" data-anchor-id="mag-equivalence-class-enumeration">MAG equivalence class enumeration</h3>
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/enumerate_mags.html">enumerate_mags</a>()</code> is the PAG/MAG counterpart to <code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/equivalence.html">enumerate_dags</a>()</code>. While <code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/equivalence.html">enumerate_dags</a>()</code> is fairly efficient via Chickering’s recursive pruning, <code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/enumerate_mags.html">enumerate_mags</a>()</code> simply brute-forces every tail/arrowhead assignment for each circle endpoint in the PAG (<span class="math inline">\(2^k\)</span> candidates for <span class="math inline">\(k\)</span> circle endpoints), and keeps the candidates that are valid MAGs with the given PAG as their equivalence class. Thus, it’s considerably more expensive than <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/equivalence.html">count_dags</a>()</code>/<code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/equivalence.html">enumerate_dags</a>()</code>:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A PAG whose k nodes are all joined by o-o edges</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>circle_clique <span class="ot">&lt;-</span> <span class="cf">function</span>(k) {</span>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A PDAG whose k nodes are all joined by undirected edges</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>clique <span class="ot">&lt;-</span> <span class="cf">function</span>(k) {</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  pairs <span class="ot">&lt;-</span> utils<span class="sc">::</span><span class="fu">combn</span>(<span class="fu">paste0</span>(<span class="st">"V"</span>, <span class="fu">seq_len</span>(k)), <span class="dv">2</span>)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="../../reference/cgraph.html">cgraph</a></span>(</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">spec =</span> <span class="fu">paste</span>(pairs[<span class="dv">1</span>, ], <span class="st">"o-o"</span>, pairs[<span class="dv">2</span>, ], <span class="at">collapse =</span> <span class="st">", "</span>),</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">class =</span> <span class="st">"PAG"</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/cgraph.html">cgraph</a></span>(</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">spec =</span> <span class="fu">paste</span>(pairs[<span class="dv">1</span>, ], <span class="st">"---"</span>, pairs[<span class="dv">2</span>, ], <span class="at">collapse =</span> <span class="st">", "</span>),</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">class =</span> <span class="st">"PDAG"</span></span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>pags <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="dv">3</span><span class="sc">:</span><span class="dv">4</span>, circle_clique)</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="fu">vapply</span>(pags, \(pag) <span class="fu">length</span>(<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/enumerate_mags.html">enumerate_mags</a></span>(pag)), <span class="fu">integer</span>(<span class="dv">1</span>))</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  23 242</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>cliques <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">8</span>), clique)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="fu">vapply</span>(cliques, count_dags, <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]   120  5040 40320</span></span>
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="fu">timings</span>(</span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">"k = 3"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/enumerate_mags.html">enumerate_mags</a></span>(pags[[<span class="dv">1</span>]]),</span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  <span class="st">"k = 4"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/enumerate_mags.html">enumerate_mags</a></span>(pags[[<span class="dv">2</span>]]),</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">iterations =</span> <span class="dv">5</span></span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   expression   median</span></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1      k = 3   1.54ms</span></span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2      k = 4 140.44ms</span></span></code></pre></div>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">"count_dags, k = 5"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/equivalence.html">count_dags</a></span>(cliques[[<span class="dv">1</span>]]),</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  <span class="st">"count_dags, k = 7"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/equivalence.html">count_dags</a></span>(cliques[[<span class="dv">2</span>]]),</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  <span class="st">"count_dags, k = 8"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/equivalence.html">count_dags</a></span>(cliques[[<span class="dv">3</span>]]),</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  <span class="st">"enumerate_dags, k = 5"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="../../reference/equivalence.html">enumerate_dags</a></span>(cliques[[<span class="dv">1</span>]]),</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  <span class="st">"enumerate_dags, k = 7"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="../../reference/equivalence.html">enumerate_dags</a></span>(cliques[[<span class="dv">2</span>]]),</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  <span class="st">"enumerate_dags, k = 8"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="../../reference/equivalence.html">enumerate_dags</a></span>(cliques[[<span class="dv">3</span>]]),</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">iterations =</span> <span class="dv">5</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;              expression  median</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     count_dags, k = 5 346.5µs</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     count_dags, k = 7  29.6ms</span></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3     count_dags, k = 8 193.6ms</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 enumerate_dags, k = 5 455.6µs</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 enumerate_dags, k = 7  28.6ms</span></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 enumerate_dags, k = 8 375.6ms</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
-<p>With one more node, <code>k = 5</code>, the class has 4,457 MAGs among <span class="math inline">\(2^{20}\)</span> candidates, and <code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/enumerate_mags.html">enumerate_mags</a>()</code> takes tens of seconds.</p>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="../../reference/equivalence.html">enumerate_dags</a>()</code> must materialize every DAG rather than simply count them, so it is slower and uses more memory than <code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/equivalence.html">count_dags</a>()</code>, as the numbers above show. In R, every DAG it returns is also a <code>cgraph</code>, so keep the class small, or use <code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/equivalence.html">count_dags</a>()</code> first to check its size.</p>
+</section><section id="mag-equivalence-class-enumeration" class="level3"><h3 class="anchored" data-anchor-id="mag-equivalence-class-enumeration">MAG equivalence class enumeration</h3>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="../../reference/enumerate_mags.html">enumerate_mags</a>()</code> is the PAG/MAG counterpart to <code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="../../reference/equivalence.html">enumerate_dags</a>()</code>. While <code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="../../reference/equivalence.html">enumerate_dags</a>()</code> is fairly efficient via Chickering’s recursive pruning, <code><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="../../reference/enumerate_mags.html">enumerate_mags</a>()</code> simply brute-forces every tail/arrowhead assignment for each circle endpoint in the PAG (<span class="math inline">\(2^k\)</span> candidates for <span class="math inline">\(k\)</span> circle endpoints), and keeps the candidates that are valid MAGs with the given PAG as their equivalence class. Thus, it’s considerably more expensive than <code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/equivalence.html">count_dags</a>()</code>/<code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="../../reference/equivalence.html">enumerate_dags</a>()</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A PAG whose k nodes are all joined by o-o edges</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>circle_clique <span class="ot">&lt;-</span> <span class="cf">function</span>(k) {</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  pairs <span class="ot">&lt;-</span> utils<span class="sc">::</span><span class="fu">combn</span>(<span class="fu">paste0</span>(<span class="st">"V"</span>, <span class="fu">seq_len</span>(k)), <span class="dv">2</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/cgraph.html">cgraph</a></span>(</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">spec =</span> <span class="fu">paste</span>(pairs[<span class="dv">1</span>, ], <span class="st">"o-o"</span>, pairs[<span class="dv">2</span>, ], <span class="at">collapse =</span> <span class="st">", "</span>),</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">class =</span> <span class="st">"PAG"</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>pags <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="dv">3</span><span class="sc">:</span><span class="dv">4</span>, circle_clique)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="fu">vapply</span>(pags, \(pag) <span class="fu">length</span>(<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="../../reference/enumerate_mags.html">enumerate_mags</a></span>(pag)), <span class="fu">integer</span>(<span class="dv">1</span>))</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  23 242</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="fu">timings</span>(</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">"k = 3"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="../../reference/enumerate_mags.html">enumerate_mags</a></span>(pags[[<span class="dv">1</span>]]),</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="st">"k = 4"</span> <span class="ot">=</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="../../reference/enumerate_mags.html">enumerate_mags</a></span>(pags[[<span class="dv">2</span>]]),</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">iterations =</span> <span class="dv">5</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   expression   median</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1      k = 3   3.79ms</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2      k = 4 353.78ms</span></span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+</div>
+<p>With one more node, <code>k = 5</code>, the class has 4,457 MAGs among <span class="math inline">\(2^{20}\)</span> candidates, and <code><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="../../reference/enumerate_mags.html">enumerate_mags</a>()</code> takes tens of seconds.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -638,7 +680,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/equivalence.html">count_dags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/equivalence.html">enumerate_dags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/enumerate_mags.html">enumerate_mags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t24" href="../../reference/pagcauses.html">pagcauses</a>()</code>, and the whole <code>all_*_sets()</code> family<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> parallelize their search across the library’s threads automatically once the problem is large enough to benefit. The library runs with one thread unless the <code>JULIA_NUM_THREADS</code> environment variable (a number, or <code>"auto"</code> for one per core) is set before the package is loaded, e.g. in your <code>.Renviron</code>.</p>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/equivalence.html">count_dags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="../../reference/equivalence.html">enumerate_dags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="../../reference/enumerate_mags.html">enumerate_mags</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t19" href="../../reference/pagcauses.html">pagcauses</a>()</code>, and the whole <code>all_*_sets()</code> family<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> parallelize their search across the library’s threads automatically once the problem is large enough to benefit. The library runs with one thread unless the <code>JULIA_NUM_THREADS</code> environment variable (a number, or <code>"auto"</code> for one per core) is set before the package is loaded, e.g. in your <code>.Renviron</code>.</p>
 </div>
 </div>
 </section></section><section id="references" class="level2"><h2 class="anchored" data-anchor-id="references">References</h2>
@@ -652,9 +694,8 @@ Kuipers, Jack, and Giusi Moffa. 2015. <span>“Uniform Random Generation of Larg
 </section><div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
 
 <ol>
-<li id="fn1"><p>Adjacency lists would allow cheap in-place edits at the cost of more memory. Supporting several storage backends, so you can pick the one suited to your workload, may be added in the future.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>Each call in this benchmark computes the counting table from scratch. In practice, when drawing several DAGs on <code>n</code> or fewer nodes, compute the table once with <code><a class="quartodown-tip-ref" data-quartodown-tip="t25" href="../../reference/uniform_dag.html">uniform_dag_counts</a>(n)</code> and pass it to every call as <code>counts</code>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>Except for <code><a class="quartodown-tip-ref" data-quartodown-tip="t22" href="../../reference/all_iv_sets.html">all_iv_sets</a>()</code>, since the candidate check for IV is a trivial lookup, and thus not worth it.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Each call in this benchmark computes the counting table from scratch. In practice, when drawing several DAGs on <code>n</code> or fewer nodes, compute the table once with <code><a class="quartodown-tip-ref" data-quartodown-tip="t20" href="../../reference/uniform_dag.html">uniform_dag_counts</a>(n)</code> and pass it to every call as <code>counts</code>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Except for <code><a class="quartodown-tip-ref" data-quartodown-tip="t17" href="../../reference/all_iv_sets.html">all_iv_sets</a>()</code>, since the candidate check for IV is a trivial lookup, and thus not worth it.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol></section></div></main><!-- /main --><style>
 .quartodown-theme-switching * {
   transition: none !important;
@@ -1476,6 +1517,12 @@ Kuipers, Jack, and Giusi Moffa. 2015. <span>“Uniform Random Generation of Larg
   </div>
 </footer><div class="quartodown-tip-payload" hidden>
 <div data-for="t1">
+<code class="quartodown-tip-sig"><span class="fu">edges</span>(cg)</code><span class="quartodown-tip-brief">Get all edges in a graph</span>
+</div>
+<div data-for="t2">
+<code class="quartodown-tip-sig"><span class="fu">nodes</span>(cg)</code><span class="quartodown-tip-brief">Graph-level node queries</span>
+</div>
+<div data-for="t3">
 <code class="quartodown-tip-sig"><span class="fu">generate_graph</span>(
   n,
   <span class="at">m</span> <span class="at">=</span> <span class="cn">NULL</span>,
@@ -1485,25 +1532,33 @@ Kuipers, Jack, and Giusi Moffa. 2015. <span>“Uniform Random Generation of Larg
   <span class="at">seed</span> <span class="at">=</span> <span class="cn">NULL</span>
 )</code><span class="quartodown-tip-brief">Generate a random graph</span>
 </div>
-<div data-for="t2">
-<code class="quartodown-tip-sig"><span class="fu">children</span>(cg, node)</code><span class="quartodown-tip-brief">Node-set queries</span>
-</div>
-<div data-for="t3">
-<code class="quartodown-tip-sig"><span class="fu">d_separated</span>(cg, x, y, <span class="at">given</span> <span class="at">=</span> <span class="fu">character</span>())</code><span class="quartodown-tip-brief">Test d-separation</span>
-</div>
 <div data-for="t4">
-<code class="quartodown-tip-sig"><span class="fu">m_separated</span>(cg, x, y, <span class="at">given</span> <span class="at">=</span> <span class="fu">character</span>())</code><span class="quartodown-tip-brief">Test m-separation</span>
+<code class="quartodown-tip-sig"><span class="fu">cgraph</span>(
+  ...,
+  <span class="at">spec</span> <span class="at">=</span> <span class="cn">NULL</span>,
+  <span class="at">class</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"DAG"</span>, <span class="st">"UG"</span>, <span class="st">"PDAG"</span>, <span class="st">"CPDAG"</span>, <span class="st">"MPDAG"</span>, <span class="st">"ADMG"</span>, <span class="st">"AG"</span>, <span class="st">"MAG"</span>, <span class="st">"PAG"</span>, <span class="st">"UNKNOWN"</span>),
+  <span class="at">validate</span> <span class="at">=</span> <span class="cn">TRUE</span>
+)</code><span class="quartodown-tip-brief">Create a causal graph</span>
 </div>
 <div data-for="t5">
-<code class="quartodown-tip-sig"><span class="fu">topological_sort</span>(cg)</code><span class="quartodown-tip-brief">Graph-level node queries</span>
+<code class="quartodown-tip-sig"><span class="fu">children</span>(cg, node)</code><span class="quartodown-tip-brief">Node-set queries</span>
 </div>
 <div data-for="t6">
-<code class="quartodown-tip-sig"><span class="fu">minimal_separator</span>(cg, x, y, <span class="at">include</span> <span class="at">=</span> <span class="fu">character</span>(), <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Find a minimal separator</span>
+<code class="quartodown-tip-sig"><span class="fu">d_separated</span>(cg, x, y, <span class="at">given</span> <span class="at">=</span> <span class="fu">character</span>())</code><span class="quartodown-tip-brief">Test d-separation</span>
 </div>
 <div data-for="t7">
-<code class="quartodown-tip-sig"><span class="fu">markov_blanket</span>(cg, node)</code><span class="quartodown-tip-brief">Markov blanket of a node</span>
+<code class="quartodown-tip-sig"><span class="fu">m_separated</span>(cg, x, y, <span class="at">given</span> <span class="at">=</span> <span class="fu">character</span>())</code><span class="quartodown-tip-brief">Test m-separation</span>
 </div>
 <div data-for="t8">
+<code class="quartodown-tip-sig"><span class="fu">topological_sort</span>(cg)</code><span class="quartodown-tip-brief">Graph-level node queries</span>
+</div>
+<div data-for="t9">
+<code class="quartodown-tip-sig"><span class="fu">minimal_separator</span>(cg, x, y, <span class="at">include</span> <span class="at">=</span> <span class="fu">character</span>(), <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Find a minimal separator</span>
+</div>
+<div data-for="t10">
+<code class="quartodown-tip-sig"><span class="fu">markov_blanket</span>(cg, node)</code><span class="quartodown-tip-brief">Markov blanket of a node</span>
+</div>
+<div data-for="t11">
 <code class="quartodown-tip-sig"><span class="fu">all_adjustment_sets</span>(
   cg,
   x,
@@ -1514,47 +1569,19 @@ Kuipers, Jack, and Giusi Moffa. 2015. <span>“Uniform Random Generation of Larg
   <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>
 )</code><span class="quartodown-tip-brief">Enumerate all valid adjustment sets</span>
 </div>
-<div data-for="t9">
+<div data-for="t12">
 <code class="quartodown-tip-sig"><span class="fu">uniform_dag</span>(n, <span class="at">seed</span> <span class="at">=</span> <span class="cn">NULL</span>, <span class="at">counts</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Generate a uniformly random DAG</span>
 </div>
-<div data-for="t10">
-<code class="quartodown-tip-sig"><span class="fu">cgraph</span>(
-  ...,
-  <span class="at">spec</span> <span class="at">=</span> <span class="cn">NULL</span>,
-  <span class="at">class</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"DAG"</span>, <span class="st">"UG"</span>, <span class="st">"PDAG"</span>, <span class="st">"CPDAG"</span>, <span class="st">"MPDAG"</span>, <span class="st">"ADMG"</span>, <span class="st">"AG"</span>, <span class="st">"MAG"</span>, <span class="st">"PAG"</span>, <span class="st">"UNKNOWN"</span>)
-)</code><span class="quartodown-tip-brief">Create a causal graph</span>
-</div>
-<div data-for="t11">
+<div data-for="t13">
 <code class="quartodown-tip-sig"><span class="fu">count_dags</span>(cg)</code><span class="quartodown-tip-brief">Count and enumerate DAGs in a Markov equivalence class</span>
 </div>
-<div data-for="t12">
+<div data-for="t14">
 <code class="quartodown-tip-sig"><span class="fu">enumerate_dags</span>(cg)</code><span class="quartodown-tip-brief">Count and enumerate DAGs in a Markov equivalence class</span>
 </div>
-<div data-for="t13">
+<div data-for="t15">
 <code class="quartodown-tip-sig"><span class="fu">enumerate_mags</span>(cg, <span class="at">selection_bias</span> <span class="at">=</span> <span class="cn">TRUE</span>)</code><span class="quartodown-tip-brief">Enumerate MAGs in a PAG equivalence class</span>
 </div>
-<div data-for="t14">
-<code class="quartodown-tip-sig"><span class="fu">parents</span>(cg, node)</code><span class="quartodown-tip-brief">Node-set queries</span>
-</div>
-<div data-for="t15">
-<code class="quartodown-tip-sig"><span class="fu">spouses</span>(cg, node)</code><span class="quartodown-tip-brief">Node-set queries</span>
-</div>
 <div data-for="t16">
-<code class="quartodown-tip-sig"><span class="fu">neighbors</span>(cg, node, <span class="at">mode</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"all"</span>, <span class="st">"in"</span>, <span class="st">"out"</span>, <span class="st">"undirected"</span>, <span class="st">"bidirected"</span>))</code><span class="quartodown-tip-brief">Neighbors of a node</span>
-</div>
-<div data-for="t17">
-<code class="quartodown-tip-sig"><span class="fu">add_edges</span>(cg, ..., <span class="at">spec</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Add or remove edges</span>
-</div>
-<div data-for="t18">
-<code class="quartodown-tip-sig"><span class="fu">remove_edges</span>(cg, ..., <span class="at">spec</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Add or remove edges</span>
-</div>
-<div data-for="t19">
-<code class="quartodown-tip-sig"><span class="fu">add_nodes</span>(cg, nodes)</code><span class="quartodown-tip-brief">Add or remove isolated nodes</span>
-</div>
-<div data-for="t20">
-<code class="quartodown-tip-sig"><span class="fu">remove_nodes</span>(cg, nodes)</code><span class="quartodown-tip-brief">Add or remove isolated nodes</span>
-</div>
-<div data-for="t21">
 <code class="quartodown-tip-sig"><span class="fu">all_backdoor_sets</span>(
   cg,
   x,
@@ -1565,7 +1592,7 @@ Kuipers, Jack, and Giusi Moffa. 2015. <span>“Uniform Random Generation of Larg
   <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>
 )</code><span class="quartodown-tip-brief">Enumerate backdoor adjustment sets</span>
 </div>
-<div data-for="t22">
+<div data-for="t17">
 <code class="quartodown-tip-sig"><span class="fu">all_iv_sets</span>(
   cg,
   x,
@@ -1577,13 +1604,13 @@ Kuipers, Jack, and Giusi Moffa. 2015. <span>“Uniform Random Generation of Larg
   <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>
 )</code><span class="quartodown-tip-brief">Enumerate all valid instrumental variable sets</span>
 </div>
-<div data-for="t23">
+<div data-for="t18">
 <code class="quartodown-tip-sig"><span class="fu">all_frontdoor_sets</span>(cg, x, y, <span class="at">include</span> <span class="at">=</span> <span class="fu">character</span>(), <span class="at">restrict</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Enumerate frontdoor adjustment sets</span>
 </div>
-<div data-for="t24">
+<div data-for="t19">
 <code class="quartodown-tip-sig"><span class="fu">pagcauses</span>(cg, x, y)</code><span class="quartodown-tip-brief">Find every possible causal effect in a PAG (PAGcauses)</span>
 </div>
-<div data-for="t25">
+<div data-for="t20">
 <code class="quartodown-tip-sig"><span class="fu">uniform_dag_counts</span>(n)</code><span class="quartodown-tip-brief">Generate a uniformly random DAG</span>
 </div>
 </div>

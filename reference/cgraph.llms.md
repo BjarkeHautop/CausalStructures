@@ -12,7 +12,8 @@ Builds a graph from edge expressions using the operators documented at [edge-ope
 cgraph(
   ...,
   spec = NULL,
-  class = c("DAG", "UG", "PDAG", "CPDAG", "MPDAG", "ADMG", "AG", "MAG", "PAG", "UNKNOWN")
+  class = c("DAG", "UG", "PDAG", "CPDAG", "MPDAG", "ADMG", "AG", "MAG", "PAG", "UNKNOWN"),
+  validate = TRUE
 )
 ```
 
@@ -23,6 +24,7 @@ cgraph(
 | `...` | Edge expressions (see [edge-operators](edge-operators.llms.md)) and/or bare node declarations. Mutually exclusive with `spec`. |
 | `spec` | Graph specification string, for programmatic construction. Mutually exclusive with `...`. |
 | `class` | Graph class: `"DAG"`, `"UG"`, `"PDAG"`, `"CPDAG"`, `"MPDAG"`, `"ADMG"`, `"AG"`, `"MAG"`, `"PAG"`, or `"UNKNOWN"` (no structural constraints; accepts all edge types, including multiple edges between the same pair of nodes). |
+| `validate` | Whether to check the constraints of `class`. Use `FALSE` only for graphs known to be valid; results on an invalid one are undefined. |
 
 ## Details
 
@@ -46,4 +48,11 @@ cgraph(A %-->% B, A %<->% B, class = "UNKNOWN")
 #>   nodes: A, B
 #>   edges:
 #>     A --> B, A <-> B
+
+# skip the structural checks, for a graph known to be valid
+cgraph(spec = "A o-> B <-o C, B --> D", class = "PAG", validate = FALSE)
+#> PAG with 4 nodes and 3 edges:
+#>   nodes: A, B, C, D
+#>   edges:
+#>     A o-> B, C o-> B, B --> D
 ```

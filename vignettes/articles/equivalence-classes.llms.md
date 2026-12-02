@@ -2,7 +2,9 @@
 
 Source: [`vignettes/articles/equivalence-classes.qmd`](https://github.com/BjarkeHautop/CausalStructures/blob/HEAD/vignettes/articles/equivalence-classes.qmd)
 
-Equivalence classes of graphs arise in several settings, for instance, during causal discovery algorithms. This guide covers the graph classes that represent such classes and how to work with them.
+So far we have assumed that you know the causal graph. Often you don’t, and you’d like to learn it from data instead (*causal discovery*). Unfortunately, data alone usually can’t tell you which way every arrow points: `X --> Y` and `X <-- Y` imply exactly the same independences, so no amount of observational data can tell them apart.
+
+What you can learn from data is therefore a *set* of graphs that all fit equally well, called an *equivalence class*. This guide covers the graph classes that represent such classes, and shows that you can often still answer causal questions without knowing which member of the class is the true graph.
 
 ``` r
 library(CausalStructures)
@@ -102,6 +104,9 @@ All the functions shown above work on any PDAG, CPDAG or MPDAG:
 ``` r
 count_dags(pdag)
 #> [1] 2
+```
+
+``` r
 all_adjustment_sets(mpdag, "X", "Z")
 #> [[1]]
 #> [1] "A"
@@ -109,6 +114,8 @@ all_adjustment_sets(mpdag, "X", "Z")
 #> [[2]]
 #> [1] "Y"
 ```
+
+The PDAG represents two DAGs, and the adjustment sets `{A}` and `{Y}` are valid in both.
 
 > **NOTE:**
 >
@@ -129,7 +136,11 @@ all_adjustment_sets(mpdag, "X", "Z")
 
 ## Equivalence classes of MAGs
 
-Maximal ancestral graphs (MAGs) naturally arise when some common causes are unobserved: every latent common cause between two observed nodes becomes a bidirected edge (`<->`) in the MAG. Two MAGs are Markov equivalent if they encode the same conditional independence structure over the observed variables.
+Maximal ancestral graphs (MAGs) naturally arise when some common causes are unobserved: every latent common cause between two observed nodes becomes a bidirected edge (`<->`) in the MAG.
+
+Edges in a MAG are read differently from edges in a DAG. `A --> B` says that `A` is an *ancestor* of `B` (a cause, possibly through unobserved variables), not necessarily a direct cause. `A <-> B` says that neither is an ancestor of the other.
+
+Two MAGs are Markov equivalent if they encode the same conditional independence structure over the observed variables.
 
 Each Markov equivalence class of MAGs has a unique PAG (partial ancestral graph). Like a CPDAG for DAGs, the PAG marks each endpoint with the symbol shared by every MAG in the class. A circle (`o`) at an endpoint means that mark is not invariant; some MAGs in the class have a tail there and others have an arrowhead.
 
@@ -151,7 +162,13 @@ plot(pag)
 
 ![](equivalence-classes_files/figure-html/mag-to-pag-1.png)
 
-The arrowheads at `B` on the `A`-`B` and `C`-`B` edges are invariant: `A`, `B`, and `C` form an unshielded collider at `B` (since `A` and `C` are non-adjacent), so every MAG in the class has an edge pointing into `B` from both sides. The circle marks at `A` and `C` are not invariant; the `A`-`B` edge could be `A --> B` or `A <-> B`, and similarly for `C`. The `B --> D` edge is invariant via Zhang’s orientation rule R1: since `A` and `D` are non-adjacent and `A o-> B --> D`, the tail at `B` is forced in all MAGs.
+The PAG tells us which parts of the MAG the data could have revealed and which they couldn’t. The arrowheads into `B` are certain: every MAG in the class has edges pointing into `B` from both `A` and `C`. The circles at `A` and `C` are uncertain: the `A`-`B` edge could be `A --> B` or `A <-> B`, and similarly for `C`. The `B --> D` edge is certain too.
+
+> **NOTE:**
+>
+> `A`, `B`, and `C` form an unshielded collider at `B`: both edges point into `B`, and `A` and `C` are non-adjacent. Colliders change which independences hold, so every MAG in the class must have the arrowheads into `B`.
+>
+> The `B --> D` edge follows from Zhang’s orientation rule R1 ([Zhang 2008](#ref-zhang2008completeness)). Since `A` and `D` are non-adjacent and `A o-> B`, an arrowhead at `B` on the `B`-`D` edge would make `B` a new collider between the non-adjacent `A` and `D`, which isn’t in the original MAG. So the tail at `B` is forced in all MAGs.
 
 `enumerate_mags()` lets you explore the equivalence class:
 
@@ -183,3 +200,7 @@ enumerate_mags(pag)
 ```
 
 You can also answer various causal inference questions, see [PAG Causal Effects](../../vignettes/articles/pag-causal-effects.llms.md) for some examples.
+
+## References
+
+Zhang, Jiji. 2008. “On the Completeness of Orientation Rules for Causal Discovery in the Presence of Latent Confounders and Selection Bias.” *Artificial Intelligence* 172 (16-17): 1873–96.

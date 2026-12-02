@@ -2,7 +2,9 @@
 
 Source: [`vignettes/articles/pag-causal-effects.qmd`](https://github.com/BjarkeHautop/CausalStructures/blob/HEAD/vignettes/articles/pag-causal-effects.qmd)
 
-This guide builds on [Equivalence Classes](../../vignettes/articles/equivalence-classes.llms.md) and [Causal Identification](../../vignettes/articles/causal-identification.llms.md) and covers causal adjustment when the graph is known only as a PAG, i.e. when the underlying MAG is identified only up to Markov equivalence.
+Suppose you have run a causal discovery algorithm that allows for hidden confounders. What comes back is not a single graph but a PAG: a summary of every MAG that fits the data equally well, with circle marks wherever the data couldn’t decide. Can you still estimate causal effects?
+
+Sometimes yes, sometimes only partially, and sometimes not at all. This guide shows how to tell which case you’re in. It builds on [Equivalence Classes](../../vignettes/articles/equivalence-classes.llms.md) and [Causal Identification](../../vignettes/articles/causal-identification.llms.md).
 
 ``` r
 library(CausalStructures)
@@ -42,9 +44,9 @@ all_adjustment_sets(pag, "B", "D", minimal = FALSE)
 #> [1] "A" "C"
 ```
 
-## Adjustment sets
+## When the answer depends on the MAG
 
-`pagcauses()` considers MAGs compatible with the PAG and returns adjustment sets that are valid in at least one such MAG ([Wang et al. 2025](#ref-wang2025pagcauses)):
+For the effect of `A` on `D`, no single adjustment set works for every MAG. But we can still ask: for each MAG the true graph *could* be, which adjustment set would be valid? `pagcauses()` considers MAGs compatible with the PAG and returns adjustment sets that are valid in at least one such MAG ([Wang et al. 2025](#ref-wang2025pagcauses)):
 
 ``` r
 pagcauses(pag, "A", "D")
@@ -59,6 +61,8 @@ pagcauses(pag, "A", "D")
 ```
 
 For this example, the empty set is valid when `A --> B`, since there is then no backdoor path from `A` to `D` through `B`. When `A <-> B`, `B` must instead be included to block the path through the hidden common cause. Thus `{B}` is a valid adjustment set in that case; nonminimal supersets such as `{B, C}` may also be returned when they are valid.
+
+So the PAG doesn’t tell us *the* answer, but it narrows it down to a short list. If you estimate the effect once for each set, the true effect is among your estimates (up to estimation error). If they all roughly agree, the uncertainty in the graph doesn’t matter for your question.
 
 The same procedure applies when the ambiguity occurs elsewhere in the graph. For example:
 

@@ -85,9 +85,9 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script><link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c5789e479ce70d6bb277a4391c016ca6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-660c0ccd00ad031bda6988d0de631030.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-c5789e479ce70d6bb277a4391c016ca6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -361,7 +361,14 @@ window.Quarto = {
  <span class="menu-text">Articles</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-articles">
-<li>
+<li class="dropdown-header">Tutorials</li>
+        <li>
+    <a class="dropdown-item" href="../../vignettes/articles/why-causal-graphs.html">
+ <span class="dropdown-text">Why Causal Graphs?</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Guides</li>
+        <li>
     <a class="dropdown-item" href="../../vignettes/articles/graph-classes.html">
  <span class="dropdown-text">Graph Classes</span></a>
   </li>  
@@ -377,18 +384,26 @@ window.Quarto = {
     <a class="dropdown-item" href="../../vignettes/articles/pag-causal-effects.html">
  <span class="dropdown-text">PAG Causal Effects</span></a>
   </li>  
-        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../../vignettes/articles/plot.html">
  <span class="dropdown-text">Plotting Causal Graphs</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Explanations</li>
         <li>
     <a class="dropdown-item" href="../../vignettes/articles/benchmarks.html">
  <span class="dropdown-text">Benchmarks</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../vignettes/articles/design.html">
+ <span class="dropdown-text">Design</span></a>
+  </li>  
     </ul>
 </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../NEWS.html"> 
+<span class="menu-text">Changelog</span></a>
+  </li>  
 </ul>
 </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -440,7 +455,7 @@ window.Quarto = {
 </div>
 </div>
 <section id="adjustment-strategies" class="level2"><h2 class="anchored" data-anchor-id="adjustment-strategies">Adjustment strategies</h2>
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/adjustment_set.html">adjustment_set</a>()</code> supports three different strategies for finding adjustment sets. Let’s build a DAG with multiple confounders and mediators, Figure 6.5 of <span class="citation" data-cites="peters2017elements">Peters et al. (<a href="#ref-peters2017elements" role="doc-biblioref">2017</a>)</span>:</p>
+<p>A graph usually has many valid adjustment sets, so which one should you use? They all remove confounding bias, but they can differ a lot in how <em>precise</em> the resulting estimate is. <code><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/adjustment_set.html">adjustment_set</a>()</code> supports three strategies for picking one. Let’s compare them on Figure 6.5 of <span class="citation" data-cites="peters2017elements">Peters et al. (<a href="#ref-peters2017elements" role="doc-biblioref">2017</a>)</span>, a DAG with several confounders and mediators:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>dag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/cgraph.html">cgraph</a></span>(</span>
@@ -461,7 +476,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p><strong>Parents strategy</strong>: Adjusts for all parents of <code>X</code>. Simple but often includes unnecessary variables:</p>
+<p>The <code>"parents"</code> strategy adjusts for all parents of <code>X</code>. In a DAG this is valid whenever <code>Y</code> isn’t itself a parent of <code>X</code>, and you only need to know the parents of <code>X</code>, not the whole graph:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/adjustment_set.html">adjustment_set</a></span>(dag, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="at">type =</span> <span class="st">"parents"</span>)</span>
@@ -469,7 +484,7 @@ window.Quarto = {
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
-<p><strong>Backdoor strategy</strong>: Applies Pearl’s backdoor criterion to find valid adjustment sets that block all confounding paths:</p>
+<p>The <code>"backdoor"</code> strategy uses Pearl’s backdoor criterion to find a set that blocks every confounding path:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/adjustment_set.html">adjustment_set</a></span>(dag, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="at">type =</span> <span class="st">"backdoor"</span>)</span>
@@ -477,7 +492,7 @@ window.Quarto = {
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
-<p><strong>Optimal strategy</strong> (default): Computes the O-set, which minimizes the asymptotic variance of the causal effect estimator:</p>
+<p>The <code>"optimal"</code> strategy, which is the default, returns the O-set: the valid set that gives the smallest asymptotic variance of the effect estimate <span class="citation" data-cites="henckel2022graphical">(<a href="#ref-henckel2022graphical" role="doc-biblioref">Henckel et al. 2022</a>)</span>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/adjustment_set.html">adjustment_set</a></span>(dag, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="at">type =</span> <span class="st">"optimal"</span>)</span>
@@ -485,8 +500,9 @@ window.Quarto = {
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
+<p>All three answers are valid, but they differ in precision. <code>C</code> only affects <code>Y</code> through <code>X</code>, so adjusting for it removes useful variation in <code>X</code> without removing any bias, which makes the estimate <em>less</em> precise. <code>A</code> blocks the backdoor path <code>X &lt;-- A --&gt; K --&gt; Y</code> at the <code>X</code> end, while <code>K</code> blocks it at the <code>Y</code> end. Being closer to <code>Y</code>, <code>K</code> also explains some of the noise in <code>Y</code>, which makes the estimate <em>more</em> precise. Unless you have a reason to prefer another set (for example, <code>K</code> wasn’t measured), use the default.</p>
 </section><section id="minimal-separator" class="level2"><h2 class="anchored" data-anchor-id="minimal-separator">Minimal separator</h2>
-<p>Sometimes we need the smallest set of variables that d-separates two nodes. <code><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/minimal_separator.html">minimal_separator</a>()</code> finds one:</p>
+<p>A DAG implies conditional independences that you can test in your data, which is one way to check whether the graph is plausible. To test that two variables are independent, you first need a set to condition on that d-separates them. Measuring variables costs money, so you’d usually like the smallest such set. <code><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/minimal_separator.html">minimal_separator</a>()</code> finds one:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/minimal_separator.html">minimal_separator</a></span>(dag, <span class="st">"X"</span>, <span class="st">"Y"</span>)</span>
@@ -494,7 +510,8 @@ window.Quarto = {
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
-<p>The <code>restrict</code> argument limits the search to a specific pool of variables:</p>
+<p><code>A</code> blocks the backdoor path, and <code>D</code> blocks the causal path <code>X --&gt; D --&gt; Y</code>. (This is a separator, not an adjustment set, so blocking the causal path is exactly what we want here.)</p>
+<p>If only some variables are available in your dataset, the <code>restrict</code> argument limits the search to those:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/minimal_separator.html">minimal_separator</a></span>(dag, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="at">restrict =</span> <span class="fu">c</span>(<span class="st">"D"</span>, <span class="st">"K"</span>))</span>
@@ -511,7 +528,8 @@ window.Quarto = {
 </div>
 </div>
 </section><section id="frontdoor-adjustment" class="level2"><h2 class="anchored" data-anchor-id="frontdoor-adjustment">Frontdoor adjustment</h2>
-<p>When confounders are unobserved, the backdoor criterion doesn’t apply. Consider a graph where an unobserved confounder <code>U</code> affects both the treatment <code>X</code> and outcome <code>Y</code>:</p>
+<p>So far we could always measure the confounders. Often we can’t. The classic example asks whether smoking (<code>X</code>) causes cancer (<code>Y</code>). A skeptic might argue that some unknown genetic factor (<code>U</code>) causes both the urge to smoke and cancer. We can’t measure <code>U</code>, so we can’t adjust for it, and the backdoor criterion doesn’t apply.</p>
+<p>Suppose, though, that smoking only causes cancer through the tar (<code>M</code>) it deposits in the lungs, and that the genetic factor doesn’t affect tar directly:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>dag2 <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/cgraph.html">cgraph</a></span>(U <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> X <span class="sc">+</span> Y, X <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> M <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> Y)</span>
@@ -542,6 +560,7 @@ window.Quarto = {
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/frontdoor_set.html">frontdoor_set</a>()</code> finds such a set for us:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/frontdoor_set.html">frontdoor_set</a></span>(dag2, <span class="st">"X"</span>, <span class="st">"Y"</span>)</span>
@@ -549,9 +568,10 @@ window.Quarto = {
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
+<p>The idea is to estimate the effect in two unconfounded steps, smoking –&gt; tar and tar –&gt; cancer, and chain them together. We’ll see the resulting formula in <a href="#general-identification">General identification</a> below.</p>
 </section><section id="instrumental-variables" class="level2"><h2 class="anchored" data-anchor-id="instrumental-variables">Instrumental variables</h2>
 <p>When hidden confounders block backdoor adjustment and no suitable mediator exists for the frontdoor criterion, an <em>instrumental variable</em> (IV) can still identify the causal effect. An instrument <code>Z</code> must satisfy two conditions: it must be associated with the treatment <code>X</code> (relevance), and it can only affect the outcome <code>Y</code> through <code>X</code> (exclusion restriction).</p>
-<p>Consider a graph where <code>U</code> is an unobserved confounder and <code>Z</code> is an available instrument, but there is no mediator on the path from <code>X</code> to <code>Y</code>:</p>
+<p>A common example is a randomized encouragement: to study whether exercise (<code>X</code>) improves health (<code>Y</code>), we randomly send half of the participants a reminder (<code>Z</code>) to exercise. Unmeasured lifestyle factors (<code>U</code>) still confound exercise and health, but the reminder was assigned at random and can only affect health by changing how much people exercise:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>dag3 <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/cgraph.html">cgraph</a></span>(U <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> X <span class="sc">+</span> Y, Z <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> X <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/edge-operators.html">%--&gt;%</a></span> Y)</span>
@@ -743,6 +763,9 @@ window.Quarto = {
 </div>
 </section><section id="references" class="level2"><h2 class="anchored" data-anchor-id="references">References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-henckel2022graphical" class="csl-entry" role="listitem">
+Henckel, Leonard, Emilija Perković, and Marloes H. Maathuis. 2022. <span>“Graphical Criteria for Efficient Total Effect Estimation via Adjustment in Causal Linear Models.”</span> <em>Journal of the Royal Statistical Society: Series B</em> 84: 579–99.
+</div>
 <div id="ref-peters2017elements" class="csl-entry" role="listitem">
 Peters, Jonas Martin, Dominik Janzing, and Bernhard Schölkopf. 2017. <em>Elements of Causal Inference: Foundations and Learning Algorithms: Foundations and Learning Algorithms</em>. Adaptive Computation and Machine Learning Series. MIT Press.
 </div>
@@ -1576,7 +1599,8 @@ Shpitser, Ilya, and Judea Pearl. 2008. <span>“Complete Identification Methods 
 <code class="quartodown-tip-sig"><span class="fu">cgraph</span>(
   ...,
   <span class="at">spec</span> <span class="at">=</span> <span class="cn">NULL</span>,
-  <span class="at">class</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"DAG"</span>, <span class="st">"UG"</span>, <span class="st">"PDAG"</span>, <span class="st">"CPDAG"</span>, <span class="st">"MPDAG"</span>, <span class="st">"ADMG"</span>, <span class="st">"AG"</span>, <span class="st">"MAG"</span>, <span class="st">"PAG"</span>, <span class="st">"UNKNOWN"</span>)
+  <span class="at">class</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"DAG"</span>, <span class="st">"UG"</span>, <span class="st">"PDAG"</span>, <span class="st">"CPDAG"</span>, <span class="st">"MPDAG"</span>, <span class="st">"ADMG"</span>, <span class="st">"AG"</span>, <span class="st">"MAG"</span>, <span class="st">"PAG"</span>, <span class="st">"UNKNOWN"</span>),
+  <span class="at">validate</span> <span class="at">=</span> <span class="cn">TRUE</span>
 )</code><span class="quartodown-tip-brief">Create a causal graph</span>
 </div>
 <div data-for="t2">

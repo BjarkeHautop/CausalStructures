@@ -66,9 +66,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script><link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c5789e479ce70d6bb277a4391c016ca6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-660c0ccd00ad031bda6988d0de631030.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-c5789e479ce70d6bb277a4391c016ca6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -319,7 +319,14 @@ visitors who prefer it, before Quarto reads the stored choice.
  <span class="menu-text">Articles</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-articles">
-<li>
+<li class="dropdown-header">Tutorials</li>
+        <li>
+    <a class="dropdown-item" href="./vignettes/articles/why-causal-graphs.html">
+ <span class="dropdown-text">Why Causal Graphs?</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Guides</li>
+        <li>
     <a class="dropdown-item" href="./vignettes/articles/graph-classes.html">
  <span class="dropdown-text">Graph Classes</span></a>
   </li>  
@@ -335,18 +342,26 @@ visitors who prefer it, before Quarto reads the stored choice.
     <a class="dropdown-item" href="./vignettes/articles/pag-causal-effects.html">
  <span class="dropdown-text">PAG Causal Effects</span></a>
   </li>  
-        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="./vignettes/articles/plot.html">
  <span class="dropdown-text">Plotting Causal Graphs</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Explanations</li>
         <li>
     <a class="dropdown-item" href="./vignettes/articles/benchmarks.html">
  <span class="dropdown-text">Benchmarks</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./vignettes/articles/design.html">
+ <span class="dropdown-text">Design</span></a>
+  </li>  
     </ul>
 </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./NEWS.html"> 
+<span class="menu-text">Changelog</span></a>
+  </li>  
 </ul>
 </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -366,6 +381,8 @@ visitors who prefer it, before Quarto reads the stored choice.
 <a href="#causalstructures" id="toc-causalstructures" class="nav-link active" data-scroll-target="#causalstructures">CausalStructures <img src="man/figures/logo-light.png" align="right" height="139" alt="CausalStructures logo" class="light-content"><img src="man/figures/logo.png" align="right" height="139" alt="CausalStructures logo" class="dark-content"></a>
   <ul class="collapse">
 <li><a href="#installation" id="toc-installation" class="nav-link" data-scroll-target="#installation">Installation</a></li>
+  <li><a href="#where-to-start" id="toc-where-to-start" class="nav-link" data-scroll-target="#where-to-start">Where to start</a></li>
+  <li><a href="#which-graph-do-i-need" id="toc-which-graph-do-i-need" class="nav-link" data-scroll-target="#which-graph-do-i-need">Which graph do I need?</a></li>
   <li><a href="#graph-types" id="toc-graph-types" class="nav-link" data-scroll-target="#graph-types">Graph types</a></li>
   <li><a href="#example" id="toc-example" class="nav-link" data-scroll-target="#example">Example</a></li>
   <li><a href="#multi-threading" id="toc-multi-threading" class="nav-link" data-scroll-target="#multi-threading">Multi-threading</a></li>
@@ -391,6 +408,59 @@ visitors who prefer it, before Quarto reads the stored choice.
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <p>Either way, run <code>jlbind::<a href="https://bjarkehautop.github.io/jlbind/reference/install_library.html">install_library</a>()</code> again (with the same arguments) after updating CausalStructures. A library you built uses the Julia that built it, so rerun <code>jlbind::<a href="https://bjarkehautop.github.io/jlbind/reference/install_library.html">install_library</a>(force = TRUE)</code> if that Julia is removed (e.g. by a <code>juliaup</code> update).</p>
+</section><section id="where-to-start" class="level2"><h2 class="anchored" data-anchor-id="where-to-start">Where to start</h2>
+<ul>
+<li>
+<strong>New to causal graphs?</strong> <a href="https://bjarkehautop.github.io/CausalStructures/vignettes/articles/why-causal-graphs.html">Why Causal Graphs?</a> explains what they are and why they matter, using a small example you can run.</li>
+<li>
+<strong>Know DAGs, new to the package?</strong> <a href="https://bjarkehautop.github.io/CausalStructures/vignettes/CausalStructures.html">Getting Started</a> is a quick tour of the core functions.</li>
+<li>
+<strong>Know DAGs, but not the other graph classes?</strong> <a href="https://bjarkehautop.github.io/CausalStructures/vignettes/articles/graph-classes.html">Graph Classes</a> explains what each class means, <a href="https://bjarkehautop.github.io/CausalStructures/vignettes/articles/equivalence-classes.html">Equivalence Classes</a> introduces CPDAGs, MPDAGs, MAGs, and PAGs, and <a href="https://bjarkehautop.github.io/CausalStructures/vignettes/articles/causal-identification.html">Causal Identification</a> introduces ADMGs.</li>
+<li>
+<strong>Have a specific problem?</strong> Use the table below to find the right graph class, then look at the articles or search the <a href="https://bjarkehautop.github.io/CausalStructures/reference/index.html">reference</a>.</li>
+</ul></section><section id="which-graph-do-i-need" class="level2"><h2 class="anchored" data-anchor-id="which-graph-do-i-need">Which graph do I need?</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead><tr class="header">
+<th>Your situation</th>
+<th>Use</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>You know the full causal structure</td>
+<td><code>"DAG"</code></td>
+</tr>
+<tr class="even">
+<td>…but some common causes are unmeasured</td>
+<td>
+<code>"ADMG"</code>, or <code><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="reference/latent_project.html">latent_project</a>()</code> a DAG</td>
+</tr>
+<tr class="odd">
+<td>A discovery algorithm gave you a Markov equivalence class, assuming no hidden confounders</td>
+<td><code>"CPDAG"</code></td>
+</tr>
+<tr class="even">
+<td>…and you also know the direction of some edges</td>
+<td><code>"MPDAG"</code></td>
+</tr>
+<tr class="odd">
+<td>A discovery algorithm gave you an equivalence class that allows hidden confounders</td>
+<td><code>"PAG"</code></td>
+</tr>
+<tr class="even">
+<td>A single member of such a class</td>
+<td><code>"MAG"</code></td>
+</tr>
+<tr class="odd">
+<td>Something else, or you don’t want structural checks</td>
+<td><code>"UNKNOWN"</code></td>
+</tr>
+</tbody>
+</table>
+<p>Pass the class to <code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="reference/cgraph.html">cgraph</a>()</code> as <code>class</code>. <a href="https://bjarkehautop.github.io/CausalStructures/vignettes/articles/equivalence-classes.html">Equivalence Classes</a> explains the middle rows in more detail.</p>
 </section><section id="graph-types" class="level2"><h2 class="anchored" data-anchor-id="graph-types">Graph types</h2>
 <p>The following graph types are supported, shown here following the abstract type hierarchy from CausalStructures.jl:</p>
 <pre><code>CausalGraph
@@ -422,13 +492,14 @@ visitors who prefer it, before Quarto reads the stored choice.
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     U --&gt; X, U --&gt; M, M --&gt; N, N --&gt; Y, X --&gt; Y</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/adjustment_set.html">adjustment_set</a>()</code> finds a set of variables that identifies the causal effect of <code>X</code> on <code>Y</code>, here via the O-set, which minimizes the asymptotic variance of the effect estimator:</p>
+<p>To estimate the causal effect of <code>X</code> on <code>Y</code> from data, we need to adjust for (condition on) the right variables. <code><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/adjustment_set.html">adjustment_set</a>()</code> finds such a set. By default it returns the <em>optimal</em> adjustment set (the O-set): of all valid sets, it is the one that gives the most precise estimate:</p>
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/adjustment_set.html">adjustment_set</a></span>(dag, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="at">type =</span> <span class="st">"optimal"</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "N"</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
-<p>If <code>U</code> is unobserved, we can project it out to obtain an ADMG over the observed variables, replacing <code>U</code> with a bidirected edge <code>M &lt;-&gt; X</code> that captures its confounding effect. We can then enumerate all valid adjustment sets under the generalized adjustment criterion:</p>
+<p>Adjusting for <code>N</code> blocks the confounding path <code>X &lt;-- U --&gt; M --&gt; N --&gt; Y</code>. Of the variables that would block it (<code>U</code>, <code>M</code>, or <code>N</code>), <code>N</code> is closest to <code>Y</code>, so it explains the most variation in <code>Y</code> and gives the most precise estimate.</p>
+<p>If <code>U</code> is unobserved, we can project it out to obtain an ADMG over the observed variables, replacing <code>U</code> with a bidirected edge <code>M &lt;-&gt; X</code> that captures its confounding effect. We can then list every minimal valid adjustment set, using the generalized adjustment criterion, which works on graphs with hidden confounders like this one:</p>
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>admg <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="reference/latent_project.html">latent_project</a></span>(dag, <span class="st">"U"</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="reference/all_adjustment_sets.html">all_adjustment_sets</a></span>(admg, <span class="st">"X"</span>, <span class="st">"Y"</span>)</span>
@@ -439,6 +510,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "N"</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
+<p>Either <code>M</code> or <code>N</code> on its own blocks the confounding path <code>X &lt;-&gt; M --&gt; N --&gt; Y</code> that <code>U</code> left behind, so both are valid.</p>
 <p>Any graph class can be plotted, here placing the nodes by hand and drawing the DAG and the ADMG side by side:</p>
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>pos <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">U =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">X =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">M =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>), <span class="at">N =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>), <span class="at">Y =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">0</span>))</span>
@@ -466,6 +538,8 @@ visitors who prefer it, before Quarto reads the stored choice.
 </section><section id="license" class="level4"><h4 class="anchored" data-anchor-id="license">License</h4>
 <p><a href="LICENSE.html">Full license</a></p>
 <p><small><a href="https://opensource.org/licenses/mit-license.php">MIT</a> + file <a href="LICENSE-text.html">LICENSE</a></small></p>
+</section><section id="community" class="level4"><h4 class="anchored" data-anchor-id="community">Community</h4>
+<p><a href="CONTRIBUTING.html">Contributing guide</a></p>
 </section><section id="citation" class="level4"><h4 class="anchored" data-anchor-id="citation">Citation</h4>
 <p><a href="authors.html#citation">Citing CausalStructures</a></p>
 </section><section id="developers" class="level4"><h4 class="anchored" data-anchor-id="developers">Developers</h4>
@@ -1298,7 +1372,8 @@ visitors who prefer it, before Quarto reads the stored choice.
 <code class="quartodown-tip-sig"><span class="fu">cgraph</span>(
   ...,
   <span class="at">spec</span> <span class="at">=</span> <span class="cn">NULL</span>,
-  <span class="at">class</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"DAG"</span>, <span class="st">"UG"</span>, <span class="st">"PDAG"</span>, <span class="st">"CPDAG"</span>, <span class="st">"MPDAG"</span>, <span class="st">"ADMG"</span>, <span class="st">"AG"</span>, <span class="st">"MAG"</span>, <span class="st">"PAG"</span>, <span class="st">"UNKNOWN"</span>)
+  <span class="at">class</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"DAG"</span>, <span class="st">"UG"</span>, <span class="st">"PDAG"</span>, <span class="st">"CPDAG"</span>, <span class="st">"MPDAG"</span>, <span class="st">"ADMG"</span>, <span class="st">"AG"</span>, <span class="st">"MAG"</span>, <span class="st">"PAG"</span>, <span class="st">"UNKNOWN"</span>),
+  <span class="at">validate</span> <span class="at">=</span> <span class="cn">TRUE</span>
 )</code><span class="quartodown-tip-brief">Create a causal graph</span>
 </div>
 <div data-for="t2">

@@ -66,9 +66,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script><link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c5789e479ce70d6bb277a4391c016ca6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-660c0ccd00ad031bda6988d0de631030.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c5789e479ce70d6bb277a4391c016ca6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -317,7 +317,14 @@ visitors who prefer it, before Quarto reads the stored choice.
  <span class="menu-text">Articles</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-articles">
-<li>
+<li class="dropdown-header">Tutorials</li>
+        <li>
+    <a class="dropdown-item" href="../vignettes/articles/why-causal-graphs.html">
+ <span class="dropdown-text">Why Causal Graphs?</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Guides</li>
+        <li>
     <a class="dropdown-item" href="../vignettes/articles/graph-classes.html">
  <span class="dropdown-text">Graph Classes</span></a>
   </li>  
@@ -333,18 +340,26 @@ visitors who prefer it, before Quarto reads the stored choice.
     <a class="dropdown-item" href="../vignettes/articles/pag-causal-effects.html">
  <span class="dropdown-text">PAG Causal Effects</span></a>
   </li>  
-        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../vignettes/articles/plot.html">
  <span class="dropdown-text">Plotting Causal Graphs</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Explanations</li>
         <li>
     <a class="dropdown-item" href="../vignettes/articles/benchmarks.html">
  <span class="dropdown-text">Benchmarks</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/articles/design.html">
+ <span class="dropdown-text">Design</span></a>
+  </li>  
     </ul>
 </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../NEWS.html"> 
+<span class="menu-text">Changelog</span></a>
+  </li>  
 </ul>
 </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -386,7 +401,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 </header><p class="source-note">
 <small class="dont-index">Source: <a href="https://github.com/BjarkeHautop/CausalStructures/blob/HEAD/vignettes/CausalStructures.qmd"><code>vignettes/CausalStructures.qmd</code></a></small>
 </p>
-<p>This guide shows the basic usage of CausalStructures with directed acyclic graphs (DAGs).</p>
+<p>This page is a quick tour of the package using the simplest kind of causal graph, the directed acyclic graph (DAG). We assume that you have met DAGs and confounders before. If not, <a href="../vignettes/articles/why-causal-graphs.html">Why Causal Graphs?</a> is a gentler starting point. You don’t need to know d-separation yet; we’ll introduce it as we go.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<a href="https://bjarkehautop.github.io/CausalStructures/">CausalStructures</a>)</span></code></pre></div>
@@ -445,8 +460,29 @@ visitors who prefer it, before Quarto reads the stored choice.
 </div>
 <p>Here we placed the nodes by hand. You can also pass a layout algorithm, such as <code>layout = "stress"</code>; without <code>layout</code>, a DAG is drawn with a layered (Sugiyama) layout. See <a href="../vignettes/articles/plot.html#plot-layouts">Plotting Causal Graphs</a> for all options.</p>
 </section><section id="testing-conditional-independence" class="level2"><h2 class="anchored" data-anchor-id="testing-conditional-independence">Testing conditional independence</h2>
-<p>A central question in causal inference is whether two variables are conditionally independent. For DAGs, this is determined using <em>d-separation</em>.</p>
-<p>Are <code>X</code> and <code>Y</code> independent?</p>
+<p>A causal graph doesn’t only say what causes what. It also tells us which variables must be statistically independent, before we have seen any data. For DAGs, the rule for reading this off the graph is called <em>d-separation</em>. Roughly, <code>X</code> and <code>Y</code> are d-separated given a set <code>Z</code> if every path between them is <em>blocked</em> by <code>Z</code>. When that happens, <code>X</code> and <code>Y</code> are independent given <code>Z</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>When is a path blocked?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A path is blocked by <code>Z</code> if it contains a node <code>W</code> where either:</p>
+<ul>
+<li>the path passes <em>through</em> <code>W</code> (<code>--&gt; W --&gt;</code>) or <em>out of</em> <code>W</code> (<code>&lt;-- W --&gt;</code>), and <code>W</code> is in <code>Z</code>; or</li>
+<li>both arrows point <em>into</em> <code>W</code> (<code>--&gt; W &lt;--</code>, so <code>W</code> is a <em>collider</em>), and neither <code>W</code> nor any of its descendants is in <code>Z</code>.</li>
+</ul>
+<p>The second rule is the surprising one: conditioning on a collider <em>opens</em> the path. We’ll see this in action in <a href="#collider-bias">Collider bias</a> below.</p>
+</div>
+</div>
+</div>
+<p>Let’s ask the graph some questions. Are <code>X</code> and <code>Y</code> independent?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../reference/d_separated.html">d_separated</a></span>(dag, <span class="st">"X"</span>, <span class="st">"Y"</span>)</span>
@@ -483,6 +519,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
+<p><code>{A}</code>, as expected: it blocks the backdoor path. Notice that it doesn’t include the mediator <code>M</code>; adjusting for <code>M</code> would block part of the very effect we want to measure.</p>
 <p>We can also verify that a specific set is valid:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
@@ -1378,7 +1415,8 @@ visitors who prefer it, before Quarto reads the stored choice.
 <code class="quartodown-tip-sig"><span class="fu">cgraph</span>(
   ...,
   <span class="at">spec</span> <span class="at">=</span> <span class="cn">NULL</span>,
-  <span class="at">class</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"DAG"</span>, <span class="st">"UG"</span>, <span class="st">"PDAG"</span>, <span class="st">"CPDAG"</span>, <span class="st">"MPDAG"</span>, <span class="st">"ADMG"</span>, <span class="st">"AG"</span>, <span class="st">"MAG"</span>, <span class="st">"PAG"</span>, <span class="st">"UNKNOWN"</span>)
+  <span class="at">class</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"DAG"</span>, <span class="st">"UG"</span>, <span class="st">"PDAG"</span>, <span class="st">"CPDAG"</span>, <span class="st">"MPDAG"</span>, <span class="st">"ADMG"</span>, <span class="st">"AG"</span>, <span class="st">"MAG"</span>, <span class="st">"PAG"</span>, <span class="st">"UNKNOWN"</span>),
+  <span class="at">validate</span> <span class="at">=</span> <span class="cn">TRUE</span>
 )</code><span class="quartodown-tip-brief">Create a causal graph</span>
 </div>
 <div data-for="t2">

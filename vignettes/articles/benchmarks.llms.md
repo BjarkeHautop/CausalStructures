@@ -2,13 +2,7 @@
 
 Source: [`vignettes/articles/benchmarks.qmd`](https://github.com/BjarkeHautop/CausalStructures/blob/HEAD/vignettes/articles/benchmarks.qmd)
 
-## How graphs are stored
-
-Every graph in CausalStructures precomputes and stores each node’s parents, children, spouses, and neighbors directly, so `parents()`, `children()`, `spouses()`, and `neighbors()` are effectively $O(1)$ lookups rather than scans over the whole edge set. Many higher-level algorithms, including `d_separated()`/`m_separated()`, `minimal_separator()`, and adjustment-set search, are built on these primitive operations, so their performance depends directly on the efficiency of these basic queries.
-
-This is the same idea [Graphs.jl](https://juliagraphs.org/Graphs.jl/stable/) uses for directed graphs. A `SimpleDiGraph` stores both the children and the parents of each node, so both can be looked up directly. CausalStructures extends it to every graph class by giving each node one *bucket* per kind of neighbor the class allows. A DAG has two buckets (parents and children), an ADMG three (parents, spouses, children), and a PAG nine, one for each pair of edge marks such as `o->` or `<-o`. A query for “the spouses of `X`” then reads one bucket instead of filtering all of `X`’s edges by type.
-
-The buckets are stored in a packed compressed sparse row (CSR) format, i.e. a single vector holding the neighbors of every node, with offsets marking where each node’s buckets start. This uses less memory than storing a separate vector per node, and queries are equally fast. The downside is that a graph cannot be modified in place, so `add_edges()`, `remove_edges()`, `add_nodes()`, and `remove_nodes()` construct a new graph[^1]. When making several changes, pass them in one call, e.g. `add_edges(g, A %-->% B, B %-->% C)`.
+This page shows how long some common operations take. Queries such as `children()` or `d_separated()` stay fast as graphs grow. Functions that search over many candidate sets or many graphs, such as `all_adjustment_sets()` or `enumerate_dags()`, get slower quickly as the problem grows. For how graphs are stored, and why that makes queries fast, see [How CausalStructures.jl stores graphs](../../vignettes/articles/design.llms.md#how-graphs-are-stored).
 
 ``` r
 library(CausalStructures)
@@ -20,6 +14,37 @@ timings <- function(..., iterations = 200) {
   data.frame(expression = names(b$expression), median = format(b$median))
 }
 ```
+
+## Constructing graphs
+
+Every graph is validated when it is constructed, and how long that takes depends a lot on the class. Here we build a 100-node DAG and a 100-node PAG from a string, each with and without validation (`validate = FALSE`):
+
+``` r
+# The edges of a graph as a spec string, with every node listed
+spec_of <- function(g) {
+  e <- edges(g)
+  paste(c(nodes(g), paste(e$from, e$type, e$to)), collapse = ", ")
+}
+dag_spec <- spec_of(generate_graph(100, p = 0.05, seed = 1))
+pag_spec <- spec_of(
+  generate_graph(100, p = 0.05, class = "PAG", latents = 10, seed = 1)
+)
+
+timings(
+  "DAG" = cgraph(spec = dag_spec),
+  "DAG, validate = FALSE" = cgraph(spec = dag_spec, validate = FALSE),
+  "PAG" = cgraph(spec = pag_spec, class = "PAG"),
+  "PAG, validate = FALSE" = cgraph(spec = pag_spec, class = "PAG", validate = FALSE),
+  iterations = 20
+)
+#>              expression  median
+#> 1                   DAG 386.4µs
+#> 2 DAG, validate = FALSE 341.5µs
+#> 3                   PAG  18.4ms
+#> 4 PAG, validate = FALSE 227.9µs
+```
+
+Checking that a DAG has no cycles is cheap. Checking a PAG is much more work: it builds a MAG from the PAG and checks that converting that MAG back gives the same PAG. This dominates the construction time. Without validation, both graphs are built in about the time it takes to read the string. Only skip validation for graphs you know are valid, see `cgraph()`.
 
 ## Queries stay fast as graphs grow
 
@@ -34,10 +59,10 @@ timings(
   "n = 1,000" = children(graphs[[2]], "V500"),
   "n = 10,000" = children(graphs[[3]], "V5000")
 )
-#>   expression   median
-#> 1    n = 100 988.54ns
-#> 2  n = 1,000   1.02µs
-#> 3 n = 10,000 889.06ns
+#>   expression median
+#> 1    n = 100 1.35µs
+#> 2  n = 1,000 1.38µs
+#> 3 n = 10,000 1.51µs
 ```
 
 These primitives keep more involved queries fast too, on graphs with hundreds of nodes and across graph classes:
@@ -55,12 +80,12 @@ timings(
   "minimal_separator" = minimal_separator(dag, x, y),
   "markov_blanket" = markov_blanket(dag, x)
 )
-#>          expression   median
-#> 1 d_separated (DAG) 175.06µs
-#> 2 m_separated (MAG)   7.82µs
-#> 3  topological_sort  34.45µs
-#> 4 minimal_separator 154.57µs
-#> 5    markov_blanket   7.18µs
+#>          expression median
+#> 1 d_separated (DAG) 74.3µs
+#> 2 m_separated (MAG) 13.3µs
+#> 3  topological_sort 34.4µs
+#> 4 minimal_separator 70.8µs
+#> 5    markov_blanket 12.3µs
 ```
 
 ## Searching for adjustment sets
@@ -106,18 +131,18 @@ cbind(
   sets = n_sets
 )
 #>     expression   median sets
-#> 1 max_size = 2   1.26ms   33
-#> 2 max_size = 3  15.55ms  272
-#> 3 max_size = 4  129.5ms 1537
+#> 1 max_size = 2   1.08ms   33
+#> 2 max_size = 3  13.61ms  272
+#> 3 max_size = 4  117.9ms 1537
 ```
 
 ## Expensive algorithms
 
-Here we will show the performance of some of the most expensive algorithms.
+Here we show the runtime of some of the most expensive algorithms, and how it grows with the size of the problem.
 
 ### Exact uniform DAG sampling
 
-`generate_graph()` uses an Erdős–Rényi model: it samples each edge independently, which is cheap regardless of `n` but is not uniform over the space of DAGs. `uniform_dag()` instead draws exactly uniformly from all labeled DAGs on `n` nodes using the recursive enumeration algorithm of Kuipers and Moffa ([2015](#ref-kuipers2015uniform)):[^2]
+`generate_graph()` uses an Erdős–Rényi model: it samples each edge independently, which is cheap regardless of `n` but is not uniform over the space of DAGs. `uniform_dag()` instead draws exactly uniformly from all labeled DAGs on `n` nodes using the recursive enumeration algorithm of Kuipers and Moffa ([2015](#ref-kuipers2015uniform)):[^1]
 
 ``` r
 timings(
@@ -127,9 +152,9 @@ timings(
   iterations = 20
 )
 #>   expression   median
-#> 1     n = 10  65.68µs
-#> 2     n = 20 460.78µs
-#> 3     n = 40   4.02ms
+#> 1     n = 10  64.05µs
+#> 2     n = 20 442.18µs
+#> 3     n = 40   3.91ms
 ```
 
 ### Markov equivalence class enumeration
@@ -159,12 +184,12 @@ timings(
   iterations = 5
 )
 #>              expression  median
-#> 1     count_dags, k = 5 362.6µs
-#> 2     count_dags, k = 7  23.1ms
-#> 3     count_dags, k = 8 186.6ms
-#> 4 enumerate_dags, k = 5 459.6µs
-#> 5 enumerate_dags, k = 7  23.4ms
-#> 6 enumerate_dags, k = 8 417.1ms
+#> 1     count_dags, k = 5 346.5µs
+#> 2     count_dags, k = 7  29.6ms
+#> 3     count_dags, k = 8 193.6ms
+#> 4 enumerate_dags, k = 5 455.6µs
+#> 5 enumerate_dags, k = 7  28.6ms
+#> 6 enumerate_dags, k = 8 375.6ms
 ```
 
 `enumerate_dags()` must materialize every DAG rather than simply count them, so it is slower and uses more memory than `count_dags()`, as the numbers above show. In R, every DAG it returns is also a `cgraph`, so keep the class small, or use `count_dags()` first to check its size.
@@ -192,15 +217,15 @@ timings(
   iterations = 5
 )
 #>   expression   median
-#> 1      k = 3   1.54ms
-#> 2      k = 4 140.44ms
+#> 1      k = 3   3.79ms
+#> 2      k = 4 353.78ms
 ```
 
 With one more node, `k = 5`, the class has 4,457 MAGs among $2^{20}$ candidates, and `enumerate_mags()` takes tens of seconds.
 
 > **TIP:**
 >
-> `count_dags()`, `enumerate_dags()`, `enumerate_mags()`, `pagcauses()`, and the whole `all_*_sets()` family[^3] parallelize their search across the library’s threads automatically once the problem is large enough to benefit. The library runs with one thread unless the `JULIA_NUM_THREADS` environment variable (a number, or `"auto"` for one per core) is set before the package is loaded, e.g. in your `.Renviron`.
+> `count_dags()`, `enumerate_dags()`, `enumerate_mags()`, `pagcauses()`, and the whole `all_*_sets()` family[^2] parallelize their search across the library’s threads automatically once the problem is large enough to benefit. The library runs with one thread unless the `JULIA_NUM_THREADS` environment variable (a number, or `"auto"` for one per core) is set before the package is loaded, e.g. in your `.Renviron`.
 
 ## References
 
@@ -208,8 +233,6 @@ Kuipers, Jack, and Giusi Moffa. 2015. “Uniform Random Generation of Large Acyc
 
 ## Footnotes
 
-[^1]: Adjacency lists would allow cheap in-place edits at the cost of more memory. Supporting several storage backends, so you can pick the one suited to your workload, may be added in the future.
+[^1]: Each call in this benchmark computes the counting table from scratch. In practice, when drawing several DAGs on `n` or fewer nodes, compute the table once with `uniform_dag_counts(n)` and pass it to every call as `counts`.
 
-[^2]: Each call in this benchmark computes the counting table from scratch. In practice, when drawing several DAGs on `n` or fewer nodes, compute the table once with `uniform_dag_counts(n)` and pass it to every call as `counts`.
-
-[^3]: Except for `all_iv_sets()`, since the candidate check for IV is a trivial lookup, and thus not worth it.
+[^2]: Except for `all_iv_sets()`, since the candidate check for IV is a trivial lookup, and thus not worth it.

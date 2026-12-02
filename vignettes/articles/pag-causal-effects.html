@@ -85,9 +85,9 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script><link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c5789e479ce70d6bb277a4391c016ca6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-660c0ccd00ad031bda6988d0de631030.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-c5789e479ce70d6bb277a4391c016ca6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -361,7 +361,14 @@ window.Quarto = {
  <span class="menu-text">Articles</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-articles">
-<li>
+<li class="dropdown-header">Tutorials</li>
+        <li>
+    <a class="dropdown-item" href="../../vignettes/articles/why-causal-graphs.html">
+ <span class="dropdown-text">Why Causal Graphs?</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Guides</li>
+        <li>
     <a class="dropdown-item" href="../../vignettes/articles/graph-classes.html">
  <span class="dropdown-text">Graph Classes</span></a>
   </li>  
@@ -377,18 +384,26 @@ window.Quarto = {
     <a class="dropdown-item" href="../../vignettes/articles/pag-causal-effects.html">
  <span class="dropdown-text">PAG Causal Effects</span></a>
   </li>  
-        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../../vignettes/articles/plot.html">
  <span class="dropdown-text">Plotting Causal Graphs</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Explanations</li>
         <li>
     <a class="dropdown-item" href="../../vignettes/articles/benchmarks.html">
  <span class="dropdown-text">Benchmarks</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../vignettes/articles/design.html">
+ <span class="dropdown-text">Design</span></a>
+  </li>  
     </ul>
 </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../NEWS.html"> 
+<span class="menu-text">Changelog</span></a>
+  </li>  
 </ul>
 </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -405,7 +420,7 @@ window.Quarto = {
    
   <ul>
 <li><a href="#adjustment-with-a-pag" id="toc-adjustment-with-a-pag" class="nav-link active" data-scroll-target="#adjustment-with-a-pag">Adjustment with a PAG</a></li>
-  <li><a href="#adjustment-sets" id="toc-adjustment-sets" class="nav-link" data-scroll-target="#adjustment-sets">Adjustment sets</a></li>
+  <li><a href="#when-the-answer-depends-on-the-mag" id="toc-when-the-answer-depends-on-the-mag" class="nav-link" data-scroll-target="#when-the-answer-depends-on-the-mag">When the answer depends on the MAG</a></li>
   <li><a href="#local-structures" id="toc-local-structures" class="nav-link" data-scroll-target="#local-structures">Local structures</a></li>
   <li><a href="#general-identification" id="toc-general-identification" class="nav-link" data-scroll-target="#general-identification">General identification</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
@@ -430,7 +445,8 @@ window.Quarto = {
 </header><p class="source-note">
 <small class="dont-index">Source: <a href="https://github.com/BjarkeHautop/CausalStructures/blob/HEAD/vignettes/articles/pag-causal-effects.qmd"><code>vignettes/articles/pag-causal-effects.qmd</code></a></small>
 </p>
-<p>This guide builds on <a href="../../vignettes/articles/equivalence-classes.html">Equivalence Classes</a> and <a href="../../vignettes/articles/causal-identification.html">Causal Identification</a> and covers causal adjustment when the graph is known only as a PAG, i.e. when the underlying MAG is identified only up to Markov equivalence.</p>
+<p>Suppose you have run a causal discovery algorithm that allows for hidden confounders. What comes back is not a single graph but a PAG: a summary of every MAG that fits the data equally well, with circle marks wherever the data couldn’t decide. Can you still estimate causal effects?</p>
+<p>Sometimes yes, sometimes only partially, and sometimes not at all. This guide shows how to tell which case you’re in. It builds on <a href="../../vignettes/articles/equivalence-classes.html">Equivalence Classes</a> and <a href="../../vignettes/articles/causal-identification.html">Causal Identification</a>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<a href="https://bjarkehautop.github.io/CausalStructures/">CausalStructures</a>)</span></code></pre></div>
@@ -475,8 +491,8 @@ window.Quarto = {
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
-</section><section id="adjustment-sets" class="level2"><h2 class="anchored" data-anchor-id="adjustment-sets">Adjustment sets</h2>
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/pagcauses.html">pagcauses</a>()</code> considers MAGs compatible with the PAG and returns adjustment sets that are valid in at least one such MAG <span class="citation" data-cites="wang2025pagcauses">(<a href="#ref-wang2025pagcauses" role="doc-biblioref">Wang et al. 2025</a>)</span>:</p>
+</section><section id="when-the-answer-depends-on-the-mag" class="level2"><h2 class="anchored" data-anchor-id="when-the-answer-depends-on-the-mag">When the answer depends on the MAG</h2>
+<p>For the effect of <code>A</code> on <code>D</code>, no single adjustment set works for every MAG. But we can still ask: for each MAG the true graph <em>could</em> be, which adjustment set would be valid? <code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/pagcauses.html">pagcauses</a>()</code> considers MAGs compatible with the PAG and returns adjustment sets that are valid in at least one such MAG <span class="citation" data-cites="wang2025pagcauses">(<a href="#ref-wang2025pagcauses" role="doc-biblioref">Wang et al. 2025</a>)</span>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/pagcauses.html">pagcauses</a></span>(pag, <span class="st">"A"</span>, <span class="st">"D"</span>)</span>
@@ -492,6 +508,7 @@ window.Quarto = {
 </div>
 </div>
 <p>For this example, the empty set is valid when <code>A --&gt; B</code>, since there is then no backdoor path from <code>A</code> to <code>D</code> through <code>B</code>. When <code>A &lt;-&gt; B</code>, <code>B</code> must instead be included to block the path through the hidden common cause. Thus <code>{B}</code> is a valid adjustment set in that case; nonminimal supersets such as <code>{B, C}</code> may also be returned when they are valid.</p>
+<p>So the PAG doesn’t tell us <em>the</em> answer, but it narrows it down to a short list. If you estimate the effect once for each set, the true effect is among your estimates (up to estimation error). If they all roughly agree, the uncertainty in the graph doesn’t matter for your question.</p>
 <p>The same procedure applies when the ambiguity occurs elsewhere in the graph. For example:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
@@ -1457,7 +1474,8 @@ Wang, Tian-Zuo, Lue Tao, Tian Qin, and Zhi-Hua Zhou. 2025. <span>“Estimating P
 <code class="quartodown-tip-sig"><span class="fu">cgraph</span>(
   ...,
   <span class="at">spec</span> <span class="at">=</span> <span class="cn">NULL</span>,
-  <span class="at">class</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"DAG"</span>, <span class="st">"UG"</span>, <span class="st">"PDAG"</span>, <span class="st">"CPDAG"</span>, <span class="st">"MPDAG"</span>, <span class="st">"ADMG"</span>, <span class="st">"AG"</span>, <span class="st">"MAG"</span>, <span class="st">"PAG"</span>, <span class="st">"UNKNOWN"</span>)
+  <span class="at">class</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"DAG"</span>, <span class="st">"UG"</span>, <span class="st">"PDAG"</span>, <span class="st">"CPDAG"</span>, <span class="st">"MPDAG"</span>, <span class="st">"ADMG"</span>, <span class="st">"AG"</span>, <span class="st">"MAG"</span>, <span class="st">"PAG"</span>, <span class="st">"UNKNOWN"</span>),
+  <span class="at">validate</span> <span class="at">=</span> <span class="cn">TRUE</span>
 )</code><span class="quartodown-tip-brief">Create a causal graph</span>
 </div>
 <div data-for="t2">

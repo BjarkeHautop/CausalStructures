@@ -2,7 +2,7 @@
 
 Source: [`vignettes/CausalStructures.qmd`](https://github.com/BjarkeHautop/CausalStructures/blob/HEAD/vignettes/CausalStructures.qmd)
 
-This guide shows the basic usage of CausalStructures with directed acyclic graphs (DAGs).
+This page is a quick tour of the package using the simplest kind of causal graph, the directed acyclic graph (DAG). We assume that you have met DAGs and confounders before. If not, [Why Causal Graphs?](../vignettes/articles/why-causal-graphs.llms.md) is a gentler starting point. You don’t need to know d-separation yet; we’ll introduce it as we go.
 
 ``` r
 library(CausalStructures)
@@ -47,9 +47,18 @@ Here we placed the nodes by hand. You can also pass a layout algorithm, such as 
 
 ## Testing conditional independence
 
-A central question in causal inference is whether two variables are conditionally independent. For DAGs, this is determined using *d-separation*.
+A causal graph doesn’t only say what causes what. It also tells us which variables must be statistically independent, before we have seen any data. For DAGs, the rule for reading this off the graph is called *d-separation*. Roughly, `X` and `Y` are d-separated given a set `Z` if every path between them is *blocked* by `Z`. When that happens, `X` and `Y` are independent given `Z`.
 
-Are `X` and `Y` independent?
+> **NOTE:**
+>
+> A path is blocked by `Z` if it contains a node `W` where either:
+>
+> - the path passes *through* `W` (`--> W -->`) or *out of* `W` (`<-- W -->`), and `W` is in `Z`; or
+> - both arrows point *into* `W` (`--> W <--`, so `W` is a *collider*), and neither `W` nor any of its descendants is in `Z`.
+>
+> The second rule is the surprising one: conditioning on a collider *opens* the path. We’ll see this in action in [Collider bias](#collider-bias) below.
+
+Let’s ask the graph some questions. Are `X` and `Y` independent?
 
 ``` r
 d_separated(dag, "X", "Y")
@@ -86,6 +95,8 @@ Let’s find one automatically:
 adjustment_set(dag, "X", "Y")
 #> [1] "A"
 ```
+
+`{A}`, as expected: it blocks the backdoor path. Notice that it doesn’t include the mediator `M`; adjusting for `M` would block part of the very effect we want to measure.
 
 We can also verify that a specific set is valid:
 
