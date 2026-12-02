@@ -240,6 +240,24 @@ test_that("invalid graphs error on construction", {
   expect_error(cgraph(A %-->% B %-->% C %-->% A), "cycle")
 })
 
+test_that("validate = FALSE skips the structural checks", {
+  skip_if_no_julia()
+  cyclic <- cgraph(A %-->% B %-->% A, validate = FALSE)
+  expect_false(is_dag(reclass(cyclic, "UNKNOWN"))) # not actually a DAG
+  expect_identical(nrow(edges(cyclic)), 2L)
+
+  # a valid graph comes out the same either way
+  pag <- generate_graph(20, p = 0.2, class = "PAG", latents = 3, seed = 1)
+  e <- edges(pag)
+  spec <- paste(c(nodes(pag), paste(e$from, e$type, e$to)), collapse = ", ")
+  expect_true(
+    cgraph(spec = spec, class = "PAG", validate = FALSE) == pag
+  )
+
+  expect_error(cgraph(A %-->% B, validate = NA), "TRUE or FALSE")
+  expect_error(cgraph(A %-->% B, validate = c(TRUE, FALSE)), "single")
+})
+
 test_that("library errors carry just the underlying message", {
   skip_if_no_julia()
   dag <- cgraph(A %-->% X + Y, X %-->% M %-->% Y)

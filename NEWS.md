@@ -1,5 +1,10 @@
 # CausalStructures (development version)
 
+## New features
+
+- `cgraph()` gains `validate`: `validate = FALSE` skips checking the graph
+  against the structural constraints of its class, for graphs known to be valid.
+
 ## Breaking changes
 
 - `style_edges()` selects edges with `edges`, written as in `cgraph()` (e.g.

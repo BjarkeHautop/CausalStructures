@@ -7,7 +7,8 @@
 cgraph(
   ...,
   spec = NULL,
-  class = c("DAG", "UG", "PDAG", "CPDAG", "MPDAG", "ADMG", "AG", "MAG", "PAG", "UNKNOWN")
+  class = c("DAG", "UG", "PDAG", "CPDAG", "MPDAG", "ADMG", "AG", "MAG", "PAG", "UNKNOWN"),
+  validate = TRUE
 )
 }
 \arguments{
@@ -21,6 +22,10 @@ Mutually exclusive with \code{...}.}
 \code{"ADMG"}, \code{"AG"}, \code{"MAG"}, \code{"PAG"}, or \code{"UNKNOWN"} (no structural
 constraints; accepts all edge types, including multiple edges between
 the same pair of nodes).}
+
+\item{validate}{Whether to check the constraints of \code{class}. Use \code{FALSE}
+only for graphs known to be valid; results on an invalid one are
+undefined.}
 }
 \value{
 A \code{cgraph}: a reference to a graph held by the Julia library. It
@@ -46,5 +51,8 @@ cpdag <- cgraph(A \%---\% B \%---\% C, class = "CPDAG")
 dag2 <- cgraph(spec = "A --> X + Y, X --> M --> Y", class = "DAG")
 
 cgraph(A \%-->\% B, A \%<->\% B, class = "UNKNOWN")
+
+# skip the structural checks, for a graph known to be valid
+cgraph(spec = "A o-> B <-o C, B --> D", class = "PAG", validate = FALSE)
 \dontshow{\}) # examplesIf}
 }

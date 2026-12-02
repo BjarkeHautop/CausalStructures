@@ -111,7 +111,12 @@ end
 
 # --- Construction and lifetime ----------------------------------------------
 
-jl_cgraph(spec::String, class::String) = @class class T ALL T(spec)
+# What `T(spec)` does, but through the node-set-and-edge-vector constructor,
+# the one that can skip validation.
+function jl_cgraph(spec::String, class::String, validate::Bool)
+    nodes, edges = CS._cgraph_collect(CS._parse_graph_string(spec))
+    return @class class T ALL T(nodes, edges; validate)
+end
 
 # --- Saving ------------------------------------------------------------------
 
@@ -855,7 +860,7 @@ end
 
 # --- R entrypoints -----------------------------------------------------------
 
-@rcall jl_cgraph(spec::String, class::String)::GraphRef
+@rcall jl_cgraph(spec::String, class::String, validate::Bool)::GraphRef
 @rcall jl_generate_graph(
     n::Int64, m::Union{Nothing,Int64}, p::Union{Nothing,Float64}, class::String,
     latents::Int64, seed::Union{Nothing,Int64},

@@ -107,8 +107,8 @@
 )
 .jlbind <- new.env(parent = emptyenv())
 
-jl_cgraph <- function(spec, class) {
-  .External(.jlbind$.call, .jlbind$jl_cgraph, spec, class)
+jl_cgraph <- function(spec, class, validate) {
+  .External(.jlbind$.call, .jlbind$jl_cgraph, spec, class, validate)
 }
 jl_generate_graph <- function(n, m, p, class, latents, seed) {
   .External(.jlbind$.call, .jlbind$jl_generate_graph, n, m, p, class, latents, seed)

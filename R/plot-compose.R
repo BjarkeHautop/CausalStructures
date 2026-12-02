@@ -318,7 +318,7 @@ style_edges <- function(p, ..., edges = NULL, type = NULL) {
     return(type_ok)
   }
   # Parsed by the library, as a graph that takes any edges.
-  wanted <- .plot_edges(jl_cgraph(spec, "UNKNOWN"))
+  wanted <- .plot_edges(jl_cgraph(spec, "UNKNOWN", TRUE))
   if (nrow(wanted) == 0L) {
     stop("`edges` names no edges.", call. = FALSE)
   }

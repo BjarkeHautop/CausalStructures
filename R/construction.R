@@ -19,6 +19,9 @@
 #'   `"ADMG"`, `"AG"`, `"MAG"`, `"PAG"`, or `"UNKNOWN"` (no structural
 #'   constraints; accepts all edge types, including multiple edges between
 #'   the same pair of nodes).
+#' @param validate Whether to check the constraints of `class`. Use `FALSE`
+#'   only for graphs known to be valid; results on an invalid one are
+#'   undefined.
 #' @return A `cgraph`: a reference to a graph held by the Julia library. It
 #'   can be saved and loaded like any R object (e.g. with [saveRDS()]).
 #' @export
@@ -30,6 +33,9 @@
 #' dag2 <- cgraph(spec = "A --> X + Y, X --> M --> Y", class = "DAG")
 #'
 #' cgraph(A %-->% B, A %<->% B, class = "UNKNOWN")
+#'
+#' # skip the structural checks, for a graph known to be valid
+#' cgraph(spec = "A o-> B <-o C, B --> D", class = "PAG", validate = FALSE)
 cgraph <- function(
   ...,
   spec = NULL,
@@ -44,10 +50,11 @@ cgraph <- function(
     "MAG",
     "PAG",
     "UNKNOWN"
-  )
+  ),
+  validate = TRUE
 ) {
   class <- if (missing(class)) class[[1L]] else match.arg(class)
-  jl_cgraph(.dots_or_spec(substitute(list(...)), spec), class)
+  jl_cgraph(.dots_or_spec(substitute(list(...)), spec), class, validate)
 }
 
 #' Compare two graphs
