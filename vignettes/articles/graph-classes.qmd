@@ -80,6 +80,12 @@ cgraph(A %-->% B %-->% C %-->% A)
 cgraph(A %<->% B)
 ```
 
+If you build many graphs that you know are valid, for instance from a trusted
+causal discovery result, `cgraph(..., validate = FALSE)` skips the checks, which
+for MAGs and PAGs take most of the construction time (see
+[Benchmarks](benchmarks.qmd#constructing-graphs)). An invalid graph built this
+way gives undefined results in every later function call.
+
 `reclass()` changes the class of an existing graph, again checking the result,
 and the predicates (`is_dag()`, `is_cpdag()`, `is_mag()`, ...) test whether a
 graph satisfies a class's constraints, independent of its own graph class.

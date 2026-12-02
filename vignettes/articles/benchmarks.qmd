@@ -7,36 +7,12 @@ knitr:
 bibliography: references.bib
 ---
 
-## How graphs are stored
-
-Every graph in CausalStructures precomputes and stores each node's parents,
-children, spouses, and neighbors directly, so `parents()`, `children()`,
-`spouses()`, and `neighbors()` are effectively $O(1)$ lookups rather than scans
-over the whole edge set. Many higher-level algorithms, including
-`d_separated()`/`m_separated()`, `minimal_separator()`, and adjustment-set
-search, are built on these primitive operations, so their performance depends
-directly on the efficiency of these basic queries.
-
-This is the same idea [Graphs.jl](https://juliagraphs.org/Graphs.jl/stable/)
-uses for directed graphs. A `SimpleDiGraph` stores both the children and the
-parents of each node, so both can be looked up directly. CausalStructures
-extends it to every graph class by giving each node one *bucket* per kind of
-neighbor the class allows. A DAG has two buckets (parents and children), an ADMG
-three (parents, spouses, children), and a PAG nine, one for each pair of edge
-marks such as `o->` or `<-o`. A query for "the spouses of `X`" then reads one
-bucket instead of filtering all of `X`'s edges by type.
-
-The buckets are stored in a packed compressed sparse row (CSR) format, i.e. a
-single vector holding the neighbors of every node, with offsets marking where
-each node's buckets start. This uses less memory than storing a separate vector
-per node, and queries are equally fast. The downside is that a graph cannot be
-modified in place, so `add_edges()`, `remove_edges()`, `add_nodes()`, and
-`remove_nodes()` construct a new graph[^backends]. When making several changes,
-pass them in one call, e.g. `add_edges(g, A %-->% B, B %-->% C)`.
-
-[^backends]: Adjacency lists would allow cheap in-place edits at the cost of
-    more memory. Supporting several storage backends, so you can pick the one
-    suited to your workload, may be added in the future.
+This page shows how long some common operations take. Queries such as
+`children()` or `d_separated()` stay fast as graphs grow. Functions that search
+over many candidate sets or many graphs, such as `all_adjustment_sets()` or
+`enumerate_dags()`, get slower quickly as the problem grows. For how graphs are
+stored, and why that makes queries fast, see [How CausalStructures.jl stores
+graphs](design.qmd#how-graphs-are-stored).
 
 ```{r}
 #| label: setup
@@ -50,6 +26,40 @@ timings <- function(..., iterations = 200) {
   data.frame(expression = names(b$expression), median = format(b$median))
 }
 ```
+
+## Constructing graphs {#constructing-graphs}
+
+Every graph is validated when it is constructed, and how long that takes depends
+a lot on the class. Here we build a 100-node DAG and a 100-node PAG from a
+string, each with and without validation (`validate = FALSE`):
+
+```{r}
+#| label: bench-construction
+
+# The edges of a graph as a spec string, with every node listed
+spec_of <- function(g) {
+  e <- edges(g)
+  paste(c(nodes(g), paste(e$from, e$type, e$to)), collapse = ", ")
+}
+dag_spec <- spec_of(generate_graph(100, p = 0.05, seed = 1))
+pag_spec <- spec_of(
+  generate_graph(100, p = 0.05, class = "PAG", latents = 10, seed = 1)
+)
+
+timings(
+  "DAG" = cgraph(spec = dag_spec),
+  "DAG, validate = FALSE" = cgraph(spec = dag_spec, validate = FALSE),
+  "PAG" = cgraph(spec = pag_spec, class = "PAG"),
+  "PAG, validate = FALSE" = cgraph(spec = pag_spec, class = "PAG", validate = FALSE),
+  iterations = 20
+)
+```
+
+Checking that a DAG has no cycles is cheap. Checking a PAG is much more work: it
+builds a MAG from the PAG and checks that converting that MAG back gives the
+same PAG. This dominates the construction time. Without validation, both graphs
+are built in about the time it takes to read the string. Only skip validation
+for graphs you know are valid, see `cgraph()`.
 
 ## Queries stay fast as graphs grow
 
@@ -140,7 +150,8 @@ cbind(
 
 ## Expensive algorithms
 
-Here we will show the performance of some of the most expensive algorithms.
+Here we show the runtime of some of the most expensive algorithms, and how it
+grows with the size of the problem.
 
 ### Exact uniform DAG sampling
 

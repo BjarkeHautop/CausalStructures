@@ -4,14 +4,20 @@ navbar:
     - reference
     - text: Articles
       menu:
+        - text: Tutorials
+        - articles/why-causal-graphs
+        - text: "---"
+        - text: Guides
         - articles/graph-classes
         - articles/equivalence-classes
         - articles/causal-identification
         - articles/pag-causal-effects
-        - text: "---"
         - articles/plot
         - text: "---"
+        - text: Explanations
         - articles/benchmarks
+        - articles/design
+    - news
 
 # Groups the function reference index, in the same shape as pkgdown's
 # `reference:` field.
