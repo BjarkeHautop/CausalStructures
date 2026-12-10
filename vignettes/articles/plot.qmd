@@ -526,31 +526,12 @@ cgraph_plot(dag, main = "My DAG") |>
   style_title(fontsize = 20, col = "navy")
 ```
 
-## Figure size and margins
+## Margins and aspect ratio
 
   | Argument       | Default               | Controls                                                       |
   | -------------- | --------------------- | -------------------------------------------------------------- |
   | `outer_margin` | `grid::unit(2, "mm")` | padding around the whole plot                                  |
   | `asp`          | `NA`                  | y/x aspect ratio of the layout; `NA` fills the available space |
-
-A plot is drawn into whatever graphics device is open, so the figure size is set
-the usual R way, e.g. with `grDevices::png(width =, height =)` or a chunk's
-`fig-width`/`fig-height`. Let's make the figure a bit larger:
-
-```{r}
-#| label: fig-size
-#| fig-width: 8
-#| fig-height: 6
-
-cgraph_plot(dag)
-```
-
-::: {.callout-tip title="Large graphs need a bigger figure"}
-The default figure size works well for small examples. As your graph gets
-larger, labels and edges can become cramped or overlap. Increase the figure size
-(and, if needed, the node `radius` or the label `fontsize`) to keep larger
-graphs readable.
-:::
 
 ::: {.callout-tip title="Uneven figure sizes and `asp`"}
 By default, node positions are stretched to fill the figure, which can distort
