@@ -38,10 +38,10 @@ timings(
   iterations = 20
 )
 #>              expression  median
-#> 1                   DAG 386.4µs
-#> 2 DAG, validate = FALSE 341.5µs
-#> 3                   PAG  18.4ms
-#> 4 PAG, validate = FALSE 227.9µs
+#> 1                   DAG 462.2µs
+#> 2 DAG, validate = FALSE 413.6µs
+#> 3                   PAG  22.5ms
+#> 4 PAG, validate = FALSE 305.1µs
 ```
 
 Checking that a DAG has no cycles is cheap. Checking a PAG is much more work: it builds a MAG from the PAG and checks that converting that MAG back gives the same PAG. This dominates the construction time. Without validation, both graphs are built in about the time it takes to read the string. Only skip validation for graphs you know are valid, see `cgraph()`.
@@ -60,9 +60,9 @@ timings(
   "n = 10,000" = children(graphs[[3]], "V5000")
 )
 #>   expression median
-#> 1    n = 100 1.35µs
-#> 2  n = 1,000 1.38µs
-#> 3 n = 10,000 1.51µs
+#> 1    n = 100 1.62µs
+#> 2  n = 1,000 1.53µs
+#> 3 n = 10,000 1.54µs
 ```
 
 These primitives keep more involved queries fast too, on graphs with hundreds of nodes and across graph classes:
@@ -80,12 +80,12 @@ timings(
   "minimal_separator" = minimal_separator(dag, x, y),
   "markov_blanket" = markov_blanket(dag, x)
 )
-#>          expression median
-#> 1 d_separated (DAG) 74.3µs
-#> 2 m_separated (MAG) 13.3µs
-#> 3  topological_sort 34.4µs
-#> 4 minimal_separator 70.8µs
-#> 5    markov_blanket 12.3µs
+#>          expression  median
+#> 1 d_separated (DAG) 166.1µs
+#> 2 m_separated (MAG)  15.6µs
+#> 3  topological_sort  53.4µs
+#> 4 minimal_separator 162.1µs
+#> 5    markov_blanket  14.4µs
 ```
 
 ## Searching for adjustment sets
@@ -131,9 +131,9 @@ cbind(
   sets = n_sets
 )
 #>     expression   median sets
-#> 1 max_size = 2   1.08ms   33
-#> 2 max_size = 3  13.61ms  272
-#> 3 max_size = 4  117.9ms 1537
+#> 1 max_size = 2   1.39ms   33
+#> 2 max_size = 3   17.4ms  272
+#> 3 max_size = 4 147.79ms 1537
 ```
 
 ## Expensive algorithms
@@ -151,10 +151,10 @@ timings(
   "n = 40" = uniform_dag(40, seed = 1),
   iterations = 20
 )
-#>   expression   median
-#> 1     n = 10  64.05µs
-#> 2     n = 20 442.18µs
-#> 3     n = 40   3.91ms
+#>   expression  median
+#> 1     n = 10  80.2µs
+#> 2     n = 20 570.5µs
+#> 3     n = 40   5.1ms
 ```
 
 ### Markov equivalence class enumeration
@@ -184,12 +184,12 @@ timings(
   iterations = 5
 )
 #>              expression  median
-#> 1     count_dags, k = 5 346.5µs
-#> 2     count_dags, k = 7  29.6ms
-#> 3     count_dags, k = 8 193.6ms
-#> 4 enumerate_dags, k = 5 455.6µs
-#> 5 enumerate_dags, k = 7  28.6ms
-#> 6 enumerate_dags, k = 8 375.6ms
+#> 1     count_dags, k = 5 449.8µs
+#> 2     count_dags, k = 7  34.9ms
+#> 3     count_dags, k = 8   234ms
+#> 4 enumerate_dags, k = 5 548.1µs
+#> 5 enumerate_dags, k = 7  30.4ms
+#> 6 enumerate_dags, k = 8 460.2ms
 ```
 
 `enumerate_dags()` must materialize every DAG rather than simply count them, so it is slower and uses more memory than `count_dags()`, as the numbers above show. In R, every DAG it returns is also a `cgraph`, so keep the class small, or use `count_dags()` first to check its size.
@@ -217,8 +217,8 @@ timings(
   iterations = 5
 )
 #>   expression   median
-#> 1      k = 3   3.79ms
-#> 2      k = 4 353.78ms
+#> 1      k = 3   3.17ms
+#> 2      k = 4 293.79ms
 ```
 
 With one more node, `k = 5`, the class has 4,457 MAGs among $2^{20}$ candidates, and `enumerate_mags()` takes tens of seconds.

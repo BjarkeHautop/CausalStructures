@@ -67,7 +67,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script><link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-dark-1e2c14130bf3e8cda4e0f45985cb320d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -400,7 +400,7 @@ visitors who prefer it, before Quarto reads the stored choice.
   <li><a href="#titles" id="toc-titles" class="nav-link" data-scroll-target="#titles">Titles</a></li>
   </ul>
 </li>
-  <li><a href="#figure-size-and-margins" id="toc-figure-size-and-margins" class="nav-link" data-scroll-target="#figure-size-and-margins">Figure size and margins</a></li>
+  <li><a href="#margins-and-aspect-ratio" id="toc-margins-and-aspect-ratio" class="nav-link" data-scroll-target="#margins-and-aspect-ratio">Margins and aspect ratio</a></li>
   <li>
 <a href="#several-plots-in-one-figure" id="toc-several-plots-in-one-figure" class="nav-link" data-scroll-target="#several-plots-in-one-figure">Several plots in one figure</a>
   <ul class="collapse">
@@ -1269,7 +1269,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 </div>
 </div>
 </div>
-</section></section><section id="figure-size-and-margins" class="level2"><h2 class="anchored" data-anchor-id="figure-size-and-margins">Figure size and margins</h2>
+</section></section><section id="margins-and-aspect-ratio" class="level2"><h2 class="anchored" data-anchor-id="margins-and-aspect-ratio">Margins and aspect ratio</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 14%">
@@ -1294,36 +1294,6 @@ visitors who prefer it, before Quarto reads the stored choice.
 </tr>
 </tbody>
 </table>
-<p>A plot is drawn into whatever graphics device is open, so the figure size is set the usual R way, e.g. with <code>grDevices::png(width =, height =)</code> or a chunk’s <code>fig-width</code>/<code>fig-height</code>. Let’s make the figure a bit larger:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/cgraph_plot.html">cgraph_plot</a></span>(dag)</span></code></pre></div>
-<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
-</div>
-<div class="cell-output-display">
-<div id="fig-size" class="quarto-float quarto-figure quarto-figure-center anchored" width="768">
-<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="plot_files/figure-html/fig-size-1.png" id="fig-size" class="img-fluid figure-img" width="768">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 1
-</figcaption></figure>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Large graphs need a bigger figure
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The default figure size works well for small examples. As your graph gets larger, labels and edges can become cramped or overlap. Increase the figure size (and, if needed, the node <code>radius</code> or the label <code>fontsize</code>) to keep larger graphs readable.</p>
-</div>
-</div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1341,8 +1311,8 @@ Figure 1
 <p>Plots combine with <code>|</code> (side by side) and <code>/</code> (stacked). Let’s draw the DAG and the ADMG side by side:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/cgraph_plot.html">cgraph_plot</a></span>(dag, <span class="at">main =</span> <span class="st">"DAG"</span>) <span class="sc">|</span></span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/plot-styling.html">style_nodes</a></span>(<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/cgraph_plot.html">cgraph_plot</a></span>(admg, <span class="at">main =</span> <span class="st">"ADMG"</span>), <span class="at">fill =</span> <span class="st">"salmon"</span>)</span></code></pre></div>
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/cgraph_plot.html">cgraph_plot</a></span>(dag, <span class="at">main =</span> <span class="st">"DAG"</span>) <span class="sc">|</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/plot-styling.html">style_nodes</a></span>(<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/cgraph_plot.html">cgraph_plot</a></span>(admg, <span class="at">main =</span> <span class="st">"ADMG"</span>), <span class="at">fill =</span> <span class="st">"salmon"</span>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <div class="cell-output-display">
@@ -1356,8 +1326,8 @@ Figure 1
 <p>For more plots, or a list of them, <code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="../../reference/cgraph_plot_grid.html">cgraph_plot_grid</a>()</code> arranges them in rows and columns, with optional relative <code>widths</code> and <code>heights</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>dags <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="cf">function</span>(i) <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/generate_graph.html">generate_graph</a></span>(<span class="dv">5</span>, <span class="at">p =</span> <span class="fl">0.4</span>, <span class="at">seed =</span> i))</span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="../../reference/cgraph_plot_grid.html">cgraph_plot_grid</a></span>(<span class="fu">lapply</span>(dags, cgraph_plot), <span class="at">ncol =</span> <span class="dv">3</span>)</span></code></pre></div>
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>dags <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="cf">function</span>(i) <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="../../reference/generate_graph.html">generate_graph</a></span>(<span class="dv">5</span>, <span class="at">p =</span> <span class="fl">0.4</span>, <span class="at">seed =</span> i))</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="../../reference/cgraph_plot_grid.html">cgraph_plot_grid</a></span>(<span class="fu">lapply</span>(dags, cgraph_plot), <span class="at">ncol =</span> <span class="dv">3</span>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <div class="cell-output-display">
@@ -1372,15 +1342,15 @@ Figure 1
 <p>A plot (or an arrangement) printed with <code>newpage = FALSE</code> is drawn into the current grid viewport instead of a new page, e.g. as one panel of a larger grid figure. <code><a class="quartodown-tip-ref" data-quartodown-tip="t16" href="../../reference/cgraph_grob.html">cgraph_grob</a>()</code> gives its grid grob, which also lets you combine it with ggplot2 plots through patchwork. Here the DAG is shown next to data simulated from it:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<a href="https://ggplot2.tidyverse.org">ggplot2</a>)</span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<a href="https://patchwork.data-imaginist.com">patchwork</a>)</span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="../../reference/simulate_data.html">simulate_data</a></span>(dag, <span class="dv">200</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
-<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>scatter <span class="ot">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span>(data, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span>(X, Y)) <span class="sc">+</span></span>
-<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span>()</span>
-<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_elements.html">wrap_elements</a></span>(<span class="at">full =</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t16" href="../../reference/cgraph_grob.html">cgraph_grob</a></span>(<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/cgraph_plot.html">cgraph_plot</a></span>(dag))) <span class="sc">+</span> scatter</span></code></pre></div>
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<a href="https://ggplot2.tidyverse.org">ggplot2</a>)</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<a href="https://patchwork.data-imaginist.com">patchwork</a>)</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="../../reference/simulate_data.html">simulate_data</a></span>(dag, <span class="dv">200</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>scatter <span class="ot">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span>(data, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span>(X, Y)) <span class="sc">+</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span>()</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_elements.html">wrap_elements</a></span>(<span class="at">full =</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t16" href="../../reference/cgraph_grob.html">cgraph_grob</a></span>(<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/cgraph_plot.html">cgraph_plot</a></span>(dag))) <span class="sc">+</span> scatter</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <div class="cell-output-display">
@@ -1400,23 +1370,23 @@ Figure 1
 <p>Here we combine some of the styling above to plot a PAG:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>pag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/cgraph.html">cgraph</a></span>(</span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"C o-&gt; X, D --&gt; G + Y, X --&gt; D + F, Y --&gt; H, K o-&gt; X, K --&gt; Y"</span>,</span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">class =</span> <span class="st">"PAG"</span></span>
-<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/cgraph_plot.html">cgraph_plot</a></span>(pag, <span class="at">layout =</span> <span class="st">"stress"</span>, <span class="at">main =</span> <span class="st">"A cool PAG"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/plot-styling.html">style_nodes</a></span>(<span class="at">fill =</span> <span class="st">"whitesmoke"</span>, <span class="at">col =</span> <span class="st">"slategray"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/plot-styling.html">style_nodes</a></span>(<span class="at">fill =</span> <span class="st">"skyblue"</span>, <span class="at">col =</span> <span class="st">"royalblue"</span>, <span class="at">nodes =</span> <span class="st">"X"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/plot-styling.html">style_nodes</a></span>(<span class="at">fill =</span> <span class="st">"gold"</span>, <span class="at">col =</span> <span class="st">"darkorange"</span>, <span class="at">nodes =</span> <span class="st">"Y"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/plot-styling.html">style_nodes</a></span>(<span class="at">shape =</span> <span class="st">"square"</span>, <span class="at">linestyle =</span> <span class="st">"dashed"</span>, <span class="at">nodes =</span> <span class="st">"K"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/plot-styling.html">style_edges</a></span>(<span class="at">col =</span> <span class="st">"darkslategray"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb36-12"><a href="#cb36-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/plot-styling.html">style_edges</a></span>(<span class="at">col =</span> <span class="st">"royalblue"</span>, <span class="at">lty =</span> <span class="st">"dashed"</span>, <span class="at">type =</span> <span class="st">"o-&gt;"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb36-13"><a href="#cb36-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/plot-styling.html">style_edges</a></span>(<span class="at">curvature =</span> <span class="fl">0.3</span>, <span class="at">edges =</span> K <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="../../reference/edge-operators.html">%--&gt;%</a></span> Y) <span class="sc">|&gt;</span></span>
-<span id="cb36-14"><a href="#cb36-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/plot-styling.html">style_edges</a></span>(<span class="at">label =</span> <span class="st">"cool"</span>, <span class="at">edges =</span> K <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t17" href="../../reference/edge-operators.html">%o-&gt;%</a></span> X) <span class="sc">|&gt;</span></span>
-<span id="cb36-15"><a href="#cb36-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/plot-styling.html">style_labels</a></span>(<span class="at">col =</span> <span class="st">"navy"</span>, <span class="at">nodes =</span> <span class="st">"X"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb36-16"><a href="#cb36-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/plot-styling.html">style_labels</a></span>(<span class="at">col =</span> <span class="st">"saddlebrown"</span>, <span class="at">nodes =</span> <span class="st">"Y"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb36-17"><a href="#cb36-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/plot-styling.html">style_title</a></span>(<span class="at">fontsize =</span> <span class="dv">18</span>, <span class="at">col =</span> <span class="st">"navy"</span>)</span></code></pre></div>
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>pag <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/cgraph.html">cgraph</a></span>(</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"C o-&gt; X, D --&gt; G + Y, X --&gt; D + F, Y --&gt; H, K o-&gt; X, K --&gt; Y"</span>,</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">class =</span> <span class="st">"PAG"</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../../reference/cgraph_plot.html">cgraph_plot</a></span>(pag, <span class="at">layout =</span> <span class="st">"stress"</span>, <span class="at">main =</span> <span class="st">"A cool PAG"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/plot-styling.html">style_nodes</a></span>(<span class="at">fill =</span> <span class="st">"whitesmoke"</span>, <span class="at">col =</span> <span class="st">"slategray"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/plot-styling.html">style_nodes</a></span>(<span class="at">fill =</span> <span class="st">"skyblue"</span>, <span class="at">col =</span> <span class="st">"royalblue"</span>, <span class="at">nodes =</span> <span class="st">"X"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/plot-styling.html">style_nodes</a></span>(<span class="at">fill =</span> <span class="st">"gold"</span>, <span class="at">col =</span> <span class="st">"darkorange"</span>, <span class="at">nodes =</span> <span class="st">"Y"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/plot-styling.html">style_nodes</a></span>(<span class="at">shape =</span> <span class="st">"square"</span>, <span class="at">linestyle =</span> <span class="st">"dashed"</span>, <span class="at">nodes =</span> <span class="st">"K"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/plot-styling.html">style_edges</a></span>(<span class="at">col =</span> <span class="st">"darkslategray"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/plot-styling.html">style_edges</a></span>(<span class="at">col =</span> <span class="st">"royalblue"</span>, <span class="at">lty =</span> <span class="st">"dashed"</span>, <span class="at">type =</span> <span class="st">"o-&gt;"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb35-13"><a href="#cb35-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/plot-styling.html">style_edges</a></span>(<span class="at">curvature =</span> <span class="fl">0.3</span>, <span class="at">edges =</span> K <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="../../reference/edge-operators.html">%--&gt;%</a></span> Y) <span class="sc">|&gt;</span></span>
+<span id="cb35-14"><a href="#cb35-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../../reference/plot-styling.html">style_edges</a></span>(<span class="at">label =</span> <span class="st">"cool"</span>, <span class="at">edges =</span> K <span class="sc"><a class="quartodown-tip-ref" data-quartodown-tip="t17" href="../../reference/edge-operators.html">%o-&gt;%</a></span> X) <span class="sc">|&gt;</span></span>
+<span id="cb35-15"><a href="#cb35-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/plot-styling.html">style_labels</a></span>(<span class="at">col =</span> <span class="st">"navy"</span>, <span class="at">nodes =</span> <span class="st">"X"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb35-16"><a href="#cb35-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="../../reference/plot-styling.html">style_labels</a></span>(<span class="at">col =</span> <span class="st">"saddlebrown"</span>, <span class="at">nodes =</span> <span class="st">"Y"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb35-17"><a href="#cb35-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/plot-styling.html">style_title</a></span>(<span class="at">fontsize =</span> <span class="dv">18</span>, <span class="at">col =</span> <span class="st">"navy"</span>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <div class="cell-output-display">
